@@ -1,0 +1,54 @@
+<div class="background-light" (click)="closeModel()"></div>
+<div [style.background]="constentStyleData?.BackgroundColorOne" [ngClass]="{'consent-detail-container-phone': isMobile, 'consent-detail-container-tab': isTablet, 'consent-detail-container' : isDesktopDevice}">
+    <div class="consent-header">
+        <div fxLayout="row">
+            <div fxFlex="80">
+                <ng-container>
+                    <div class="header-Consent-details" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily"><span class="material-icons-outlined cursor-pointer" (click)="closeModel()">chevron_left</span><h3>User details</h3></div>
+                </ng-container>
+            </div>
+            <div fxFlex="20" class="close-button cursor-pointer" [ngClass]=" isMobile ? 'edit-mob' : '' ">
+                <span (click)="Edit()" [ngClass]="checkPermission('update-user') ? '' : 'disabled'" style="display: flex;font-size: 14px;">Edit &nbsp;<span class="material-icons-outlined" style="padding-left: 3px;">edit</span></span>
+            </div>
+        </div>
+    </div>
+    <div [ngClass]="isEdit  ? 'consent-body-edit': 'consent-body'">
+
+        <div class="row" fxFlex="100">
+            <div fxFlex="40" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily">
+                <p><b>User</b></p>
+                <p><b>First name</b></p>
+                <p><b>Last name</b></p>
+                <p><b>Email id</b></p>
+                <p><b>Status</b></p>
+                <p><b>Groups</b></p>
+            </div>
+            <div [formGroup]="userForm" fxFlex="60" class="view-details-body" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily">
+                <p><button *ngIf="firstletter" mat-mini-fab color="primary" class="displayName">{{firstletter}}</button>{{ (userData?.firstName | titlecase) || '-'}} {{ (userData?.lastName | titlecase) || ''}}</p>
+                <p *ngIf="!isEdit">{{ (userData?.firstName | titlecase) || '-'}}</p>
+                <p *ngIf="isEdit"><span class="input-field">
+                    <div class="field-width branding">
+                        <mat-form-field class="form-field">
+                            <input matInput type="text" formControlName="firstName" placeholder="Enter first name">
+                        </mat-form-field>
+                    </div>
+                </span></p>
+                <p *ngIf="!isEdit">{{ (userData?.lastName | titlecase) || ''}}</p>
+                <p *ngIf="isEdit"><span class="input-field">
+                    <div class="field-width branding">
+                        <mat-form-field class="form-field">
+                            <input matInput type="text" formControlName="lastName" placeholder="Enter last Name">
+                        </mat-form-field>
+                    </div>
+                </span></p>
+                <p>{{ userData?.email || '-'}}</p>
+                <p [ngClass]="userData?.enabled ? 'activestate' : 'bloack'"><span *ngIf="userData?.enabled">Active</span> <span *ngIf="!userData?.enabled">Deactive</span></p>
+                <ng-container *ngFor="let group of groups"><p [ngClass]="groups.length > 1 ? 'height-20' : ''">{{group.name}} <span *ngIf="isEdit" class="material-symbols-outlined deleteIcon" (click)="deleteUser(group.id,userData.id)">delete</span></p></ng-container> 
+            </div>
+        </div>
+        <div class="buttons-section" *ngIf="isEdit">
+            <button mat-button class="cancel" (click)="cancel()">Cancel</button>
+            <button mat-button class="btn-org" (click)="update()">Update</button>
+        </div>
+    </div>
+</div>

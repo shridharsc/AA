@@ -1,0 +1,107 @@
+<div class="org-profile-page" *ngIf="isLoggedin">
+    <div>
+        <div [ngClass]="isMobile ? 'mobile-banner-wrapper' : 'banner-wrapper'" ></div>
+        <div [ngClass]="isMobile ? 'mobile-username-wrapper' : 'username-wrapper'" style="justify-content: space-between;align-items: center;">
+            <div style="display: flex;">
+                <div class="profileName">
+                    <button mat-fab color="primary" class="example-icon">
+                        <span class="displayName" [routerLinkActive]="['displayNameActive']">{{firstletter}}</span></button>   
+                </div>
+                <div [ngClass]="isMobile ? 'mobile-username-text' : 'username-text'">
+                    <h2>{{profileName.firstName | titlecase}} {{profileName.lastName | titlecase}} </h2>
+                    <p>{{email}}</p>
+                </div>
+            </div>
+            
+            <div style="float: right;" *ngIf="!isPortrait && !isMobile">
+                <button [ngClass]="isMobile ? 'mobile-btn-primary' : 'btn-org'" style="width: auto !important;" class="primary" (click)="changePassword()">Change Password</button>    
+            </div>
+        </div>
+        <div style="float: right;margin-right: 35px;" *ngIf="isPortrait || isMobile">
+            <button [ngClass]="isMobile ? 'mobile-btn-primary' : 'btn-org'" style="width: auto !important;" class="primary" (click)="changePassword()">Change Password</button>    
+        </div>
+        <div [ngClass]="isMobile ? 'mobile-password-wrapper' : 'password-wrapper'">
+                <div class="password-inner" fxLayout="row" [ngClass]="{'column': isMobile || isPortrait,'': isTablet}">
+                    <section class="password-left" fxFlex="30" fxFlex.xs="100%"  [ngClass]="{'min-width-resp':isDesktopDevice , 'max-width-resp' : isPortrait , 'mobile-font' : isMobile, 'mb-10' : isTablet}">
+                        <h4>Personal Info</h4>
+                        <p>Update your personal details.</p>
+                    </section>
+                    <mat-card class="password-right"  fxFlex="60" fxFlex.xs="100%"  [ngClass]="{'min-width-resp':isDesktopDevice, 'password-right-tab': isTablet && !isPortrait , 'max-width-resp mt-15' : isPortrait,'mt-15': isMobile}">
+                        <form [formGroup]="form" class="formRight" (ngSubmit)="submit()">
+                            <div class="mb-10 field-style">
+                                <mat-form-field  class="full-width firstName" appearance="outline">
+                                    <mat-label>First Name</mat-label>
+                                    <input matInput type="text" formControlName="firstName">
+                                </mat-form-field>
+                    
+                                <mat-form-field class="full-width lastName" appearance="outline">
+                                    <mat-label>Last Name</mat-label>
+                                    <input matInput type="text" formControlName="lastName">
+                                </mat-form-field>
+                            </div>
+                
+                            <div fxLayout="row" class="mb-10">
+                                <mat-form-field  fxFlex="100" class="full-width" appearance="outline">
+                                    <mat-label>Email Id</mat-label>
+                                    <input matInput type="email" class="cursor-disable" formControlName="email">
+                                </mat-form-field>
+                            </div>
+                
+                            <div style="float: right;">
+                                <button [ngClass]="isMobile ? 'mobile-btn-cancel' : 'btn-cancel'" class="primary">Cancel</button>
+                                <button [ngClass]="isMobile ? 'mobile-btn-secondary' : 'btn-org'" class="primary" [disabled]="!form.valid">Update</button>    
+                            </div>
+                        </form>
+                    </mat-card>
+                    <div  fxFlex="10">
+
+                    </div>
+                </div>
+                <div class="div-hr"></div>
+                <div class="password-inner" fxLayout="row" [ngClass]="{'column': isMobile || isPortrait,'': isTablet}">
+                    <section class="password-left" fxFlex="30" fxFlex.xs="100%"  [ngClass]="{'min-width-resp':isDesktopDevice , 'max-width-resp' : isPortrait , 'mobile-font' : isMobile, 'mb-10' : isTablet}">
+                        <h4>Org profile</h4>
+                        <p>Update your Organization details.</p>
+                    </section>
+                    <mat-card class="password-right"  fxFlex="60" fxFlex.xs="100%"  [ngClass]="{'min-width-resp':isDesktopDevice, 'password-right-tab': isTablet && !isPortrait , 'max-width-resp mt-15' : isPortrait,'mt-15 mb-40' : isMobile}">
+                        <form [formGroup]="organizationForm" class="formRight" (ngSubmit)="submitOrganzationForm()">
+                            <div class="field-style">
+                                <mat-form-field  class="full-width firstName" appearance="outline">
+                                    <mat-label>Organization Name</mat-label>
+                                    <input matInput type="text" formControlName="organizationName">
+                                </mat-form-field>
+                    
+                                <mat-form-field class="full-width lastName" appearance="outline">
+                                    <mat-label>Web hook url</mat-label>
+                                    <input matInput type="text" formControlName="webHookURL">
+                                    <mat-error *ngIf="organizationForm.get('webHookURL').hasError('pattern')">Web Hook URL is not valid.</mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="field-style">
+                                <mat-form-field  class="full-width firstName" appearance="outline">
+                                    <mat-label>Sucess redirect url</mat-label>
+                                    <input matInput type="text" formControlName="successRedirectURL">
+                                    <mat-error *ngIf="organizationForm.get('successRedirectURL').hasError('pattern')">Success Redirect URL is not valid.</mat-error>
+                                </mat-form-field>
+                    
+                                <mat-form-field class="full-width lastName" appearance="outline">
+                                    <mat-label> Failure redirect url</mat-label>
+                                    <input matInput type="text" formControlName="failureRedirectURL">
+                                    <mat-error *ngIf="organizationForm.get('failureRedirectURL').hasError('pattern')">Failure Redirect URL is not valid.</mat-error>
+                                </mat-form-field>
+                            </div>
+                
+                            <div style="float: right;">
+                                <button [ngClass]="isMobile ? 'mobile-btn-cancel' : 'btn-cancel'" class="primary" (click)="cancelOrgForm()">Cancel</button>
+                                <button [ngClass]="isMobile ? 'mobile-btn-secondary' : 'btn-org'" class="primary" [disabled]="!organizationForm.valid" (click)="updateOrgData()">Update</button>    
+                            </div>
+                        </form>
+                    </mat-card>
+                    <div  fxFlex="10">
+
+                    </div>
+                </div>
+        </div>
+      
+    </div>
+</div>

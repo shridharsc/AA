@@ -1,0 +1,110 @@
+.model-wrapper {
+    padding: 15px;
+    .model-header {
+        margin-left: 10px;
+        h3{
+            display: inline-block;
+        }
+    }
+    .form-wrapper {
+        margin-left: 10px;
+        margin-right: 10px;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+}
+.model-wrapper {
+    .close-model {
+        float: right;
+    }
+}
+.model-footer{
+    padding-top: 15px;
+}
+.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+    background-color: #737373;
+}
+::ng-deep .branding .mat-mdc-text-field-wrapper {
+    border: none !important;
+    font-size: 14px;
+}
+::ng-deep .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-label--float-above {
+    --mat-mdc-form-field-label-transform: translateY( -23.75px) scale(var(--mat-mdc-form-field-floating-label-scale, 0.75));
+}
+::ng-deep .mat-mdc-form-field .mat-mdc-floating-label.mdc-floating-label{
+    font-size: 14px;
+}
+::ng-deep .mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-label--float-above {
+    font-size: 14px !important;
+}
+.desktop-device-view {
+    overflow-x: hidden;
+    .model-header {
+        min-width: 200px;
+    }
+}
+.min-width-desktop {
+    min-width: 400px;
+}
+.policy-table {
+    width: 100%;
+    tr {
+        width: 100%;
+        th {
+            width: 25%;
+            position: relative;
+            text-align: center;
+            color: #101828;
+            padding: 0;
+        }
+        td {
+            width: 25%;
+            position: relative;
+            text-align: center;
+            padding-bottom: 20px;
+            color: #101828;
+        }
+    }
+}
+.table-content {
+    border: 2px solid #EAEBEE;
+    padding: 10px;
+    border-radius: 10px;
+    div {
+        margin-bottom: 10px;
+    }
+}
+.table-style{
+    background-color:#F6F6F6;
+    border-radius: 5px;
+    padding-left: 5px;
+    padding-bottom: 5px;
+
+    .catagory-name{
+       color: #676666;
+    //    font-size: 18px;
+    }
+    .component-name{
+        margin: 0px;
+        color:#344054;
+        font-size: 14px;
+    }
+}
+.hr-style{
+    width: 100%;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #DFDFDF;
+    border-bottom: 0px solid #DFDFDF;
+}
+.flex-dir{
+    // display: block !important;
+    flex-direction: column !important;
+}
+
+.cursor-disable {
+    cursor: not-allowed !important;
+ }

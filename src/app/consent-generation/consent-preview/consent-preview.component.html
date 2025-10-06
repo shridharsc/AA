@@ -1,0 +1,28 @@
+<div class="container" [ngClass]="{'mobile-container': isMobile}">
+    <p class="text-align" [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily" [ngClass]="isDesktopDevice ? 'min-width-resp' : ''">Review consent summary</p>
+    <div class="container-inner" [ngClass]="{'container-inner-phone': isMobile}">
+        <div class="contain" [ngClass]="isPortrait ? 'contain-tab-portrait' : ''">
+            <div class="preview-wrapper" [ngClass]="{'min-width-resp':isDesktopDevice}" *ngFor="let productData of consentList">
+                <div class="preview-inner" [style.background]="constentStyleData?.body?.BackgroundColorOne">
+                    <p class="preview-header" (click)="showdetails(productData)" [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily">{{productData.fiTypes}}  
+                    <img [src]="productData.image_url" class="image-down">
+                    <mat-icon>keyboard_arrow_down</mat-icon></p>
+                    <div *ngIf="productData?.hidden">
+                        <div class="preview-list"><span [style.color]="constentStyleData?.body?.headertextColor"><img src="../../assets/user.png" >Customer Id</span> <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily">{{productData?.Customer?.id}}</p></div>
+                        <div class="preview-list"><span [style.color]="constentStyleData?.body?.headertextColor"><img src="../../assets/purpose.png" >Purpose</span> <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily">{{productData?.Purpose.text}}</p></div>
+                        <div class="preview-list"><span [style.color]="constentStyleData?.body?.headertextColor"><img src="../../assets/dataRequest.png" >Data requested</span> <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily">VD finance will access your <span class="consent-type" *ngIf="productData.consentTypes.length === 1" [style.color]="constentStyleData?.body?.textColor" >{{productData.consentTypes}}</span> <span class="consent-type" *ngIf="productData.consentTypes.length === 2" [style.color]="constentStyleData?.body?.textColor" >{{productData.consentTypes[0]}} and {{productData.consentTypes[1]}}</span>  <span class="consent-type" *ngIf="productData.consentTypes.length === 3" [style.color]="constentStyleData?.body?.textColor" >{{productData.consentTypes[0]}} , {{productData.consentTypes[1]}} and {{productData.consentTypes[2]}}</span>.</p></div>
+                        <div class="preview-list"><span [style.color]="constentStyleData?.body?.headertextColor"><img src="../../assets/calender.png" >Consent validity</span> <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily">VD finance can access data from <strong>{{productData?.consentStart | date: 'dd MMM YYYY'}}</strong>, to &nbsp;<strong>{{productData?.consentExpiry | date: 'dd MMM YYYY'}}</strong></p></div>
+                        <div class="preview-list"><span [style.color]="constentStyleData?.body?.headertextColor"><img src="../../assets/calender.png" >Date range</span> <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily">Fetch financial data for the specified date range, spanning from <strong>{{productData?.FIDataRange?.from | date: 'dd MMM YYYY'}}</strong> - <strong>{{productData?.FIDataRange?.to | date: 'dd MMM YYYY'}}</strong></p></div>
+                        <div class="preview-list"><span [style.color]="constentStyleData?.body?.headertextColor"><img src="../../assets/permission.png" >Data permission</span> <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily">VD Finance can retrieve data <strong> once, valid for {{productData?.dataLifeNumber}} {{productData?.dataLifeDate}}.</strong></p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-button buttons" [ngClass]="isDesktopDevice ? 'min-width-resp-button' : ''">
+        <button class="btn-consnet grid-item cancel" [ngClass]="isMobile ? '' : 'desktop-btn'" [style.color]="constentStyleData?.body?.primaryColor" [style.font-family]="constentStyleData?.body?.fontsFamily"
+        [style.border]="constentStyleData?.body?.primaryColor ? '1px solid ' + constentStyleData?.body?.primaryColor : '1px solid #5235F6'" (click)="back()">Cancel</button>&nbsp;&nbsp;
+        <button class="btn-org approve grid-item" [ngClass]="isMobile ? '' : 'desktop-btn'" [style.background]="constentStyleData?.body?.primaryColor" [style.font-family]="constentStyleData?.body?.fontsFamily" (click)="approve()">Approve</button>
+    </div>
+</div>
+    

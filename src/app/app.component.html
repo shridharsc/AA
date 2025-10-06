@@ -1,0 +1,31 @@
+<!-- <mat-toolbar *ngIf="(isDesktopDevice || isTablet) && loggedIn" class="main-header" [style.background]="constentStyleData?.body?.navbarColor || constentStyleData?.navbarColor">
+     <button mat-icon-button class="example-icon" aria-label="Example icon-button with menu icon" (click)="onClick()">
+    <mat-icon>menu</mat-icon>
+  </button>
+    <div [ngClass]="isDesktopDevice || isTablet ? 'home-body' : ''">
+    <div class="left-logo">
+    <span style="width: 6%;">
+        <img *ngIf="!imageLink" src="./../../../assets/Logo2.png" class="logo" style="width: 90px;
+        height: 28px;"> -->
+        <!-- <img *ngIf="imageLink" [src]="imageLink" class="logo" style="width: 90px;
+        height: 28px;">
+    </span>
+    </div>
+    <div class="right-logo">
+        <button mat-fab color="primary" class="example-icon" [matMenuTriggerFor]="menu" style="float: right;">
+            <span class="displayName" [routerLinkActive]="['displayNameActive']">{{firstletter}}</span></button>                    <mat-menu class="ag-menu ag-ltr child_menu" #menu="matMenu">
+                <button mat-menu-item routerLink="/fiu/profile">
+                    <span class="material-icons-outlined">account_circle</span><span class="profile-text">Profile</span>
+                </button>
+                <button mat-menu-item (click)="logout()">
+                    <span class="material-icons-outlined">logout</span><span class="profile-text">Logout</span>
+                </button>
+            </mat-menu>
+        <button mat-fab color="primary" class="example-icon support_agent" style="float: right;margin-right: 15px;" routerLink="/fiu/supports">
+            <span class="material-icons-outlined">support_agent</span></button>
+    </div>
+    </div>
+</mat-toolbar>  -->
+<div [ngClass]="{'mainOutlet': (isDesktopDevice || isTablet) && !isConsentGeneration,'consentmanagementoutlet': isConsentGeneration}">
+    <router-outlet></router-outlet>
+</div>

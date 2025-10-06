@@ -1,0 +1,16 @@
+<div class="consent-container">
+    <ag-grid-angular
+    #agGrid
+    style="width:  100%; height: 550px;"
+    class="ag-theme-alpine"
+    [rowData]="rowData"
+    [columnDefs]="columnDefs"
+    [defaultColDef]="defaultColDef"
+    [gridOptions]="gridOptions"
+    [components]="components"
+    (gridReady)="onGridReady($event)"
+    >
+</ag-grid-angular>
+</div>
+
+<router-outlet></router-outlet>

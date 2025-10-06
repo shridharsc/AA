@@ -1,0 +1,18 @@
+<div class="model-wrapper" [ngClass]="isDesktopDevice ? 'desktop-device-view' : ''">
+    <div class="model-header">
+        <h3>Create group</h3>
+        <div class="close-model"><mat-icon mat-dialog-close style="cursor: pointer">clear</mat-icon></div>
+    </div>
+    <div class="form-wrapper">
+        <form [formGroup]="addGroup" [ngClass]="isDesktopDevice ? 'min-width-desktop' : ''">
+            <mat-form-field class="full-width mb-15 branding" appearance="outline">
+                <mat-label>Group name</mat-label>
+                <input matInput required formControlName="name">
+            </mat-form-field>
+        </form>
+        <div class="model-footer" [ngClass]="isDesktopDevice ? 'min-width-desktop' : ''">
+            <button class="primary" [ngClass]="isMobile ? 'mobile-btn-cancel' : 'btn-cancel'" mat-dialog-close>cancel</button>
+            <button class="primary btn-org" [ngClass]="[addGroup.invalid ? 'disabled':'',isMobile ? 'mobile-btn-primary' : 'btn-org']" [disabled]="addGroup.invalid" (click)="onSubmit()">Create group</button>
+        </div>
+    </div>
+</div>

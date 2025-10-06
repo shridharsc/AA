@@ -1,0 +1,236 @@
+<mat-card class="container-card" >
+    <mat-card-header class="container-card-header">
+        <mat-card-title>Consent generation</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        <form [formGroup]="consentForm">
+            <mat-label>Consent details</mat-label>
+            <div fxLayout="row" class="label-space">
+                <div fxFlex="32">
+                    <mat-form-field appearance="outline" class="consent-start-date stretch-it field-width branding">
+                        <mat-label>Start date</mat-label>
+                        <input matInput [matDatepicker]="consent_start" formControlName="consentStart"
+                            autocomplete="off" [min]="minConsentDate" (dateChange)="setMinConsentDate()" required> <!--(dateChange)="setMinFIdate()"-->
+                        <mat-datepicker-toggle class="dateRange" matSuffix [for]="consent_start"></mat-datepicker-toggle>
+                        <mat-datepicker #consent_start>
+                        </mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="32">
+                    <mat-form-field appearance="outline" class="stretch-it field-width  branding">
+                        <mat-label>Expiry date</mat-label>
+                        <input matInput [matDatepicker]="consentExpiry" formControlName="consentExpiry"
+                            autocomplete="off" [min]="minconsentExpiry" (dateChange)="setExpiryConsentDate()" required> <!--(dateChange)="setMaxFIdate()" [min]="minFIDate"-->
+                        <mat-datepicker-toggle class="dateRange" matSuffix [for]="consentExpiry"></mat-datepicker-toggle>
+                        <mat-datepicker #consentExpiry>
+                        </mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="32">
+                    <mat-form-field appearance="outline" class="stretch-it field-width  branding">
+                        <mat-label>Consent mode</mat-label>
+                        <mat-select formControlName="consentMode" required>
+                            <mat-option *ngFor="let mode of consentMode" [value]="mode">
+                                {{ mode }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div fxLayout="row">
+                <div fxFlex="32">
+                    <mat-form-field appearance="outline" class="stretch-it field-width  branding">
+                        <mat-label>Fetch type</mat-label>
+                        <mat-select formControlName="fetchType" required>
+                            <mat-option *ngFor="let type of fetchType" [value]="type">
+                                {{ type }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="32">
+                    <mat-form-field appearance="outline" class="stretch-it field-width  branding">
+                        <mat-label>Consent types</mat-label>
+                        <mat-select formControlName="consentTypes" multiple required>
+                            <mat-option *ngFor="let type of consentTypes" [value]="type">
+                                {{ type }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="32">
+                    <mat-form-field appearance="outline" class="stretch-it field-width  branding">
+                        <mat-label>FI types</mat-label>
+                        <mat-select formControlName="fiTypes" multiple required>
+                            <mat-option *ngFor="let type of fiTypes" [value]="type">
+                                {{ type }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div fxLayout="row">
+                <!-- <div fxFlex="32">
+                    <mat-form-field appearance="outline" class="stretch-it">
+                        <mat-label>Data consumer</mat-label>
+                        <input matInput formControlName="DataConsumer">
+                    </mat-form-field>
+                </div> -->
+
+                <div fxFlex="32">
+                    <mat-form-field appearance="outline" class="stretch-it field-width  branding">
+                        <mat-label>Customer id</mat-label>
+                        <input matInput formControlName="Customer" required>
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="32">
+                    <mat-form-field appearance="outline" class="stretch-it field-width  branding" required>
+                        <mat-label>Purpose</mat-label>
+                        <mat-select formControlName="Purpose" required>
+                            <mat-option *ngFor="let purpose of puposeCode" [value]="purpose">
+                                {{ purpose.text }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+            <mat-divider></mat-divider>
+            <div fxLayout="row" class="divider-space">
+                <div fxFlex="100">
+                    <mat-label>FI Data Range</mat-label>
+                    <div formArrayName="FIDataRange" *ngFor="let t of fiDataRange.controls; let i = index" class="label-space">
+                        <div fxLayout="row" [formGroupName]="i" >
+                            <div fxFlex="32">
+                                <mat-form-field appearance="outline" class="stretch-it field-width  branding" >
+                                    <mat-label>From</mat-label>
+                                    <!-- <input matInput [matDatepicker]="fiFrom" formControlName="from" autocomplete="off" min="consent_start"> -->
+                                    <input matInput [matDatepicker]="fiFrom" formControlName="from" autocomplete="off" required> <!--[min]="minFIDate" -->
+                                    <mat-datepicker-toggle class="dateRange" matSuffix [for]="fiFrom"></mat-datepicker-toggle>
+                                    <mat-datepicker #fiFrom>
+                                    </mat-datepicker>
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="32">
+                                <mat-form-field appearance="outline" class="stretch-it field-width  branding">
+                                    <mat-label>To</mat-label>
+                                    <input matInput [matDatepicker]="fiTo" formControlName="to" autocomplete="off" [max]="maxFiDateRange" required> <!--[max]="maxFIdate" -->
+                                    <mat-datepicker-toggle class="dateRange" matSuffix [for]="fiTo"></mat-datepicker-toggle>
+                                    <mat-datepicker #fiTo>
+                                    </mat-datepicker>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <mat-divider></mat-divider>
+            <div fxLayout="row" class="divider-space">
+                <div fxFlex="100">
+                    <mat-label>Data life</mat-label>
+                    <div formArrayName="DataLife" *ngFor="let t of dataLife.controls; let i = index" class="label-space">
+                        <div fxLayout="row" [formGroupName]="i" >
+                            <div fxFlex="32">
+                                <mat-form-field appearance="outline" class="stretch-it field-width  branding">
+                                    <mat-label>Unit</mat-label>
+                                    <mat-select formControlName="unit" required>
+                                        <mat-option *ngFor="let unit of dataLifeUnits" [value]="unit">
+                                            {{ unit }}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="32">
+                                <mat-form-field appearance="outline" class="stretch-it field-width  branding">
+                                    <mat-label>Value</mat-label>
+                                    <input matInput type="number" min="0" formControlName="value" required>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <mat-divider></mat-divider>
+            <div fxLayout="row" class="divider-space">
+                <div fxFlex="100">
+                    <mat-label>Frequency</mat-label>
+                    <div formArrayName="Frequency" *ngFor="let t of frequency.controls; let i = index" class="label-space">
+                        <div fxLayout="row" [formGroupName]="i" >
+                            <div fxFlex="32">
+                                <mat-form-field appearance="outline" class="stretch-it field-width  branding">
+                                    <mat-label>Unit</mat-label>
+                                    <mat-select formControlName="unit" required>
+                                        <mat-option *ngFor="let unit of frequencyUnit" [value]="unit">
+                                            {{ unit }}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="32">
+                                <mat-form-field appearance="outline" class="stretch-it field-width  branding">
+                                    <mat-label>Value</mat-label>
+                                    <input matInput type="number" min="0" formControlName="value" required>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <mat-divider></mat-divider>
+            <div fxLayout="row" class="divider-space">
+                <div fxFlex="100">
+                    <mat-label>Data filter</mat-label>
+                    <div formArrayName="DataFilter" *ngFor="let t of dataFilter.controls; let i = index" class="label-space">
+                        <div fxLayout="row" [formGroupName]="i" >
+                            <div fxFlex="32">
+                                <mat-form-field appearance="outline" class="stretch-it field-width  branding" required>
+                                    <mat-label>Type</mat-label>
+                                    <mat-select formControlName="type" required>
+                                        <mat-option *ngFor="let type of dataFilterTypes" [value]="type">
+                                            {{ type }}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="32">
+                                <mat-form-field appearance="outline" class="stretch-it field-width  branding">
+                                    <mat-label>Operator</mat-label>
+                                    <mat-select formControlName="operator" required>
+                                        <mat-option *ngFor="let operator of dataFilterOperator" [value]="operator">
+                                            {{ operator }}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="32">
+                                <mat-form-field appearance="outline" class="stretch-it field-width  branding">
+                                    <mat-label>Value</mat-label>
+                                    <input matInput formControlName="value" (input)="onInputChange($event)" required>
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="2" class="remove-funds" *ngIf="dataFilter.length > 1">
+                                <a class="action remove" (click)="removeDataFilter(i)">
+                                    <mat-icon>remove_circle</mat-icon>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="add-data-filter">
+                        <a class="action upload" (click)="addDataFilter()">
+                            + Add data filter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </mat-card-content>
+    <mat-card-actions class="action-row">
+        <button mat-button class="cancel-button">Cancel</button>
+        <button mat-flat-button [ngClass]="consentForm.invalid ? 'disabled' : ''" [disabled]="consentForm.invalid" class="raise-consent-button" (click)="raiseConsent()">Raise Consent</button>
+    </mat-card-actions>
+</mat-card>
+
+<div *ngIf="isResults" class="spinner">
+    <mat-spinner ></mat-spinner>
+</div>
+

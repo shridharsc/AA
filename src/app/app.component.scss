@@ -1,0 +1,125 @@
+.example-spacer {
+    flex: 1 1 auto;
+}
+.logo{
+    padding-left: 17px;
+    margin-top: 5px;
+}
+.mat-toolbar-single-row {
+    padding: 0 16px 0 11px !important;
+    height: 60px !important;
+}
+.displayName {
+    margin-top: 0px;
+    font-size: 24px;
+    margin-bottom: 0px;
+    font-weight: bolder;
+    color: #0A00E5;
+    border-radius: 50%;
+    // background-color: #697FF8;
+    display: inline-flex;
+    // padding: 6% 22%;
+    justify-content: center;
+}
+.mdc-fab {    
+    width: 32px !important;
+    height: 32px !important;
+    background-color: #697FF8 !important;
+    box-shadow: none !important;
+}
+.displayNameActive {
+    background-color: #C4CDFD;
+    color: #5235F6;
+    border: 1px solid #5235F6;
+}
+.main-header {
+    position: sticky;
+    background: #eceffe;
+    left: 0;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+}
+.show{
+    display: none;
+}
+@media (max-width: 480px) {
+    // .main-header{
+    //     display: none;
+    // }
+}
+@media (min-width: 481px) and (max-width: 767px) {
+    // .main-header{
+    //     display: none;
+    // }
+}
+// @media (min-width: 768px) {
+    .mainOutlet{
+        height: 100vh; // 94vh;
+        display: block;
+        // overflow-y: hidden;
+        position: relative;
+    }
+    .consentmanagementoutlet {
+        height: 100vh;
+        display: block;
+        overflow: auto;
+        position: relative;
+    }
+// }
+// .menu-item {
+//     padding: 0.5%;
+//     vertical-align: middle;
+// }
+
+// md-sidenav, 
+// md-sidenav.md-locked-open, 
+// md-sidenav.md-closed.md-locked-open-add-active {
+//     min-width: 200px !important;
+//     width: 85vw !important;
+//     max-width: 400px !important;
+// } 
+
+// ul {
+//     list-style-type: none;
+//     margin: 0;
+//     padding: 0;
+//     display: flex;
+//     width: 100vw;
+//     justify-content: center;
+
+//     li {
+//         margin: 2rem;
+//         font-size: 1rem;
+//         text-decoration: underline;
+//         cursor: pointer;
+//     }
+// }
+
+// h2 {
+//     text-align: center;
+// }
+
+.profile-text {
+    padding-left: 10px;
+    vertical-align: super;
+}
+.home-body {
+    width: 100%;
+    display: flex;
+    overflow-x: hidden;
+    .left-logo {
+        width: 70%;
+        min-width: 500px;
+    }
+    .right-logo {
+        width: 30%;
+        min-width: 400px;
+    }
+}
+.support_agent {
+    background-color: #C4CDFD !important;
+    span {
+        color: #5235F6 !important;
+    }
+}

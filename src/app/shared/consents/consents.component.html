@@ -1,0 +1,7 @@
+<div *ngFor="let info of consentData" class="consent-wrapper" [ngClass]="info.type">
+    <div class="top-border" [ngClass]="info.type"></div>
+    <div class="consent-inner" (click)="sentConsent(info.value)">
+        <p><img src="./../../../assets/consent_icon.svg" />{{info.title}}</p>
+        <h3>{{info.count}}</h3>
+    </div>
+</div>

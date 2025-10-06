@@ -1,0 +1,86 @@
+.fi-request-page {
+    .header {
+        padding-left: 18px;
+
+    }
+
+    .search-filter {
+        text-align: end;
+        padding: 0 2% 0 2%;
+    }
+
+    .filter-container {
+        text-align: end;
+        padding: 2% 2% 0 2%;
+
+        .fiType-filter {
+            padding: 0 1% 0 1%;
+        }
+
+        .status-filter {
+            padding: 0 1% 0 1%;
+        }
+
+        .clear {
+            cursor: pointer;
+            padding: 0 1% 0 1%;
+        }
+    }
+
+    table {
+        width: 100%;
+    }
+
+    /* Column Widths */
+    .mat-column-number,
+    .mat-column-state {
+        max-width: 64px;
+    }
+
+    .mat-column-created {
+        max-width: 124px;
+    }
+}
+.filter-container {
+    padding: 15px 15px;
+}
+.field-width {
+    width: 47%;
+}
+
+.mdc-evolution-chip-set .mdc-evolution-chip {
+    margin-left: 15px;
+}
+
+.min-width-resp{
+    min-width: 400px !important;
+}
+.isCloaseNavbar-padd {
+    padding: 15px 40px;
+}
+.padd15-tb {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+.breadcrumb-wrapper {
+   
+    .material-icons-outlined {
+        font-size: 24px !important;
+    }
+}
+.padd-0 {
+    padding: 0px !important;
+}
+.spinner{
+    height:100vh;
+    width:100%;
+    background-color:rgba(0, 0, 0, 0.286);
+    z-index:    10;
+    top:        0; 
+    left:       0; 
+    position:   fixed;
+    mat-spinner {
+      left: 50%;
+      top: 50%;
+    }
+  }

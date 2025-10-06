@@ -1,0 +1,39 @@
+<div class="model-wrapper">
+    <div class="model-header">
+        <h3>Select Role</h3>
+        <div class="close-model"><mat-icon mat-dialog-close style="cursor: pointer">clear</mat-icon></div>
+    </div>
+   
+    <div class="form-wrapper">
+        <form [formGroup]="selectRole">
+            <!-- <mat-form-field class="full-width mb-15 branding" appearance="outline">
+                <input matInput placeholder="Role name" formControlName="name" required>
+            </mat-form-field> -->
+            <mat-form-field appearance="outline">
+                <mat-label>Roles</mat-label>
+                <mat-select [formControl]="role" multiple>
+                  <!-- <mat-select-trigger>
+                    {{role.name?.[0] || ''}}
+                    <span *ngIf="(role.value?.length || 0) > 1" class="example-additional-selection">
+                      (+{{(role.value?.length || 0) - 1}} {{role.value?.length === 2 ? 'other' : 'others'}})
+                    </span>
+                  </mat-select-trigger> -->
+                  <mat-option *ngFor="let role of rolesList" [value]="role">{{role.name | titlecase}}</mat-option>
+                </mat-select>
+              </mat-form-field>
+    
+            <!-- <mat-form-field class="full-width mb-15 branding" appearance="outline">
+                <textarea matInput
+                          cdkTextareaAutosize
+                          #autosize="cdkTextareaAutosize"
+                          cdkAutosizeMinRows="1"
+                          cdkAutosizeMaxRows="5" placeholder="Description" formControlName="description" required></textarea>
+            </mat-form-field> -->
+        </form>
+
+        <div>
+            <button class="primary" [ngClass]="isMobile ? 'mobile-btn-cancel' : 'btn-cancel'" mat-dialog-close>Cancel</button>
+            <button class="primary btn-org" [ngClass]="[role.invalid ? 'disabled':'',isMobile ? 'mobile-btn-primary' : 'btn-org']" [disabled]="role.invalid" (click)="onSubmit(role)">Assign role</button>
+        </div>
+    </div>
+</div>

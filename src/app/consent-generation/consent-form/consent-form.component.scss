@@ -1,0 +1,84 @@
+.container-card {
+    margin: 4%;
+    padding-left: 5%;
+    padding-top: 1%;
+
+    .container-card-header {
+        padding-bottom: 2%;
+    }
+
+    .stretch-it {
+        width: 80%;
+    }
+
+    .divider-space {
+        padding-top: 1%;
+    }
+
+    .label-space {
+        padding-top: 1.9%;
+    }
+
+    .add-data-filter:hover {
+        cursor: pointer;
+    }
+
+    .add-data-filter {
+        .action {
+            color: #8A3FFC;
+        }
+    }
+
+    .remove-funds {
+        margin-top: 15px;
+        text-align: center;
+        color: red;
+    }
+
+    .action-row {
+        .cancel-button {
+            border-style: solid;
+            color: #051736;
+            border-color: #284095;
+        }
+
+        .raise-consent-button {
+            margin-left: 1%;
+            color: white;
+            background-color: #284095;
+        }
+    }
+}
+.disabled {
+    opacity: 0.2;
+    cursor:not-allowed !important;
+}
+.spinner{
+  height:100vh;
+  width:100%;
+  background-color:rgba(0, 0, 0, 0.286);
+  z-index:    10;
+  top:        0; 
+  left:       0; 
+  position:   fixed;
+  mat-spinner {
+    left: 50%;
+    top: 50%;
+  }
+}
+.branding .mat-mdc-form-field .mat-mdc-floating-label.mdc-floating-label {
+    top: 16px !important;
+}
+::ng-deep .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-label--float-above {
+    --mat-mdc-form-field-label-transform: translateY( -23.75px) scale(var(--mat-mdc-form-field-floating-label-scale, 0.75));
+}
+::ng-deep {
+    .mat-mdc-select-value {
+        font-size: 14px;
+    }
+}
+::ng-deep .branding .mat-mdc-text-field-wrapper {
+    border: none !important;
+    height: 37px !important;
+    font-size: 14px;
+}

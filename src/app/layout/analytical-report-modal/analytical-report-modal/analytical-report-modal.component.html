@@ -1,0 +1,29 @@
+<div class="background-light" (click)="closeModel()"></div>
+<div [ngClass]="isMobile || isTablet ? 'analyatical_drawer-mob' : 'analyatical_drawer'">
+    <div class="header">
+        <div class="header-style"><span class="material-icons-outlined cursor-pointer" (click)="closeModel()">chevron_left</span><h3>Analytical report details</h3></div>
+    </div>
+    <div class ="content-style">
+        <p>Analytical report history</p>
+
+        <div *ngIf="!analyticalConverted" class="notFound">Data Not Found</div>
+        <div [ngClass]="isMobile || isTablet ? 'stepperStyle_mob' : 'stepperStyle'" class="margin-style" *ngIf="analyticalConverted">
+            <div *ngFor="let step of analyticalConverted; let i = index; let last = last" class="gaps ">
+              <div *ngIf="showAll || i < 1" class="step" [ngClass]="{ 'last-step': last }">
+                <div class="stepper-icon-bg"></div>
+                <span class="stepper-titlte">
+                  <div class="div-style">
+                    <div>{{ step.convertedDate }}</div>
+                    <div [ngClass]="step.comparison_status === 'Surplus' ? 'surplus' : (step.comparison_status === 'Deficit' ? 'deficit' : (step.comparison_status === 'adequate' ? 'adequate' : ''))">{{ step.comparison_status }}</div>                  </div>
+                </span>
+              </div>
+            </div>
+            <div *ngIf=" !showAll && analyticalConverted.length > 1" class="seeAll">
+              <div class="seeAll-step"></div>
+              <button (click)="seeAll()"  *ngIf="!showAll" [ngClass]="isMobile? 'seeAll-btn-mob': 'seeAll-btn'">See All</button>
+            </div>
+          </div>
+    </div>
+  
+</div>
+

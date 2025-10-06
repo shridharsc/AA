@@ -1,0 +1,21 @@
+<div class="analyticalReport"
+    [ngClass]="[(!isOpenNavbar && !isMobile) ? 'isCloaseNavbar-padd':'padd15-tb',isMobile?'padd-0':'']">
+    <div class="breadcrumb-wrapper">
+        <span style="color: #667085;" routerLink="/fiu/home" class="material-icons-outlined cursor-pointer">home </span>
+        <span style="color: #D0D5DD;" class="material-icons-outlined cursor-pointer">chevron_right</span>
+    </div>
+    
+        <div class="header">
+            <div class="title" fxFlex="100" fxFlex.xs="100">
+                <h2>Analytical Report</h2>
+            </div>
+        </div>
+
+
+        <div class="consent-ag-grid-container">
+            <app-ag-grid-community [columnDefss]="columnDefs" [apiUrl]="apiUrl" [type]="type"
+                [tableHeight]="tableHeight" [rowData]="rowData">
+            </app-ag-grid-community>
+        </div>
+</div>
+<router-outlet></router-outlet>

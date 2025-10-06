@@ -1,0 +1,43 @@
+<section>
+  <mat-card class="register-card-container">
+    <div class="register-container">
+      <h1>Register to <b>{{ subDomain | titlecase }}</b></h1>
+      <form [formGroup]="userRegistrationForm" (submit)="submit()">
+        <mat-form-field appearance="outline">
+          <mat-label>First name</mat-label>
+          <input matInput placeholder="First name" formControlName="firstName">
+          <mat-error *ngIf="submitted && formControls.firstName.errors">First name is required</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Last name</mat-label>
+          <input matInput placeholder="Last name" formControlName="lastName">
+          <mat-error *ngIf="submitted && formControls.lastName.errors">Last name is required</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput placeholder="Email" formControlName="email">
+          <mat-error *ngIf="submitted && formControls.email.errors?.required">Email is required</mat-error>
+          <mat-error *ngIf="submitted && formControls.email.errors?.email">Invalid email</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="passwordHide ? 'password' : 'text'" formControlName="password">
+          <button mat-icon-button matSuffix (click)="passwordHide = !passwordHide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="passwordHide">
+            <mat-icon>{{passwordHide ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          <mat-error *ngIf="submitted && formControls.password.errors">Password is required</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Confirm password</mat-label>
+          <input matInput [type]="confirmPasswordHide ? 'password' : 'text'" formControlName="confirmPassword">
+          <button mat-icon-button matSuffix (click)="confirmPasswordHide = !confirmPasswordHide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="confirmPasswordHide">
+            <mat-icon>{{confirmPasswordHide ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          <mat-error *ngIf="submitted && formControls.confirmPassword.errors">Confirm password is required</mat-error>
+        </mat-form-field>
+        <mat-error *ngIf="confirmPasswordError">Confirm password does not match </mat-error>
+        <button mat-flat-button color="primary">Register with {{ subDomain | titlecase }}</button>
+      </form>
+    </div>
+  </mat-card>
+</section>

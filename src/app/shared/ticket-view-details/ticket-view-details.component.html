@@ -1,0 +1,49 @@
+<div class="background-light" (click)="closeModel()"></div>
+<div [style.background]="constentStyleData?.BackgroundColorOne" [ngClass]="{'consent-detail-container-phone': isMobile, 'consent-detail-container-tab': isTablet, 'consent-detail-container' : isDesktopDevice}">
+    <div class="consent-header">
+        <div fxLayout="row">
+            <div fxFlex="80">
+                <ng-container>
+                    <div class="header-Consent-details" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily"><span class="material-icons-outlined cursor-pointer" (click)="closeModel()">chevron_left</span><h3>Ticket details</h3></div>
+                    <!-- <h2>Consent details</h2> -->
+                </ng-container>
+            </div>
+            <!-- <div fxFlex="20" class="close-button">
+                <mat-icon class="cursor-pointer" (click)="closeModel()">close</mat-icon>
+            </div> -->
+        </div>
+    </div>
+    <div class="consent-body" [ngClass]=" isMobile ? 'body-padd-mobile' : 'body-padd' ">
+
+        <div class="row" fxFlex="100">
+            <div fxFlex="40" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily">
+                <p><span class="material-symbols-outlined">barcode</span><b>Ticket id</b></p>
+                <p><span class="material-icons-outlined">priority_high</span><b>Priority</b></p>
+                <p><span class="material-symbols-outlined">check_small</span><b>Status</b></p>
+                <!-- <p><span class="material-icons-outlined">folder_copy</span><b>Category</b></p> -->
+                <p><span class="material-icons-outlined">edit_note</span><b>Subject</b></p>
+                <p><span class="material-icons-outlined">description</span><b>Description</b></p>
+            </div>
+            <div fxFlex="60" class="view-details-body" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily">
+                <p>{{ (ticketData?.key | titlecase) || '-'}}</p>
+                <p>{{ ticketData?.fields?.priority?.name || '-'}}</p>
+                <p *ngIf="ticketData?.fields?.status?.name" [ngClass]="ticketData?.fields?.status?.name === 'Cancelled' || ticketData?.fields?.status?.name === 'Resolved' ? 'bloack' : 'activestate'"><span>{{ticketData?.fields?.status?.name}}</span></p>
+                <!-- <p>{{ ticketData?.email || '-'}}</p> -->
+                <p>{{ ticketData?.fields?.summary || '-'}}</p>
+                <p>{{ ticketData?.fields?.description?.content[0]?.content[0]?.text|| '-'}}</p>
+            </div>
+        </div>
+        <div class="row" fxFlex="100">
+            <div class="tabs-wrapper">
+                <mat-tab-group [(selectedIndex)]="selectedIndex" (selectedTabChange)="onTabChange($event)">
+                    <mat-tab label="Comments"> 
+                        <app-ticket-comments></app-ticket-comments>
+                    </mat-tab>
+                    <mat-tab label="Files"> 
+                        <app-ticket-files ></app-ticket-files>
+                    </mat-tab>
+                </mat-tab-group>
+            </div>
+        </div>
+    </div>
+</div>

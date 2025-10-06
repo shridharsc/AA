@@ -1,0 +1,139 @@
+.container {
+    margin: 15px;
+
+    .boxes{
+        background-color: #F1F4FF;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    .cardSpan{
+        margin-top: 4px;
+        font-size: 20px;
+    }
+    .material-icons-outlined {
+        font-size: 19px !important;
+    }
+    .chart-card{
+        padding: 10px 5px;
+    }
+    .bgColorCard{
+        background-color: #F1F4FF;
+        border-radius: 8px;
+        margin-top: 10px;
+    }
+    .progressBarDiv{
+        padding: 3px 10px 10px;
+        margin-left: 15px;
+        p{
+            color: var(--light-base-chart-subtitle, rgba(0, 0, 0, 0.60)) !important;
+        }
+    }
+    .chart-section{
+        margin-top: 22px;
+    }
+    .rowSpace{
+        justify-content: space-between;
+    }
+    .customHeight canvas{
+        height: 450px !important;
+    }
+}
+.max-width-resp{
+    max-width: 100% !important;
+}
+.spinner-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+::ng-deep .ag-chart-wrapper{
+    border-radius: 8px;
+}
+.progress-bar1.mat-mdc-progress-bar {
+    --mdc-linear-progress-active-indicator-color: #95E38F !important;
+}
+.progress-bar2.mat-mdc-progress-bar {
+    --mdc-linear-progress-active-indicator-color: #E7E48F !important;
+}
+.progress-bar3.mat-mdc-progress-bar {
+    --mdc-linear-progress-active-indicator-color: #848391 !important;
+}
+.progress-bar4.mat-mdc-progress-bar {
+    --mdc-linear-progress-active-indicator-color: #FFD19A !important;
+}
+.progress-bar5.mat-mdc-progress-bar {
+    --mdc-linear-progress-active-indicator-color: #DBBFED !important;
+}
+.progress-bar6.mat-mdc-progress-bar {
+    --mdc-linear-progress-active-indicator-color: #FF8787 !important;
+    margin-bottom: 15px;
+}
+.mdc-linear-progress {
+    height: var(--mdc-linear-progress-track-height, 5px) !important;
+}
+.mat-mdc-progress-bar{
+    width: 96%;
+}
+.cardSpan-tab{
+    font-size: 17px !important;
+    margin-left: 5px !important;
+}
+@media (max-width: 480px) {
+    .boxes{
+        margin-bottom: 15px;
+    }
+}
+.desktop-dashboard {
+    white-space: nowrap;
+    overflow: hidden;
+}
+.min-width-resp{
+    min-width: 400px !important;
+}
+.min-width-resp-div1{
+    min-width: 700px !important;
+}
+.min-width-resp-bar{
+    min-width: 500px !important;
+}
+.min-width-resp-boxes{
+    min-width: 300px !important;
+    margin-right: 4px !important;
+}
+::ng-deep .mat-drawer-content {
+    overflow-x: hidden;
+}
+.column {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+.breadcrumb-wrapper {
+    margin-left: 0px;
+    margin-top: 0px !important;
+    .material-icons-outlined {
+        font-size: 24px !important;
+    }
+}
+.isCloaseNavbar-padd {
+    padding: 15px 40px;
+    margin: unset !important;
+}
+.padd15-tb {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+.padd-0 {
+    padding: 0px !important;
+}
+::ng-deep .userGroup .mat-mdc-text-field-wrapper {
+    border: none !important;
+    height: 37px !important;
+    font-size: 14px;
+    margin-top: 7px;
+}
+.heder{
+    display: flex;
+    justify-content: space-between;
+}

@@ -1,0 +1,22 @@
+<div class="org-setting-page" *ngIf="isLoggedin">
+    <div class="header">
+            <h2>Settings</h2>
+    </div>
+    <div class="tabs-wrapper">
+        <mat-tab-group [(selectedIndex)]="selectedIndex" (selectedTabChange)="onTabChange($event)">
+            <!-- <mat-tab label="UI customization"> 
+                <app-branding></app-branding>
+            </mat-tab> -->
+            <mat-tab label="Users" *ngIf="isAdmin()"> 
+                <app-admin-management></app-admin-management>
+            </mat-tab>
+            <mat-tab label="Roles"> 
+                <app-role-configaration></app-role-configaration>
+            </mat-tab>
+            <mat-tab label="Account aggregators"> 
+                <app-account-aggregator></app-account-aggregator>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</div> 
+<router-outlet></router-outlet>

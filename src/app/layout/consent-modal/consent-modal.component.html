@@ -1,0 +1,386 @@
+<div class="background-light" (click)="closeModel()"></div>
+<div [ngClass]="{'consent-detail-container-phone': isMobile, 'consent-detail-container-tab': isTablet, 'consent-detail-container' : isDesktopDevice}">
+    <div class="consent-header">
+        <div fxLayout="row">
+            <div fxFlex="80">
+                <ng-container>
+                    <div class="header-Consent-details"><span class="material-icons-outlined cursor-pointer" (click)="closeModel()">chevron_left</span><h3>Consent details</h3></div>
+                </ng-container>
+            </div>
+           
+        </div>
+    </div>
+    <div class="Tab-style" [ngClass]="isPortrait ? 'potraite-tab-view' : 'consent-body'">
+        <mat-tab-group animationDuration="0ms">
+            <mat-tab label="Consent details">
+                <div class="row margin-style" fxFlex="100" style="display: block !important; margin-bottom: 30px;">
+                  <div fxFlex="40">
+                      <p><span class="material-icons-outlined">person</span><b>Customer id</b></p>
+                      <p><span class="material-symbols-outlined">target</span><b>Purpose</b></p>
+                      <p><span class="material-icons-outlined">verified_user</span><b>Consent Mode</b></p>
+                      <p><span class="material-icons-outlined">date_range</span><b>Consent validity</b></p>
+                      <p><span class="material-icons-outlined">verified_user</span><b>Consent Type</b></p>
+                      <p><span class="material-icons-outlined">date_range</span><b>Date range</b></p>
+                      <p><span class="material-symbols-outlined">download</span><b>Fetch Type</b></p>
+                      <p><span class="material-icons-outlined">sync_alt</span><b>Data frequency</b></p>
+                      <p><span class="material-icons-outlined">hourglass_empty</span><b>Data life</b></p>
+                      <p><span class="material-icons-outlined">filter_alt</span><b>Data filter</b></p>
+                      <p><span class="material-icons-outlined">account_tree</span><b>Account aggregator</b></p>
+                      <p [ngStyle]="isMobile || isTablet ? {'margin-bottom' : '20px'} : {}"><span class="material-icons-outlined">privacy_tip</span><b>Consent Handle</b></p>
+                      <p *ngIf="consentData?.sessionId"><span class="material-icons-outlined" [ngStyle]="isMobile || isTablet ? {'margin-bottom' : '20px'} : {}">
+                        verified_user</span><b>Session Id</b></p>
+                  </div>
+                  <div fxFlex="60" class="view-details-body">
+                      <p><button *ngIf="firstletter" mat-mini-fab color="primary" class="displayName">{{firstletter}}</button>{{consentData?.Customer?.id ? consentData?.Customer?.id : '-'}}</p>
+                      <p>{{ (consentData?.Purpose?.text | titlecase)  || '-'}}</p>
+                      <p>{{ (consentData?.consentMode | titlecase) || '-'}}</p>
+                      <p>{{consentData?.consentStart | date}} - {{consentData?.consentExpiry | date}}</p>
+                      <p>{{ (consentData?.consentTypes.toString() | titlecase) || '-'}}</p>
+                      <p>{{consentData?.FIDataRange?.from | date}} - {{consentData?.FIDataRange?.to | date}}</p>
+                      <p>{{ (consentData?.fetchType | titlecase) || '-'}}</p>
+                      <p *ngIf="consentData?.Frequency?.value == 1">{{consentData?.Frequency?.value ? consentData?.Frequency?.value : '-'}} time a {{ (consentData?.Frequency?.unit | titlecase) || '-'}}</p>
+                      <p *ngIf="consentData?.Frequency?.value !== 1">{{consentData?.Frequency?.value ? consentData?.Frequency?.value : '-'}} times a {{ (consentData?.Frequency?.unit | titlecase) || '-'}}</p>
+                      <p>{{consentData?.DataLife?.value ? consentData?.DataLife?.value : '-'}} {{ (consentData?.DataLife?.unit | titlecase) || '-'}}</p>
+                      <p *ngIf="consentData?.DataFilter[0]?.type == 'TRANSACTIONAMOUNT'">Transaction Amount</p>
+                      <p *ngIf="consentData?.DataFilter[0]?.type == 'TRANSACTIONTYPE'">Transaction Type</p>
+                      <p>{{consentData?.aggregator_id ? consentData?.aggregator_id : '-'}}</p>
+                      <p [ngStyle]="isMobile || isTablet ? {'display' : 'block'} : {}">
+                        {{consentData?.consentHandle ? consentData?.consentHandle : '-'}}
+                        <span *ngIf="consentData?.consentHandle" class="material-symbols-outlined copy-icon" matTooltip="copy" [cdkCopyToClipboard]="consentData?.consentHandle"  matTooltipPosition="above"
+                         (click)="copyConsentHandle(consentData?.consentHandle)" > content_copy </span>
+
+                        <!-- <button class="copy-btn" [ngClass]="isMobile || isTablet ? 'copy-btn-mob' : ''" *ngIf="consentData?.consentHandle" [cdkCopyToClipboard]="consentData?.consentHandle" 
+                          (click)="copyConsentHandle(consentData?.consentHandle)">
+                          <span class="material-symbols-outlined"> content_copy </span>
+                          <span class="copy-text"> {{isCopyConsentHandle}} </span>
+                        </button> -->
+                      </p>
+                      <p *ngIf="consentData?.sessionId" [ngStyle]="isMobile || isTablet ? {'display' : 'block'} : {}">
+                        {{consentData?.sessionId ? consentData?.sessionId : '-'}}
+                        <span *ngIf="consentData?.sessionId" class="material-symbols-outlined copy-icon" matTooltip="copy" [cdkCopyToClipboard]="consentData?.sessionId" matTooltipPosition="above"
+                        (click)="copySessionId(consentData?.sessionId)" > content_copy </span>
+                        <!-- <button class="copy-btn" [ngClass]="isMobile || isTablet ? 'copy-btn-mob' : ''" *ngIf="consentData?.sessionId" [cdkCopyToClipboard]="consentData?.sessionId" 
+                          (click)="copySessionId(consentData?.sessionId)">
+                          <span class="material-symbols-outlined"> content_copy </span>
+                          <span class="copy-text"> {{isCopySessionId}} </span>
+
+                        </button> -->
+                      </p>
+                  </div>
+              </div>
+              <div class="row" [ngClass]="isPortrait ? 'consent-potraite-view' : 'consent-view'" fxFlex="100" *ngIf="consentData && consentData.accounts">
+                  <p><b>Linked accounts</b></p>
+                  <div class="bank-details" *ngFor="let account of consentData.accounts;let i = index">
+                      <h2><span class="material-symbols-outlined" style="font-size: 20px;">
+                          account_balance
+                          </span> {{account.fipId | titlecase}}</h2> 
+                      <div class="details-inner">
+                          <p class="fiType-info"><span class="fyType" [ngClass]="[account?.fiType === 'SIP' ? 'sip': account?.fiType === 'RECURRING_DEPOSIT' ? 'rDeposit' : account?.fiType === 'DEPOSIT' ? 'deposit' : account?.fiType === 'TERM_DEPOSIT' ? 'teamDeposit' : account?.fiType === 'GOVT_SECURITIES' ? 'govSecurity' : account?.fiType === 'CIS' ? 'cis' : account?.fiType === 'CP' ? 'cp' : account?.fiType === 'EQUITIES' ? 'equities' : account?.fiType === 'BONDS' ? 'bonds' : account?.fiType === 'REIT' ? 'reit' : account?.fiType === 'DEBENTURES' ? 'debentures' : account?.fiType === 'MUTUAL_FUNDS' ? 'mutualFunds' : account?.fiType === 'ETF' ? 'etf' : account?.fiType === 'IDR' ? 'idr' : account?.fiType === 'AIF' ? 'aif' : account?.fiType === 'INSURANCE_POLICIES' ? 'insurance' : account?.fiType === 'NPS' ? 'nps' : account?.fiType === 'INVIT' ? 'invit' : account?.fiType === 'OTHER' ? 'other' :'hide']"><img [src]="selectedImageURL" style="margin-right: 5px;width: 20px;height: 20px;margin-top: -2px;"> {{ (account?.fiType.toString() | lowercase) || '-'}} </span></p>
+                          <div class="bank-number">
+                              <div class="saving" [ngClass]="isMobile ? 'mobile-width':''">
+                                  <p><span>{{account.accType}}</span></p>
+                                  <p>{{account.maskedAccNumber}}</p>
+                              </div>
+                             
+                          </div>
+                      </div>
+                  </div>
+              </div>
+            </mat-tab>
+            <!-- ----------old consent Timeline ------------------------- -->
+            <!-- <mat-tab label="Consent Timeline">
+                <div *ngIf="!consentTrailData" class="notFound">Data Not Found</div>
+                <div [ngClass]="isMobile ? 'stepperStyle_mob' : 'stepperStyle' " class="margin-style" *ngIf="consentTrailData">
+                    <div *ngFor="let step of consentTrailData; let last = last" [ngClass]="(step.status === 'ACTIVE'  || step.status === 'READY') ? 'done-status' : 'pending-status' " class="gaps">
+                      <div class="step" [ngClass]="{'last-step': last}">
+                        <div class="stepper-icon-bg">
+                          <mat-icon class="stepper-icon">done</mat-icon>
+                        </div>
+                        <div class ="stepper-tilte">
+                          {{step.stage}}
+                          <div class="sub-title">
+                            <span> {{ step.date }} </span>
+                            <span style="margin-left: 20px;"> {{ step.time }} </span>
+                          </div> 
+                        </div>
+                      </div>
+                      
+                    </div>
+                  </div>
+            </mat-tab> -->
+            <!-- ----------------Consent Timeline -------------------------- -->
+             <mat-tab label="Consent Timeline">
+                <div *ngIf="!consentTrailData" class="notFound">Data Not Found</div>
+                <div [ngClass]="isMobile || isTablet ? 'stepperStyle_mob' : 'stepperStyle' " class="margin-style" *ngIf="consentTrailData">
+                    <div *ngFor="let step of consentTrailData; let last = last" class="gaps">
+                      <div class="step" [ngClass]="{'last-step': last}"  >
+                        <div class="stepper-icon-bg"></div>
+                        <div class ="stepper-tilte">
+                          <span style="color: black; margin-left: 5px;">
+                            <mat-icon *ngIf="step.status === 'ACTIVE'  || step.status === 'READY'" class="stepper-icon">done</mat-icon>
+                            {{ step.stage }}
+                            <ng-container *ngIf="step?.date">, {{ step.date }}</ng-container>
+                            <ng-container *ngIf="step?.time">, {{ step.time }}</ng-container>
+                          </span>
+                        </div>
+                      </div>
+                      
+                    </div>
+                  </div>
+            </mat-tab>
+            <!-- --------Scheduler History-------  -->
+            <mat-tab label="Scheduled history" *ngIf="consentData.fetchType !=='ONETIME' && checkPermission('read-scheduler')">
+                <div  fxFlex="100" class="scheduler-header" *ngIf="!isNewScheduler">
+                    <div fxFlex="50">
+                        <!-- <p>Scheduler activity</p> -->
+                    </div>
+                    <div fxFlex="50" class="scheduler-btn" *ngIf="checkPermission('create-scheduler')"> 
+                        <button class="btn btn-primary btn-org" (click)="newScheduler()">New Scheduler</button>
+                    </div>
+                </div>
+
+                <div fxFlex="100" *ngIf="isNewScheduler">
+                    <div class="header-activity">
+                        <p>Set schedule details</p>
+                    </div>
+                    <form [formGroup]="addScheduler" [ngClass]="isMobile ? 'mobile-scheduler-form':'scheduler-form'">
+                        <div fxFlex="100">
+                            <mat-form-field class="full-width  branding" appearance="outline" [ngClass]="isMobile?'mobile-field-width':''">
+                                <mat-label>Task name</mat-label>
+                                <input matInput formControlName="taskName">
+                            </mat-form-field>
+                        </div>
+
+                        <div fxFlex="100" fxLayout="row" fxLayoutGap="16px" fxLayout.xs="column" fxLayoutGap.xs="0px">
+                            <div fxFlex="50" fxFlex.xs="100"> 
+                                <mat-form-field class="full-width branding" appearance="outline" [ngClass]="isMobile?'mobile-field-width':''">
+                                    <mat-label>Comparison key</mat-label>
+                                    <input matInput formControlName="comparisonKey">
+                                </mat-form-field>
+                            </div>
+
+                            <div fxFlex="50" fxFlex.xs="100">
+                                <mat-form-field class="full-width branding" appearance="outline" [ngClass]="isMobile?'mobile-field-width':''">
+                                    <mat-label>Comparison value</mat-label>
+                                    <input matInput formControlName="comparisonValue">
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div fxFlex="100">
+                            <mat-form-field class="full-width mb-15 branding" appearance="outline" [ngClass]="isMobile?'mobile-field-width':''">
+                                <mat-label>Expression</mat-label>
+                                <!-- <input matInput formControlName="expression"> -->
+                                <mat-select formControlName="expression">
+                                    <mat-option *ngFor="let operator of dataFilterOperator" [value]="operator.value">
+                                        {{ operator.display | titlecase }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                       <div class="scheduler-content">
+                        <h4>Option 1</h4>
+                       
+                        <div fxFlex="100" fxLayout="row" fxLayoutGap="16px"  fxLayout.xs="column" fxLayoutGap.xs="0px">
+                            <div fxFlex="50" fxFlex.xs="100"> 
+                                <mat-form-field class="full-width branding" [ngClass]="!isMobile ? 'mb-15' : ''" appearance="outline">
+                                    <mat-label>Hours</mat-label>
+                                    <mat-select formControlName="hours" (selectionChange)="translateToString()">
+                                        <mat-option *ngFor="let hours of listofhours" [value]="hours.value">{{hours.value}} </mat-option>
+                                        </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="50" fxFlex.xs="100"> 
+                                <mat-form-field class="full-width branding" [ngClass]="!isMobile ? 'mb-15' : ''" appearance="outline">
+                                    <mat-label>Minutes</mat-label>
+                                    <mat-select formControlName="minutes" (selectionChange)="translateToString()">
+                                        <mat-option *ngFor="let minute of listofMinutes" [value]="minute.value">{{minute.value}} </mat-option>
+                                        </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div fxFlex="100" fxLayout="row" fxLayoutGap="16px" fxLayout.xs="column" fxLayoutGap.xs="0px">
+                            <div fxFlex="50" fxFlex.xs="100"> 
+                                <mat-form-field class="full-width branding" [ngClass]="!isMobile ? 'mb-15' : 'mobile-field-width'" appearance="outline">
+                                    <mat-label>Day of month</mat-label>
+                                    <!-- <input matInput formControlName="dayOfMonth"> -->
+                                    <mat-select formControlName="dayOfMonth" (selectionChange)="translateToString()">
+                                        <mat-option *ngFor="let month of listDayofMonths" [value]="month.value">{{month.value}} </mat-option>
+                                        </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="50" fxFlex.xs="100"> 
+                                <mat-form-field class="full-width branding" [ngClass]="!isMobile ? 'mb-15' : 'mobile-field-width'" appearance="outline">
+                                    <mat-label>Month</mat-label>
+                                    <mat-select formControlName="month" multiple (selectionChange)="translateToString()">
+                                        <mat-option *ngFor="let month of listofMonth" [value]="month.value">{{month.label}} </mat-option>
+                                        </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div fxFlex="100" fxLayout="row" fxLayoutGap="16px" fxLayout.xs="column" fxLayoutGap.xs="0px">
+                            <div fxFlex="50" fxFlex.xs="100"> 
+                                <mat-form-field class="full-width branding" [ngClass]="!isMobile ? 'mb-15' : 'mobile-field-width'" appearance="outline">
+                                    <mat-label>Day of Week</mat-label>
+                                    <mat-select formControlName="dayofWeek" (selectionChange)="translateToString()">
+                                        <mat-option *ngFor="let Week of listofWeek" [value]="Week.value">{{Week.label}} </mat-option>
+                                        </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="50" fxFlex.xs="100"> 
+                                <!-- <mat-form-field class="full-width branding" [ngClass]="!isMobile ? 'mb-15' : 'mobile-field-width'" appearance="outline">
+                                    <mat-label>Year</mat-label>
+                                    <mat-select formControlName="year" (selectionChange)="translateToString($event)">
+                                        <mat-option *ngFor="let year of listofYears" [value]="year.value">{{year.value}} </mat-option>
+                                        </mat-select>
+                                </mat-form-field> -->
+                            </div>
+                        </div> 
+
+                        <p class="translator-bold" *ngIf="cronConverted">"{{cronConverted}}"</p>
+                        <!-- <div fxFlex="50"> 
+                            <button (click)="translateToString()">Translator</button>
+                        </div> -->
+                        <!-- <br> -->
+                        <div fxFlex="100">
+                            <div fxFlex="50" fxFlex.xs="100"> 
+                                <mat-form-field class="full-width branding" [ngClass]="!isMobile ? 'mb-15' : 'mobile-field-width'" appearance="outline">
+                                    <mat-label>Limit</mat-label>
+                                    <input matInput formControlName="limit">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                       </div>
+
+                       <div><p  class="option-border">OR</p></div>
+
+                       <div class="scheduler-content">
+                            <h4>Option 2</h4>
+                            <div fxFlex="50"  fxFlex.xs="100">
+                                  <mat-form-field class="full-width branding" appearance="outline">
+                                    <input matInput [ngxMatDatetimePicker]="picker1" placeholder="Schedule time"
+                                    formControlName="schedulerTime" [min]="minDate" [max]="maxDate" [disabled]="disabled">
+                                    <ngx-mat-datepicker-toggle matSuffix [for]="picker1"></ngx-mat-datepicker-toggle>
+                                    <ngx-mat-datetime-picker #picker1 [showSpinners]="showSpinners" [showSeconds]="showSeconds"
+                                      [stepHour]="stepHour" [stepMinute]="stepMinute" [stepSecond]="stepSecond" [touchUi]="touchUi"
+                                       [enableMeridian]="enableMeridian" [disableMinute]="disableMinute" >
+                                      <ngx-mat-datepicker-actions>
+                                        <button mat-button ngxMatDatepickerCancel>Cancel</button>
+                                        <button mat-raised-button color="primary" ngxMatDatepickerApply >Apply</button>
+                                      </ngx-mat-datepicker-actions>
+                                    </ngx-mat-datetime-picker>
+                                  </mat-form-field>
+                                  
+                            </div>
+                       </div>
+                    </form>
+                    <div class="buttons-section">
+                        <button mat-button class="cancel" (click)="cancel()">Cancel</button>
+                        <button submit mat-button class="btn-org" (click)="onSubmit()">Save</button>
+                    </div>
+                </div>
+
+                <div [ngClass]="isMobile ? 'newstepperStyle_mob' : 'newstepperStyle' " class="margin-style " *ngIf="schedulerConverted && !isNewScheduler">
+                    <div class="title-style">
+                      <!-- <span class="material-symbols-outlined">resume</span> -->
+                      <p style="font-size: 16px; align-items: center;">Scheduler history</p>
+    
+                    </div>
+                   <div class="scroller" style="margin-top: 10px;">
+                    <!-- <div *ngIf="!schedulerConverted.length" class="notFound">Data Not Found</div> -->
+                    <!-- <div class="schedulerHistory" *ngFor="let schedulers of schedulerConverted; let outerIndex = index;">
+                      button for pause/resume
+                      <div class="placement-btn">
+                        <p style="align-items: center;"> {{schedulerConverted[outerIndex][0]?.data?.data?.queuename }} </p>
+                        <div style="align-content: center;">
+                          <button class="btn-style-pause" (click)="pauseScheduler(schedulerConverted[outerIndex][0]?.data?.data?.queuename, outerIndex)" *ngIf="!schedulerPauseState[outerIndex]">
+                            Pause <mat-icon class="btn-icon-pause">pause</mat-icon>
+                          </button>                        
+                          <button class="btn-style-pause" (click)="resumeScheduler(schedulerConverted[outerIndex][0]?.data?.data?.queuename, outerIndex)" *ngIf="schedulerPauseState[outerIndex]">
+                            Resume <mat-icon class="btn-icon-pause">play_arrow</mat-icon>
+                          </button>                     
+                         </div>
+                      </div>
+                      display job by queueName
+                        <div *ngFor="let activity of schedulers; let i = index; let last = last"   class="gaps done-status">
+                          
+                            <div  *ngIf="showAllSteps[outerIndex] || i < 4" class="step" [ngClass]="{'last-step': last}">
+                              
+                              <div class="newstepper-icon-bg"></div>
+                              <div class ="newstepper-tilte">
+                                
+                                  <div>
+                                      {{activity.convertedDate ? activity.convertedDate : '-'}}
+                                       {{ step.date }}
+                                      {{ step.time }} -->
+                                      <!-- <span [ngStyle] = "{color : step.stage === 'upcomming' ? 'blue' :'black'}">  
+                                          {{ step.stage === 'upcomming' || step.stage === 'done' ? '(' + step.stage + ')' : '' }} 
+                                      </span> -->
+                                  <!-- </div>  -->
+                                 <!-- <div *ngIf = "step.stage === 'upcomming'" style="font-weight: 600;">
+                                      <span class="material-symbols-outlined" style="color: black;"> border_color </span>
+                                      <span class="material-symbols-outlined" style="color: red;"> delete </span>
+                                 </div>
+                                 <div *ngIf = "step.stage === 'failed'" style="font-weight: 500;">
+                                      <span class="material-symbols-outlined" style="color: black;"> refresh </span>
+                                 </div> -->
+                              <!-- </div>
+                            </div>
+                            
+                          </div>
+                          <div *ngIf="!showAllSteps[outerIndex] && schedulers.length > 4" class="seeAll">
+                            <div class="seeAll-step"></div>
+                            <button (click)="showAllSteps[outerIndex] = true" class="seeAll-btn">See All</button>
+                          </div>
+                    </div> --> 
+
+                    
+                    <div class="schedulerHistory" *ngFor="let schedulers of schedulerConverted; let outerIndex = index;">
+                        <!-- Button for pause/resume -->
+                        <div class="placement-btn">
+                          <p style="align-items: center;"> {{ schedulers[0]?.jobs[0]?.data?.data?.queuename }} </p>
+                          <div style="align-content: center;">
+                            <button
+                              class="btn-style-pause"
+                              (click)="pauseScheduler(schedulers[0]?.jobs[0]?.data?.data?.queuename, outerIndex)"
+                              *ngIf="!schedulers[0].isPaused"
+                            >
+                              Pause <mat-icon class="btn-icon-pause">pause</mat-icon>
+                            </button>
+                            <button
+                              class="btn-style-pause"
+                              (click)="resumeScheduler(schedulers[0]?.jobs[0]?.data?.data?.queuename, outerIndex)"
+                              *ngIf="schedulers[0].isPaused"
+                            >
+                              Resume <mat-icon class="btn-icon-pause">play_arrow</mat-icon>
+                            </button>
+                          </div>
+                        </div>
+                      
+                        <!-- Display jobs by queueName -->
+                        <div *ngFor="let job of schedulers[0].jobs; let i = index; let last = last" class="gaps done-status">
+                          <div *ngIf="showAllSteps[outerIndex] || i < 4" class="step" [ngClass]="{ 'last-step': last }">
+                            <div class="newstepper-icon-bg"></div>
+                            <div class="newstepper-tilte">
+                              <div>
+                                {{ job.convertedDate ? job.convertedDate : '-' }}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      
+                        <div *ngIf="!showAllSteps[outerIndex] && schedulers[0].jobs.length > 4" class="seeAll">
+                          <div class="seeAll-step"></div>
+                          <button (click)="showAllSteps[outerIndex] = true" class="seeAll-btn">See All</button>
+                        </div>
+                      </div>
+                   </div>
+                </div>
+            </mat-tab>
+            <!-- -------------------------------- -->
+          </mat-tab-group>
+    </div>
+</div>

@@ -1,0 +1,401 @@
+.container-body {
+    margin-top: 40px;
+    background-color: #FFFDF7;
+    padding: 20px;
+    border-radius: 10px;
+}
+.container-body-phone {
+    padding: 3px !important;
+}
+.container-right {
+    margin-left: 10%;
+}
+.min-width-resp{
+    min-width: 300px !important;
+}
+.preview-wrapper {
+    border: 1px solid #F0F0FC;
+    padding: 5px 0px;
+    margin: 5px;
+    border-radius: 15px;
+    padding-bottom: 0px;
+    margin-bottom: 30px;
+    .product-label {
+        padding-left: 20px;
+        padding-top: 10px;
+        padding-bottom: 0px;
+        font-size: 14px;
+        color: #1D1B4B;
+        font-weight: 600;
+    }
+    .preview-inner {
+        background: #E0E8FF;
+        padding: 10px 15px;
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+        padding-bottom: 40px;
+        position: relative;
+        margin-top: 75px;
+        p {
+            font-size: 14px;
+            color: #1D1B4B;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            margin: 0px;
+            padding-bottom: 7px;
+            span {
+                color: #1D1B4B;
+                font-style: normal;
+                font-weight: 600;
+                line-height: normal;
+                font-size: 14px; 
+            }
+        }
+        span {
+            .mat-icon {
+                font-size: 11px;
+                vertical-align: middle;
+            }
+        }
+        .preview-header {
+            margin: 0px;
+            padding-bottom: 5px;
+            padding-top: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            mat-icon {
+                float: right;
+            }
+        }
+        .inner-body {
+            margin-top: 10px;
+        }
+    }
+    
+}
+.min-width-resp{
+    min-width: 500px !important;
+}
+span.asterisk-if-mandatory::after {
+    content: " *";
+    color: red;
+}
+.right-body {
+    width: 100%;
+    display: flex;
+}
+.field-width{
+    width: 50%;
+}
+.field-width .mat-mdc-form-field{
+    width: 100%;
+}
+
+.create-label {
+    margin-right: -80px;
+    margin-top: 10px;
+    p {
+        margin: 0px;
+        color: #49454F;
+        font-weight: 400;
+        font-size: 13px;
+        a {
+            font-weight: 500;
+            color: #49454F;
+        }
+    }
+}
+.chipList {
+    right: 0px;
+    position: relative;
+    display: flex;
+    flex-direction: row-reverse;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    overflow-y: auto;
+    max-height: 70px;
+    overflow-x: hidden;
+    padding-right: 5px
+}
+.productChipList {
+    position: relative;
+    display: flex;
+    flex-direction: row-reverse;
+    margin-top: 10px;
+    float: left;
+    padding-right: 5px;
+    overflow-y: auto;
+    max-height: 65px;
+    overflow-x: hidden;
+    padding-right: 5px;
+    flex-wrap: wrap;
+}
+.chip-icon {
+    font-size: 17px;
+    padding-left: 10px;
+    padding-top: 1px;
+}
+.mdc-evolution-chip-set .mdc-evolution-chip {
+    margin-left: 15px;
+    height: 26px;
+}
+.mt-10 {
+    margin-top: 10px;
+}
+.text-align {
+    font-size: 24px;
+    color: #1D1B4B;
+}
+.alpha {
+    padding-top: 10px;
+    padding-left: 2px;
+    padding-right: 2px;
+}
+.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+.disabled-continue {
+    background: #79747E !important;
+    cursor: not-allowed !important;
+    pointer-events: none;
+}
+.error-message {
+    p {
+        margin: 0px;
+        padding-top: 10px;
+        padding-left: 20px;
+        font-size: 13px;
+        color: red;
+    }
+}
+
+.error-messages {
+    margin: 0px;
+    font-size: 13px;
+    color: red;
+}
+
+.footer-button {
+margin-top: 60px;
+display: flex;
+justify-content: end;
+}
+.footer-button-desktop{
+    min-width: 1048px !important;
+}
+.column {
+    display: flex !important;
+    flex-direction: column !important;
+} 
+  /* Responsive styling for smaller screens (e.g., mobile) */
+//   @media (max-width: 600px) {
+    .mobile-container{
+
+    .text-align {
+        font-size: 15px;
+        font-weight: 600;
+    }
+    .forId{
+        width: 52%;
+        margin-left: 3%;
+    }
+    .forAA{
+        width: 36%;
+    }
+    .preview-wrapper {
+        .preview-inner{
+            margin-top: 25%;
+        }
+    }
+    .create-label{
+        float: none !important;
+        margin-right: 0px !important;
+        text-align: center;
+        background-color: #FFFCF2;
+        padding: 2%;
+    }
+    .divCon{
+        float: none !important;
+        margin-right: 0px;
+        position: fixed;
+        bottom: 4%;
+        left: 50%;
+        width: 100%;
+        transform: translateX(-50%);
+        background-color: #FFF;
+    }
+    .fixButtons{
+        position: fixed;
+        bottom: 10%;
+        left: 50%;
+        width: 100%;
+        transform: translateX(-50%);
+        background-color: #FFF;
+    }
+    .continue{
+        margin-left: 15px;
+        margin-right: 10px;
+        width: 93%;
+    }
+    .container-right {
+        margin-left: 0%;
+    }
+    .chipList {
+        right: 2%;
+        padding-left: 5px;
+    }
+    .resScroll{
+        max-height: 40vh !important;
+        overflow-y: auto !important;
+    }
+    .fixContent{
+        position: fixed;
+        bottom: 0;
+    }
+}
+
+//   }
+@media (max-width: 480px) {
+}
+@media (min-width: 481px) and (max-width: 767px) {
+    .field-width{
+        width: 45% !important;
+    }
+    // .create-label {
+    //     margin-right: 2%;
+    // }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+    .field-width{
+        width: 46% !important;
+    }
+    // .create-label {
+    //     margin-right: -17%;
+    // }
+}
+.width-100 {
+    width: 100%;
+}
+.form-container{
+    padding: 10px;
+    border-radius: 5px;
+    background: #FAFAFA;
+}
+.imgLogo{
+    margin-bottom: 5%;
+ }
+ .labelClass {
+    justify-content: space-between;
+    align-items: center;
+}
+.column {
+    display: flex !important;
+    flex-direction: column !important;
+}
+.new-consent-btn button {
+    float: right;
+}
+.new-consent-btn {
+    margin-top: 10px;
+}
+.addMore {
+    float: right;
+    cursor: pointer;
+    color: #5235F6;
+    line-height: 20px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+  }
+  .form-scroll {
+    max-height: 59rem;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .remove-consent{
+    position: relative;
+    float: right;
+    bottom: 2px;
+  }
+  .checkcircleSize {
+    font-size: 17px !important;
+    color: red;
+}
+.form-container .product-header {
+    padding: 0px;
+    margin: 0px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    display: flex;
+    font-weight: 600;
+}
+.cDetailsText {
+    margin: 0px 3px 0px 2px;
+    font-weight: 600;
+}
+.form-container .product-header img {
+    width: 17px;
+}
+.imgLogo{
+    margin-bottom: 5%;
+}
+.verified {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+.branding .mat-mdc-form-field .mat-mdc-floating-label.mdc-floating-label {
+    top: 16px !important;
+}
+::ng-deep .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-label--float-above {
+    --mat-mdc-form-field-label-transform: translateY( -23.75px) scale(var(--mat-mdc-form-field-floating-label-scale, 0.75));
+}
+::ng-deep {
+    .mat-mdc-select-value {
+        font-size: 14px;
+    }
+}
+::ng-deep .branding .mat-mdc-text-field-wrapper {
+    border: none !important;
+    height: 37px !important;
+    font-size: 14px;
+}
+.min-width-resp{
+    min-width: 500px !important;
+}
+.min-width-button{
+    min-width: 350px !important;
+}
+.Mandatory{
+    padding-left: 7px;
+}
+.deleteIcon{
+    font-size: 22px;
+}
+.ml-60 {
+    margin-left: 60px;
+}
+.portrait-left-side {
+    max-width: 50% !important;
+}
+.portrait-right-side {
+    max-width: 50% !important;
+}
+.max-width-resp {
+    max-width: 100% !important;
+}
+.imgLogo{
+    margin-bottom: 5%;
+}
+.ml-7 {
+    margin-left: 7px;
+}
+.tab-container-right {
+    margin-left: 3% !important;
+}
+.mobile-form {
+    max-height: 25vh!important;
+    overflow-y: auto!important;
+}

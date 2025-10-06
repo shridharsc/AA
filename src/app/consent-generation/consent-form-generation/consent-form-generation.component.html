@@ -1,0 +1,220 @@
+<div class="container" [ngClass]="{'mobile-container': isMobile}">
+    <p class="text-align" [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily" [ngClass]="isDesktopDevice ? 'min-width-resp' : ''">Consent Form</p>
+    <div class="container-body" [ngClass]="{'container-body-phone': isMobile}">
+        <div fxLayout="row" [ngClass]="{'column': isMobile}">
+            <div fxFlex="40" fxFlex.xs="100%" fxFlexFill class="form-data" [ngClass]="{'min-width-resp':isDesktopDevice , 'portrait-left-side' : isPortrait , 'left-box-tab': isLandscape}">
+                <form [formGroup]="consentCreateForm" class="form-scroll" [ngClass]="isMobile ? 'mobile-form':''">
+                    <div class="form-product" formArrayName="consent"
+                      *ngFor="let item of consent.controls; let i = index;">
+                      <!-- [style.background]="constentStyleData?.BackgroundColorTwo" -->
+                      <div class="form-container" [formGroupName]="i">
+                        <div class="full-width remove-consent" *ngIf="consent.controls.length > 1">
+                            <mat-icon class="cursor-pointer deleteIcon" (click)="removeDataFilter(i)">delete_outline</mat-icon>
+                        </div>
+                        <div class="product-header" fxLayout="row" [ngClass]="{'column': isMobile}">
+                            <div fxFlex="50" fxFlex.xs="100%" fxFlexFill>
+                                <div fxLayout="row">
+                                <img class="imgLogo" src="./../../assets/consent_icon.svg" />
+                                <p class="cDetailsText"> Consent details </p>
+                                <mat-icon mat-list-icon class="menu-item checkcircleSize" [ngClass]="consentCreateForm.valid ? 'checkcircle' : ''">check_circle_outline</mat-icon>
+                                </div>
+                            </div>
+                            <div fxFlex="50" fxFlex.xs="100%" fxFlexFill>
+                                <p class="full-width verified">
+                                    <label class="Mandatory">Mandatory</label>
+                                    <mat-slide-toggle formControlName="verified" class="ml-7"></mat-slide-toggle>
+                                </p>
+                            </div>
+                        </div>
+                        <div fxLayout="row" class="full-width branding">
+                            <!-- <label>Consent Type</label> -->
+                            <mat-form-field fxFlex="48" class="width-48 stretch-it" appearance="fill" appearance="outline">
+                                <mat-label>Consent Mode</mat-label>
+                                <mat-select formControlName="consentMode">
+                                    <mat-option *ngFor="let type of consentMode" [value]="type.value">{{type.display | titlecase}}</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field fxFlex="49" class="ml-15 full-width width-49 stretch-it" appearance="fill" appearance="outline">
+                                <mat-label>Purpose</mat-label>
+                                <mat-select formControlName="Purpose">
+                                    <mat-option *ngFor="let type of extractedValues" [value]="type">{{type.text}}</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        <div class="full-width branding">
+                            <mat-form-field class="width-100 stretch-it" appearance="fill" appearance="outline">
+                                <mat-label>Consent Type</mat-label>
+                                <mat-select formControlName="consentTypes" multiple>
+                                    <mat-option *ngFor="let type of consentTypes" [value]="type.value">{{type.display | titlecase}}</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        <div fxLayout="row"  class="full-width branding">
+                                    
+                            <mat-form-field fxFlex="49" class="width-48 stretch-it" appearance="fill" appearance="outline">
+                                <mat-label>Valid for</mat-label>
+                                <mat-select formControlName="consentDate">
+                                    <mat-option *ngFor="let type of dateType" [value]="type">{{type}}</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field fxFlex="49" class="ml-15 full-width width-49 stretch-it" appearance="fill" appearance="outline">
+                                <mat-label>Validity span</mat-label>
+                                <input matInput type="number" min="0" (input)="onInputChange($event)" formControlName="consentNumber">
+                            </mat-form-field>
+    
+                        </div>
+                        <p class="product-header"><img src="./../../assets/VectorHome.png" />&nbsp;&nbsp;FI details</p>
+                        <div fxLayout="row" class="full-width branding">
+                            <mat-form-field fxFlex="49" class="width-48 stretch-it" appearance="fill" appearance="outline">
+                                <mat-label>Data from</mat-label>
+                                    <input matInput [matDatepicker]="fiFrom" formControlName="fiDate" autocomplete="off" required (dateChange)="setMinConsentDate()"> <!--[min]="minFIDate" -->
+                                    <mat-datepicker-toggle class="dateRange" matSuffix [for]="fiFrom"></mat-datepicker-toggle>
+                                    <mat-datepicker #fiFrom>
+                                    </mat-datepicker>
+                            </mat-form-field>
+                            <mat-form-field fxFlex="49" class="ml-15  full-width width-49 stretch-it" appearance="fill" appearance="outline">
+                               <mat-label>Data to</mat-label>
+                                <input matInput [matDatepicker]="fiTo" formControlName="fiNumber" autocomplete="off" [min]="getMinFiDate(i)" [max]="getMaxFiDate(i)" required> <!--[max]="maxFIdate" -->
+                                <mat-datepicker-toggle class="dateRange" matSuffix [for]="fiTo"></mat-datepicker-toggle>
+                                <mat-datepicker #fiTo>
+                                </mat-datepicker>
+                            </mat-form-field>
+            
+    
+                        </div>
+                        <div class="full-width branding">
+                            <mat-form-field class="width-100 stretch-it" appearance="fill" appearance="outline">
+                                <mat-label>FI type</mat-label>
+                                <mat-select formControlName="fiTypes">
+                                    <mat-option  *ngFor="let type of fiTypes" [value]="type.value"> <span style="line-height: 26px;display: flex;align-items: center;"><img [src]=" type.image_url" alt="Selected Image" style="width: 20px;height: 20px;margin-right: 5px;"><span>{{type.display | titlecase}}</span></span></mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        <div class="full-width branding">
+                            <mat-form-field class="width-100 stretch-it" appearance="fill" appearance="outline">
+                                <mat-label>FI fetch type</mat-label>
+                                <mat-select formControlName="fetchType">
+                                    <mat-option  *ngFor="let type of fetchType" [value]="type">{{type | titlecase}}</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        <div fxLayout="row" class="full-width branding">
+                            <mat-form-field fxFlex="49" class="full-width width-48 stretch-it" appearance="fill" appearance="outline">
+                                <mat-label>Frequency units</mat-label>
+                                <mat-select formControlName="freqType">
+                                    <mat-option *ngFor="let unit of frequencyUnit" [value]="unit">
+                                        {{ unit | titlecase }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field fxFlex="49" class="full-width ml-15 width-49 stretch-it" appearance="fill"  appearance="outline">
+                                <mat-label>Value</mat-label>
+                                <input matInput formControlName="freqValue" type="number" min="0">
+                            </mat-form-field>
+                        </div>
+                        <div fxLayout="row" class="full-width branding">
+                            <mat-form-field fxFlex="49" class="width-48 stretch-it" appearance="fill" appearance="outline">
+                                <mat-label>Data life span</mat-label>
+                                <mat-select formControlName="dataLifeDate">
+                                    <mat-option *ngFor="let type of dataLifeUnits" [value]="type">{{type | titlecase}}</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field fxFlex="49" class="ml-15 full-width width-49 stretch-it" appearance="fill" appearance="outline">
+                                <mat-label>Value</mat-label>
+                                <input matInput formControlName="dataLifeNumber" type="number" min="0">
+                            </mat-form-field>
+            
+    
+                        </div>
+    
+                        <div class="full-width branding" formArrayName="DataFilter">
+            <div *ngFor="let item of getDataFilterFormArray(i).controls; let j = index" [formGroupName]="j">
+                <div fxLayout="row" class="labelClass">
+                    <div>
+                    </div>
+                    <div fxFlex="2" class="remove-funds mt-8 cursor-pointer" *ngIf="getDataFilterFormArray(i).controls.length > 1">
+                        <a class="action remove" (click)="removeDataFilterArray(i,j)">
+                            <mat-icon class="remove_circle">remove_circle</mat-icon>
+                        </a>
+                    </div>
+                </div>
+                <div fxLayout="row" class="labelClass" [ngClass]="{'column': isMobile || isTablet}">
+                <mat-form-field fxFlex="32" fxFlex.xs="100%" fxFlex.sm="100%" xFlex.md="100%" fxFlexFill class=" width-32" appearance="fill" appearance="outline" [ngClass]="isLandscape ? 'max-width-resp' : ''">
+                    <mat-label>Data filter</mat-label>
+                    <mat-select formControlName="type">
+                        <mat-option *ngFor="let type of dataFilterTypes" [value]="type.value">
+                            {{ type.name | titlecase}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field fxFlex="32" fxFlex.xs="100%" fxFlex.sm="100%" xFlex.md="100%" fxFlexFill [ngClass]="[isDesktopDevice ? 'ml-10' : '', isLandscape ? 'max-width-resp' : '']" class="width-32" appearance="fill" appearance="outline">
+                    <mat-label>Operation</mat-label>
+                    <mat-select formControlName="operator">
+                        <mat-option *ngFor="let operator of dataFilterOperator" [value]="operator.value">
+                            {{ operator.display | titlecase }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field fxFlex="32" fxFlex.xs="100%" fxFlex.sm="100%" xFlex.md="100%" fxFlexFill [ngClass]="[isDesktopDevice ? 'ml-10' : '', isLandscape ? 'max-width-resp' : '']" class="width-32" appearance="fill" appearance="outline">
+                    <mat-label>Value</mat-label>
+                    <input matInput formControlName="value" (input)="onInputChange($event)" autocomplete="off">
+                </mat-form-field>
+                </div>
+            </div>
+            <div style="position: relative;padding: 10px;">
+                <p class="addMore" (click)="addDataFIlter(i)"><a>Add more +</a></p>
+                <div style="clear: both;"></div>
+            </div>
+    
+                        </div>
+                      </div>
+                    </div>
+                </form>
+                <div class="new-consent-btn">
+                    </div>
+            </div>
+            <div fxFlex="60" fxFlex.xs="100%" class="container-right fixButtons"  [ngClass]="{'min-width-resp':isDesktopDevice, 'portrait-right-side tab-container-right' : isPortrait}">
+                <div class="chipList">
+                    <mat-chip-listbox *ngFor="let chip of chipList" aria-label="Dog selection">
+                        <mat-chip>
+                        {{chip}}
+                        <mat-icon class="cursor-pointer chip-icon" (click)="removeChip(chip)">cancel</mat-icon>
+                        </mat-chip>
+                    </mat-chip-listbox>
+                </div>
+                <form [formGroup]="consentForm" (ngSubmit)="onSubmit()">
+                    <div class="right-body">
+                        <div class="field-width forId branding">
+                            <mat-form-field appearance="outline" class="stretch-it">
+                                <input matInput type="text" min="0" (input)="onInputChange($event)" placeholder="Customer ID" formControlName="customerId" maxlength="10">
+                                <mat-error *ngIf="consentForm.get('customerId').hasError('minlength')">Please enter 10 digits number</mat-error>
+                            </mat-form-field> 
+                        </div>
+                        <span class="alpha">@</span>   
+                        <div class="field-width forAA branding">
+                            <mat-form-field appearance="outline" class="stretch-it">
+                                <mat-select placeholder="Select AA" formControlName="AAName">
+                                    <mat-option *ngFor="let mode of aggregators" [value]="mode.handle">
+                                    <span  style="line-height: 26px;display: flex;"><img [src]=" mode.image_url" style="
+                                        height: 30px; width: 30px;"> <span style="padding-left: 5px;">{{ mode.aggregator_id }}</span></span> 
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <p class="error-messages" *ngIf="isAlredyCustomer">The above customer ID alredy added in Consnet</p>
+                    <div class="float-right">
+                        <button [style.color]="constentStyleData?.body?.primaryColor" [style.font-family]="constentStyleData?.body?.fontsFamily"
+                        [style.border]="constentStyleData?.body?.primaryColor ? '1px solid ' + constentStyleData?.body?.primaryColor : '1px solid #5235F6'" class="btn-consnet" [ngClass]="consentForm.get('customerId').value !== '' && consentForm.get('AAName').value !== '' && consentForm.get('customerId').value !== null && consentForm.get('AAName').value !== null && (chipList.length < 1 || chipList.length === 0) ? '':'disabled'">Add&nbsp; +</button>
+                    </div><br/><br/>
+                    <div class="float-right create-label">
+                        <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily">Don’t have customer id?<a [href]="defaultAAUrl" target="_blank"> Create one</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="footer-button divCon" [ngClass]="isDesktopDevice ? 'footer-button-desktop' : ''">
+        <button class="btn-org continue" [ngClass]="[!isValid || consentCreateForm.status === 'INVALID' ? 'disabled-continue' :'',isMobile ? '' : 'desktop-btn']" (click)="next()" [style.background]="constentStyleData?.body?.primaryColor" [style.font-family]="constentStyleData?.body?.fontsFamily">Continue</button>
+    </div>
+</div>

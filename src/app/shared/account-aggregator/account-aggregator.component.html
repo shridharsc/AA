@@ -1,0 +1,16 @@
+<div class="spaceBetween" [ngClass]="[isMobile ? 'mobile-head padd-0' : isDesktopDevice ? 'desktop-head-res' : '',!isOpenNavbar ? 'isCloaseNavbar-padd':'padd15-tb']">
+    <div class="breadcrumb-wrapper" [ngClass]="isMobile ? 'pt-15' : ''">
+        <span style="color: #667085;" routerLink="/fiu/home" class="material-icons-outlined cursor-pointer">home </span> <span style="color: #D0D5DD;" class="material-icons-outlined cursor-pointer" >chevron_right</span>
+    </div>
+    <h2 class="ml-20">Account aggregators</h2>
+</div>
+<div class="consent-page" [ngClass]="[(!isOpenNavbar && !isMobile) ? 'isCloaseNavbar-padd':'padd15-tb']">
+    <div class="consent-ag-grid-container" [ngClass]="isMobile ? 'mobile-aggregator' : ''">
+
+    <!-- <app-ag-grid-enterprise *ngIf="enterpriseUser" [columnDefss]="columnDefs" [apiUrl]="apiUrl" [type]="type" [tableHeight]="tableHeight"></app-ag-grid-enterprise> -->
+
+
+    <app-ag-grid-community [columnDefss]="columnDefs" [apiUrl]="apiUrl" [type]="type" [tableHeight]="tableHeight"></app-ag-grid-community>
+    </div>
+</div>
+<router-outlet></router-outlet>

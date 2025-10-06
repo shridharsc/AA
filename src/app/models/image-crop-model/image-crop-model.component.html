@@ -1,0 +1,43 @@
+<div class="main-container">
+  <section>
+    <div fxLayout="row">
+      <div fxFlex="80">
+          <ng-container>
+              <div class="header-Consent-details"><h3>Crop selected image</h3></div>
+              <!-- <h2>Consent details</h2> -->
+          </ng-container>
+      </div>
+      <div fxFlex="20" class="close-button">
+          <mat-icon mat-dialog-close class="cursor-pointer" style="float: right;">close</mat-icon>
+      </div>
+  </div>
+  </section>
+  <section>
+      <div class="container mt-5 text-center" >
+        
+        <!-- <div class="col-md-12">
+          <input type="file" (change)="onFileChange($event)" />
+        </div> -->
+        <div class="image_container">
+          <image-cropper 
+            [imageChangedEvent]="ImgChangeEvt" 
+            [maintainAspectRatio]="true" 
+            [aspectRatio]="1"
+            [resizeToWidth]="1250" 
+            format="png" 
+            (imageCropped)="cropImg($event)" 
+            (imageLoaded)="imgLoad()"
+            (cropperReady)="initCropper()" 
+            (loadImageFailed)="imgFailed()">
+          </image-cropper>
+        </div>
+        <!-- <div class="col-md-4">
+          <h6>Image Preview</h6>
+          <img [src]="cropImgPreview" />
+        </div> -->
+      </div>
+    </section>
+    <div class="button-container">
+      <button class="close_button" mat-raised-button (click)="closeDialog()">Done</button>
+    </div>
+</div>

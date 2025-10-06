@@ -1,0 +1,39 @@
+.container{
+    padding: 15px 20px;
+    margin-top: 20px;
+    .yes-btn{
+        color: #5235F6;
+        background-color: #fff;
+        border-radius: 8px;
+        border: 1px solid #5235F6;
+        padding: 10px 20px;
+        cursor: pointer;
+        width: 100px;
+        max-height: 37px;
+        font-weight: 500;
+        font-size: 12px;
+    }
+    .no-btn{
+        color: #fff;
+        background-color: #5235F6;
+        border-radius: 8px;
+        border: 1px solid #5235F6;
+        padding: 10px 20px;
+        cursor: pointer;
+        width: 100px;
+        max-height: 37px;
+        font-weight: 500;
+        font-size: 12px;
+        margin-left: 10px;
+    }
+    .dialog-title{
+        margin: 0 0 1px;
+        padding: 10px 0px 10px;
+        font-size: 20px;
+    }
+    .btn-style{
+        display: flex;
+        justify-content: flex-end;
+        padding-top: 15px;
+    }
+}

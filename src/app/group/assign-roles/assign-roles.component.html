@@ -1,0 +1,39 @@
+<div class="container">
+    <form action="">
+        <div fxLayout="row" class="full-width branding">
+            <mat-form-field fxFlex="75" appearance="fill" appearance="outline" [ngClass]="isTablet ? 'max-width-resp' : ''">
+                <mat-label>Select role</mat-label>
+                <mat-select [formControl]="roleMultiCtrl" [multiple]="true" #multiSelect (selectionChange)="onRoleSelectionChange($event)">
+                    <mat-option style="background-color: #fff;">
+                        <!-- [showToggleAllCheckbox]="true" -->
+                        <!-- (toggleAll)="toggleSelectAll($event)" -->
+                      <ngx-mat-select-search 
+                                             [toggleAllCheckboxIndeterminate]="isIndeterminate"
+                                             [toggleAllCheckboxChecked]="isChecked"
+                                             [formControl]="roleMultiFilterCtrl"
+                                             placeholderLabel="Search role"
+                                             noEntriesFoundLabel="No matching role found"
+                                             ></ngx-mat-select-search>
+                    </mat-option>
+                    <mat-option *ngFor="let name of filteredRolesMulti | async" [value]="name">
+                      {{name['role_name']}}
+                    </mat-option>
+                  </mat-select>
+            </mat-form-field>&nbsp;&nbsp;
+            <button class="btn-consent"[ngClass]="isMobile ? 'mobile-head' : ''"(click)="assignRoles()" [ngClass]="roleMultiCtrl.value.length == 0 ? 'disabled' : ''">Assign roles <span class="material-icons-outlined" style="vertical-align: bottom;font-size: 15px;">add</span></button>
+        </div>
+    </form>
+    <div fxLayout="row" *ngIf="rolesArray?.length > 0">
+        <div fxFlex="30">
+            <p class="user-title">Assigned roles</p>
+        </div>
+        <div fxFlex="60">
+            <mat-chip-listbox *ngFor="let chip of rolesArray" [ngClass]="isEditRole ? 'chipWidth' : ''">
+                <mat-chip>
+                    {{chip.name}}
+                  <mat-icon class="cursor-pointer chip-icon" (click)="removeRole(chip)" *ngIf="isEditRole">cancel</mat-icon>
+                </mat-chip>
+            </mat-chip-listbox> 
+        </div>
+    </div>
+</div>

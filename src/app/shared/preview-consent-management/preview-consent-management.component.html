@@ -1,0 +1,43 @@
+<div class="consent-page" *ngIf="isLoggedin">
+    <div class="header">
+        <div class="title">
+            <h2>Consents</h2>
+            <!-- <button class="btn btn-primary btn-org addButton" type="button" (click)="openDialog()">Raise consent</button> -->
+        </div>
+    </div>
+    <div class="consent-ag-grid-container">
+
+        <div>
+            <table class="preview-table">
+                <thead>
+                    <tr>
+                        <th>Customer ID</th>
+                        <th>Consent Handle</th>
+                        <th>Status</th>
+                        <th>Consent Generation Date</th>
+                        <th>Consent Start Date</th>
+                        <th>Consent Expiry Date</th>
+                        <th>Consent Type</th>
+                        <th>FI Type</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container>
+                        <tr>
+                          <ng-container>
+                            <!-- Apply ngx-skeleton-loader to the entire row when loading -->
+                            <td colspan="9">
+                              <ngx-skeleton-loader count="12" class="skeleton" appearance="circle" [theme]="{
+                                width: '100%',
+                                'border-radius': '10px'
+                              }" ></ngx-skeleton-loader>
+                            </td>
+                          </ng-container>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

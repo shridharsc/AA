@@ -1,0 +1,65 @@
+<div class="background-light" (click)="closeModel()"></div>
+<div [style.background]="constentStyleData?.BackgroundColorOne" [ngClass]="{'consent-detail-container-phone': isMobile, 'consent-detail-container-tab': isTablet, 'consent-detail-container' : isDesktopDevice}">
+    <div class="consent-header">
+        <div fxLayout="row">
+            <div fxFlex="80">
+                <ng-container>
+                    <div  class="header-Consent-details"><span (click)="closeModel()" class="material-icons-outlined cursor-pointer">chevron_left</span><h3>Account aggregator details</h3></div>
+                    <!-- <h2>Consent details</h2> -->
+                </ng-container>
+            </div>
+            <div fxFlex="20" class="close-button">
+                <!-- <mat-icon class="cursor-pointer" (click)="closeModel()">close</mat-icon> -->
+            </div>
+        </div>
+    </div>
+    <div [ngClass]="!isEdit ? 'consent-body aggregator-body' : 'consent-body'">
+
+        <div class="row" fxFlex="100">
+            <div fxFlex="40" >
+                <p><b><img style="width: 100%;" [src]="aggregatorDetails?.image_url" /></b></p>
+                <p><b>AA id</b></p>
+                <p><b>AA handle</b></p>
+                <p><b>Base url</b></p>
+                <p><b>Web view url</b></p>
+                <p><b>Status</b></p>
+                <p><b>Client Id</b></p>
+                <p><b>Client secret</b></p>
+            </div>
+            <div [formGroup]="AAForm"  fxFlex="60" class="view-details-body" >
+                <p class="edit-aggregator"><span *ngIf="aggregatorDetails" (click)="editAggregator()">Edit &nbsp;<span class="material-icons-outlined">edit</span></span></p>
+                <p>{{ aggregatorDetails?.aggregator_id || '-'}}</p>
+                <p>{{ aggregatorDetails?.displayHandle || '-'}}</p>
+                <p style="color: #5235F6;" class="text-wrapper">{{ aggregatorDetails?.base_url || '-' }}</p>
+                <p style="color: #5235F6;" class="text-wrapper">{{ aggregatorDetails?.webview_url || '-' }}</p>
+                <p [ngClass]="aggregatorDetails?.status === 'ACTIVE' ? 'activestate' : 'bloack'" *ngIf="aggregatorDetails?.status"><span>{{ (aggregatorDetails?.status | titlecase) || '-'}}</span></p>
+                <p *ngIf="!isEdit">{{ clientId || '-'}}</p>
+                <p *ngIf="!isEdit">{{ clientSecret || '-'}}</p>
+                <p *ngIf="isEdit"><span class="input-field">
+                    <div class="field-width branding">
+                        <mat-form-field class="form-field">
+                            <input matInput type="text" formControlName="clientId" placeholder="Enter client Id">
+                        </mat-form-field>
+                    </div>
+                    </span>
+                </p>
+                <p *ngIf="isEdit">
+                    <span class="input-field">
+                    <div class="field-width branding">
+                        <mat-form-field class="form-field">
+                            <input matInput type="text" formControlName="clientSecret" placeholder="Enter client secret">
+                        </mat-form-field>
+                    </div>
+                    </span>
+                </p>
+                <div class="update-btn">
+                    <!-- <button class="primary" [ngClass]="isMobile ? 'mobile-btn-primary' : 'btn-org'" *ngIf="isEdit" [style.background]="constentStyleData?.body?.primaryColor" [style.formFamily]="constentStyleData?.formFamily" (click)="updateAggregatorData(aggregatorDetails)">Update</button>       -->
+                </div>
+            </div>
+        </div>
+        <div class="buttons-section" *ngIf="isEdit">
+            <button mat-button class="cancel" (click)="cancel()">Cancel</button>
+            <button mat-button class="primary" [ngClass]="isMobile ? 'mobile-btn-primary' : 'btn-org'" *ngIf="isEdit"  (click)="updateAggregatorData(aggregatorDetails)">Update</button>
+        </div>
+    </div>
+</div>

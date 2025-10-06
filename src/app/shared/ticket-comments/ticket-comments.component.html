@@ -1,0 +1,48 @@
+<div class="row comments-wrapper">
+    <div class="row">
+        <form [formGroup]="commentsForm" (ngSubmit)="onSubmit()">
+            <mat-form-field class="mb-15 add-comments" [ngClass]="isMobile ? 'full-width-mobile' : 'full-width' " appearance="outline">
+                <mat-label>Add comments</mat-label>
+                <textarea type="text" matInput formControlName="description" rows="5"></textarea>
+            </mat-form-field>
+
+            <div class="attachment">
+                <p (click)="fileUpload.click()">Add attachment </p><span (click)="fileUpload.click()" class="material-icons-outlined">attach_file</span>
+                <input type="file" formControlName="file" class="file-upload" #fileUpload (change)="addFile($event)"/>
+            </div>
+         </form>
+
+         <div class="update-btn">
+            <button class="primary" [ngClass]="[isMobile ? 'mobile-btn-primary' : 'btn-org']" (click)="onSubmit()">Comment</button>      
+        </div>
+    </div>
+    <div class="row" style="margin-top:50px" [ngClass]=" isMobile ? 'expansion-panel-mobile' : '' ">
+        <mat-accordion class="comment-inner" *ngFor="let commentsInfo of getAllComments">
+            <mat-expansion-panel class="first-panel" (opened)="panelOpenState = true"
+                                (closed)="panelOpenState = false" [expanded]="true">
+                <mat-expansion-panel-header>
+                <mat-panel-title>
+                    <button mat-fab color="primary" class="example-icon support_agent" style="float: right;margin-right: 10px;">{{commentsInfo?.author?.emailAddress?.slice(0, 1) | uppercase}}</button> {{commentsInfo?.author?.displayName}}, {{commentsInfo?.created | date: 'M/d h:mm a'}}
+                </mat-panel-title>
+                <!-- <mat-panel-description>
+                    Currently I am first
+                </mat-panel-description> -->
+                </mat-expansion-panel-header>
+                <p>{{commentsInfo.body.content[0].content[0].text}}</p>
+            </mat-expansion-panel>
+            <!-- <mat-expansion-panel (opened)="panelOpenState = true"
+                                (closed)="panelOpenState = false">
+                <mat-expansion-panel-header>
+                <mat-panel-title>
+                    Self aware panel
+                </mat-panel-title>
+                <mat-panel-description>
+                    Currently I am second
+                </mat-panel-description>
+                </mat-expansion-panel-header>
+                <p>I'm visible because I am open</p>
+            </mat-expansion-panel> -->
+            </mat-accordion>
+            <div></div>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+<ng-container *ngFor="let detail of rowData?.productDetail; let lastDetail = last;let i = index">
+    <ng-container *ngFor="let fiType of detail.fiTypes; let last = last">
+        <span *ngIf="fiType && i < 2" class="fi-type-badge" [ngClass]="[fiType === 'SIP' ? 'sip': fiType === 'RECURRING_DEPOSIT' ? 'rDeposit' : fiType === 'DEPOSIT' ? 'deposit' : fiType === 'TERM_DEPOSIT' ? 'teamDeposit' : fiType === 'GOVT_SECURITIES' ? 'govSecurity' : fiType === 'CIS' ? 'cis' : fiType === 'CP' ? 'cp' : fiType === 'EQUITIES' ? 'equities' : fiType === 'BONDS' ? 'bonds' : fiType === 'REIT' ? 'reit' : fiType === 'DEBENTURES' ? 'debentures' : fiType === 'MUTUAL_FUNDS' ? 'mutualFunds' : fiType === 'ETF' ? 'etf' : fiType === 'IDR' ? 'idr' : fiType === 'AIF' ? 'aif' : fiType === 'INSURANCE_POLICIES' ? 'insurance' : fiType === 'NPS' ? 'nps' : fiType === 'INVIT' ? 'invit' : fiType === 'OTHER' ? 'other' :'hide']">
+            <img src="{{detail.image_url}}" alt="Deposits Image" style="width: 20px;margin-right: 5px;height: 20px;margin-top: 3px;">
+            <span>
+                {{fiType | lowerCasePipe | spaceReplace }}{{!last && !lastDetail ? ', ' : ''}}
+            </span>
+        </span>
+    </ng-container>
+</ng-container>
+<ng-container *ngFor="let detail of rowData?.productDetail; let lastDetail = last;let i = index">
+    <ng-container *ngFor="let fiType of detail.fiTypes; let last = last">
+        <span *ngIf="fiType && rowData.productDetail.length > 2 && i===0" class="fi-type-badge plus">
+            <span >
+                +{{rowData?.productDetail.length - 2 }}
+            </span>
+        </span>
+    </ng-container>
+</ng-container>

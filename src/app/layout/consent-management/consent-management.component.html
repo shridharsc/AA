@@ -1,0 +1,75 @@
+<div class="consent-page" *ngIf="isLoggedin" [ngClass]="[(!isOpenNavbar && !isMobile) ? 'isCloaseNavbar-padd':'padd15-tb',isMobile?'padd-0':'']">
+    <div class="breadcrumb-wrapper" [ngClass]="isMobile ? 'pt-15' : ''">
+        <span style="color: #667085;" routerLink="/fiu/home" class="material-icons-outlined cursor-pointer">home </span> <span style="color: #D0D5DD;" class="material-icons-outlined cursor-pointer" >chevron_right</span>
+    </div>
+    <div class="header"  [ngClass]="isMobile ? 'mobile-head' : ''">
+        <div fxFlex="100" fxFlex.xs="100"class="title refresh" [ngClass]="isDesktopDevice ? 'min-500width':''">
+            <h2>Consents</h2>
+        </div>
+    </div>
+    <div class="consent-ag-grid-container">
+    <!-- <app-ag-grid-enterprise *ngIf="enterpriseUser"  [columnDefss]="columnDefs" [apiUrl]="apiUrl" [type]="type" [tableHeight]="tableHeight"></app-ag-grid-enterprise> -->
+
+    <app-ag-grid-community [columnDefss]="columnDefs" [apiUrl]="apiUrl" [type]="type" [tableHeight]="tableHeight"></app-ag-grid-community>
+
+    </div>
+
+</div>
+
+<ng-template #filters class="model-wrapper">
+    <div class="filter-container">
+        <div class="filter-left">
+            <mat-form-field appearance="outline" class="fiType-filter field-width mr-15">
+                <mat-label>FI Type</mat-label>
+                <mat-select [(ngModel)]="fitype" (ngModelChange)="selectFItype($event)">
+                    <mat-option *ngFor="let type of fitypes" [value]="type">{{type}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="status-filter field-width">
+                <mat-label>Status</mat-label>
+                <mat-select [(ngModel)]="status" (ngModelChange)="selectConsentStatus($event)">
+                    <mat-option *ngFor="let status of consentStatus" [value]="status">{{status}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+           
+        </div>
+        <div class="filter-right">
+
+            <mat-form-field appearance="outline" class="status-filter mr-15">
+                <mat-label>Enter consent start date</mat-label>
+                <mat-date-range-input [rangePicker]="picker">
+                  <input matStartDate #dateRangeStart [(ngModel)]="consentEndDate" placeholder="Start date">
+                  <input matEndDate #dateRangeEnd [(ngModel)]="consentStartDate" placeholder="End date" (dateChange)="StartDate(dateRangeStart, dateRangeEnd)">
+                </mat-date-range-input>
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-date-range-picker #picker></mat-date-range-picker>
+            </mat-form-field>
+
+
+            <mat-form-field appearance="outline" class="status-filter">
+                <mat-label>Enter consent Expiry Date</mat-label>
+                <mat-date-range-input [rangePicker]="datepicker">
+                  <input matStartDate #consentDateRangeStart [(ngModel)]="consentExpiryStartDate"  placeholder="Start date">
+                  <input matEndDate #consentDateRangeEnd [(ngModel)]="consentExpiryEndDate" placeholder="End date" (dateChange)="ExpiryDate(consentDateRangeStart, consentDateRangeEnd)">
+                </mat-date-range-input>
+                <mat-datepicker-toggle matIconSuffix [for]="datepicker"></mat-datepicker-toggle>
+                <mat-date-range-picker #datepicker></mat-date-range-picker>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="fiType-filter field-width mr-15">
+                <mat-label>AA</mat-label>
+                <mat-select [(ngModel)]="aggregate" (ngModelChange)="selectFItype($event)">
+                    <mat-option *ngFor="let type of Atypes" [value]="type">{{type}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        
+        <div class="float-right pb-10">
+            <button (click)="applyFilter()" [style.background]="constentStyleData?.primaryColor" class="primary btn-org mr-10">Apply</button>
+            <button (click)="clearSelection()" class="btn-cancel">Clear</button>
+        </div>
+        
+    </div>
+</ng-template>
+<router-outlet></router-outlet>

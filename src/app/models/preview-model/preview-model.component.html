@@ -1,0 +1,31 @@
+<div class="preview-wrapper" *ngIf="productData" >
+    <span class="product-label" [style.color]="apperanceData?.get('textColor')?.value">{{productData.fiTypes}} <span class="asterisk-if-mandatory" *ngIf="productData.verified"></span> </span>
+    <div class="preview-inner" [style.background]="apperanceData?.get('BackgroundColorOne')?.value">
+        <p class="preview-header" (click)="showdetails(productData)" [style.color]="apperanceData?.get('textColor')?.value">Details of the consents <mat-icon>keyboard_arrow_down</mat-icon></p>
+        <div *ngIf="productData.hidden && !appearance" >
+            <p [style.color]="apperanceData?.get('textColor')?.value"><span [style.color]="apperanceData?.get('textColor')?.value">Consent Mode:</span> {{productData.consentMode}}</p>
+            <p [style.color]="apperanceData?.get('textColor')?.value"><span [style.color]="apperanceData?.get('textColor')?.value">Purpose:</span> {{productData.Purpose?.text}}</p>
+            <p [style.color]="apperanceData?.get('textColor')?.value"><span [style.color]="apperanceData?.get('textColor')?.value">Consent Type:</span> {{productData.consentTypes}}</p>
+            <p [style.color]="apperanceData?.get('textColor')?.value"><span [style.color]="apperanceData?.get('textColor')?.value">Consent Term:</span> {{productData.consentNumber}}  {{productData.consentDate}}</p>
+            <p [style.color]="apperanceData?.get('textColor')?.value"><span [style.color]="apperanceData?.get('textColor')?.value">FI Data Term:</span> {{productData.fiDate | date: 'dd MMM YYYY'}} - {{productData.fiNumber | date: 'dd MMM YYYY'}}</p>
+            <p [style.color]="apperanceData?.get('textColor')?.value"><span [style.color]="apperanceData?.get('textColor')?.value">FI Type:</span> {{productData.fiTypes}}</p>
+            <p [style.color]="apperanceData?.get('textColor')?.value"><span [style.color]="apperanceData?.get('textColor')?.value">FI fetch Type :</span> {{productData.fetchType}}</p>
+            <p [style.color]="apperanceData?.get('textColor')?.value"><span [style.color]="apperanceData?.get('textColor')?.value">Frequency:</span>{{productData.freqValue}} {{productData.freqType}}</p>
+            <p [style.color]="apperanceData?.get('textColor')?.value"><span [style.color]="apperanceData?.get('textColor')?.value">Data life Term:</span> {{productData.dataLifeNumber}} {{productData.dataLifeDate}}</p>
+            <div [style.color]="apperanceData?.get('textColor')?.value"><span class="span" [style.color]="apperanceData?.get('textColor')?.value">Data:</span>
+                <div class="dataFilter" *ngFor="let data of productData.DataFilter" [style.color]="apperanceData?.get('textColor')?.value">
+                   {{data.type}} {{data.operator}} {{data.value}}
+                </div>
+            </div>
+            <!-- <p *ngIf="productData.consentStart && productData.consentExpiry"><span>Consent validity:</span> {{productData.consentStart | date:'dd/MM/yyyy'}} - {{productData.consentExpiry | date:'dd/MM/yyyy'}}</p>
+            <p *ngIf="productData.FIDataRangeFrom && productData.FIDataRangeTo"><span>Date range:</span> {{productData.FIDataRangeFrom | date:'dd/MM/yyyy'}} - {{productData.FIDataRangeTo | date:'dd/MM/yyyy'}}</p> -->
+        </div>
+        <div *ngIf="appearance">
+            <p [style.color]="apperanceData?.get('textColor')?.value"><span [style.color]="apperanceData?.get('headertextColor')?.value">Purpose</span>&nbsp; {{productData?.Purpose.text}}</p>
+            <p [style.color]="apperanceData?.get('textColor')?.value"><span [style.color]="apperanceData?.get('headertextColor')?.value">Data requested</span>&nbsp; <span class="consent-type" *ngIf="productData.consentTypes.length === 1" [style.color]="apperanceData?.get('textColor')?.value">{{productData.consentTypes}}</span> <span class="consent-type" *ngIf="productData.consentTypes.length === 2" [style.color]="apperanceData?.get('textColor')?.value">{{productData.consentTypes[0]}} and {{productData.consentTypes[1]}}</span>  <span class="consent-type" *ngIf="productData.consentTypes.length === 3" [style.color]="apperanceData?.get('textColor')?.value">{{productData.consentTypes[0]}} , {{productData.consentTypes[1]}} and {{productData.consentTypes[2]}}</span>.</p>
+            <p [style.color]="apperanceData?.get('textColor')?.value"><span [style.color]="apperanceData?.get('headertextColor')?.value">Consent validity</span>&nbsp; {{productData?.consentStart | date: 'dd MMM YYYY'}} - {{productData?.consentExpiry | date: 'dd MMM YYYY'}}</p>
+            <p [style.color]="apperanceData?.get('textColor')?.value"><span [style.color]="apperanceData?.get('headertextColor')?.value">Date range</span>&nbsp; {{productData?.FIDataRange?.from | date: 'dd MMM YYYY'}} - {{productData?.FIDataRange?.to | date: 'dd MMM YYYY'}}</p>
+            <p [style.color]="apperanceData?.get('textColor')?.value"><span [style.color]="apperanceData?.get('headertextColor')?.value">Data permission</span>&nbsp; {{productData?.dataLifeNumber}} {{productData?.dataLifeDate}}</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,146 @@
+<div class="container desktop-overflow"   >
+  <div class="logo" fxLayout="row">
+    <div fxFlex="80" [ngClass]="isDesktopDevice ? 'min-header-footer-width' : '' " >
+      <img style="float: left;align-self: center;margin: 0% 1% 0% 1%;" src="../../assets/VD-logo2.png"  [ngClass]="isMobile ? 'img-mob' : 'img' " >
+      <!-- <img style="float: left;align-self: center;margin: 0% 1% 0% 1%;" src="../../assets/grow.png"  [ngClass]="isMobile ? 'img-mob' : 'img' " > -->
+    </div>
+    <div fxFlex="20" style="display: contents;">
+      <button style="float: right;align-self: center;margin: 0% 1% 0% 1%;" [ngClass]="isMobile ? 'btn-org-monile' : 'btn-org' " type="button"
+        (click)="login()">Login</button>
+    </div>
+  </div>
+
+
+  <div >
+    <!-- AA -->
+    <div style="text-align: center;margin: 4% 9% 2% 9%;background: #faebd72e;padding: 1% 1% 2% 1%;" [ngClass]="isDesktopDevice ? 'min-firstWidth' : '' " >
+      <h2 style="font-size: 20px;" >What is Account Aggregator Ecosystem?</h2>
+      <br>
+      <p>
+        The Account Aggregator ecosystem stands as a transformative force in simplifying and securing the financial
+        journey of users. By serving as a trusted intermediary, it facilitates seamless access and real-time sharing of
+        financial information across diverse institutions. This user-centric innovation empowers individuals with
+        unprecedented control over their data, fostering greater financial transparency and efficiency.
+        <br>In essence, the Account Aggregator ecosystem is a game-changer, providing users with a unified and secure
+        platform to effortlessly manage their financial information, thereby reshaping the way we approach and navigate
+        our financial lives.
+      </p>
+    </div>
+
+    <!-- FIU -->
+    <div [ngClass]="[isMobile ? 'FIU-Style-mobile' : 'FIU-Style', isDesktopDevice ? 'min-firstWidth' : ''] " >
+      <div fxFlex="45"  [ngClass]="isTablet ? 'image-FIU-tab' : '' ">
+        <img class="image-FIU" src="../../assets/FIU.png">
+      </div>
+      <div fxFlex="55" style="align-self: center;"  >
+        <h2 style="font-size: 20px;" >What is Financial Information User(FIU)?</h2>
+        <br>
+        <p>
+          Another important part of the AA-ecoystem is the Financial Information User. The role of a financial
+          information user is indispensable in today's dynamic and interconnected financial landscape. By actively
+          engaging with digital platforms and tools to access and manage their financial data, users gain unprecedented
+          control and insight into their economic well-being. This real-time accessibility empowers individuals to make
+          informed decisions, plan effectively, and adapt to changing financial circumstances.
+          <br>Users exercise control over their data by providing consent, determining how and when their financial
+          information is accessed and utilized.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- FIP -->
+    <div [ngClass]="[isMobile ? 'FIP-Style-mobile' : 'FIP-Style',isDesktopDevice ? 'min-firstWidth' : '']" >
+      <div fxFlex="55" style="align-self: center;"  >
+        <h2 style="font-size: 20px;" >What is Financial Information Provider(FIP)?</h2>
+        <br>
+        <p>
+          A financial information provider plays a crucial role in empowering users with the knowledge and insights
+          needed to make informed decisions about their finances. By delivering accurate and up-to-date data, these
+          providers enable users to monitor their financial health, track transactions, and analyze spending patterns.
+          This information is instrumental in creating personalized financial strategies, setting goals, and adapting to
+          changing economic circumstances.
+          <br>In essence, a reliable financial information provider acts as a valuable ally for users, offering the
+          essential data that empowers them to take control of their financial well-being and achieve their financial
+          objectives with confidence.
+        </p>
+      </div>
+      <div fxFlex="45" [ngClass]="isTablet ? 'image-FIP-tab' : '' " >
+        <img class="image-FIP" src="../../assets/FIP.png">
+      </div>
+
+    </div>
+
+    <div fxLayout="row" style="text-align: center;margin: 0.5% 9% 2% 9%;padding: 1% 1% 2% 1%;">
+      <div style="text-align: center;">
+        <a href="https://sahamati.org.in/what-is-account-aggregator"><i>Learn more...</i></a>
+      </div>
+      <!-- <div fxFlex="55" style="align-self: center;">
+          <h2>What is Financial Information Provider(FIP)?</h2>
+          <br>
+          <p>
+            A financial information provider plays a crucial role in empowering users with the knowledge and insights
+            needed to make informed decisions about their finances. By delivering accurate and up-to-date data, these
+            providers enable users to monitor their financial health, track transactions, and analyze spending patterns.
+            This information is instrumental in creating personalized financial strategies, setting goals, and adapting to
+            changing economic circumstances.
+            <br>In essence, a reliable financial information provider acts as a valuable ally for users, offering the
+            essential data that empowers them to take control of their financial well-being and achieve their financial
+            objectives with confidence.
+          </p>
+        </div>
+        <div fxFlex="45">
+          <img src="../../assets/FIP.png">
+        </div> -->
+
+    </div>
+
+
+  </div>
+  <!-- <div>
+      <div fxFlex="30" style="margin-left:3%">
+        <mat-card class="example-card">
+          <mat-card-header>
+            <div mat-card-avatar class="example-header-image"></div>
+            <mat-card-title>What is Account Aggregator Ecosystem?</mat-card-title>
+          </mat-card-header>
+          <img mat-card-image src="../../assets/eco-system.png">
+          <mat-card-content>
+            <p>
+              An Account Aggregator (AA) is a type of RBI regulated entity (with an NBFC-AA license) that helps an individual securely and digitally access and share information from one financial institution they have an account with to any other regulated financial institution in the AA network. Data cannot be shared without the consent of the individual.
+            <br>
+            <br>
+            Learn more <a href="https://sahamati.org.in/what-is-account-aggregator">https://sahamati.org.in/what-is-account-aggregator</a> 
+            </p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+  
+      <div fxFlex="30" style="margin-left:3%">
+        <mat-card class="example-card">
+          <mat-card-header>
+            <div mat-card-avatar class="example-header-image"></div>
+            <mat-card-title>What is Account Aggregator Ecosystem?</mat-card-title>
+          </mat-card-header>
+          <img mat-card-image src="../../assets/security-1.jpg">
+          <mat-card-content>
+            <p>
+              An Account Aggregator (AA) is a type of RBI regulated entity (with an NBFC-AA license) that helps an individual securely and digitally access and share information from one financial institution they have an account with to any other regulated financial institution in the AA network. Data cannot be shared without the consent of the individual.
+            <br>
+            <br>
+            Learn more <a href="https://sahamati.org.in/what-is-account-aggregator">https://sahamati.org.in/what-is-account-aggregator</a> 
+            </p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+  
+      <div>
+      </div>
+    </div> -->
+
+  <!-- <div [ngClass]="isDesktopDevice ? 'min-header-footer-width' :'' " >
+    <div class="redirect-link bottom-btn">
+      <button class="btn-consent" type="button" >Create a consent</button> 
+      <button class="btn-org" type="button" (click)="openDialog()">Raise grievance</button>
+    </div>
+  </div> -->
+</div>

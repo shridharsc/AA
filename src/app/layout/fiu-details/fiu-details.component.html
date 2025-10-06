@@ -1,0 +1,142 @@
+<div class="org-details-page" *ngIf="isLoggedin">
+    <div>
+        <div [ngClass]="isMobile ? 'mobile-banner-wrapper' : 'banner-wrapper'" ></div>
+        <div [ngClass]="isMobile ? 'mobile-username-wrapper' : 'username-wrapper'" style="justify-content: space-between;align-items: center;">
+            <div style="display: flex;">
+                <div class="profileName">
+                    <button mat-fab style="background-color: aliceblue;" class="example-icon">
+                        <!-- <span class="displayName" [routerLinkActive]="['displayNameActive']">hhkj</span> -->
+                        <span class="square"></span>
+                    </button>   
+                </div>
+                <div [ngClass]="isMobile ? 'mobile-username-text' : 'username-text'">
+                    <h2>Bank Ltd </h2>
+                    
+                </div>
+            </div>
+            
+           
+        </div>
+        <div class="btn-set">
+          <button [ngClass]="isMobile ? 'view-btn-mob' : 'view-btn'" (click)="onView()"> 
+            <span class="material-symbols-outlined view-icon" >
+              visibility
+              </span>
+            View
+          </button>
+          <button [ngClass]="isMobile ? 'certifiicate-btn-mob' : 'certifiicate-btn'" (click)="onCertificate()">
+            <span class="material-symbols-outlined download-icon">
+              download
+              </span>
+            Certificate
+           </button>
+        </div>
+       
+        <div [ngClass]="isMobile ? 'mobile-password-wrapper' : 'password-wrapper'">
+                <div class="password-inner" fxLayout="row" [ngClass]="{'column': isMobile || isPortrait,'': isTablet}">
+                    <section class="password-left" fxFlex="20" fxFlex.xs="100%"  [ngClass]="{'min-width-resp':isDesktopDevice , 'max-width-resp' : isPortrait , 'mobile-font' : isMobile}">
+                        <h4>FIU details</h4>
+                        <p>Update your photo and  personal details.</p>
+                    </section>
+                    <!-- <section fxFlex="3"></section> -->
+                     <!-- <mat-card class="password-right"  fxFlex="60" fxFlex.xs="100%"  [ngClass]="{'min-width-resp':isDesktopDevice, 'password-right-tab': isTablet && !isPortrait , 'max-width-resp mt-15' : isPortrait,'mt-15': isMobile}">
+                         <div class="row" fxFlex="100">
+                            <div fxFlex="40" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily" >
+                                <p><b>FIU name</b></p>
+                                <p><b>Id</b></p>
+                                <p><b>Code</b></p>
+                                <p><b>Base url</b></p>
+                                <p><b>In bound ports</b></p>
+                                <p><b>Out bound ports</b></p>
+                                <p><b>Ips</b></p>
+                                <p><b>Certificate</b></p>
+                                <p><b>Token url</b></p>
+                                <p><b>Token maxcalls</b></p>
+                                <p><b>Token desc</b></p>
+                                <p><b>Signature</b></p>
+
+
+                            </div>
+                            
+                             <div  fxFlex="60" class="view-details-body" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily">
+                                <p><b>bank ltd</b></p>
+                                <p><b>FIU799347749797</b></p>
+                                <p><b>BBL2</b></p>
+                                <p><b>httpps://www@.com</b></p>
+                                <p><b>['"7545323"]</b></p>
+                                <p><b>['"2435366']</b></p>
+                                <p><b>['"'745794579757957979579'""]</b></p>
+                                <p><b>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Omnis ullam accusantium quia sed sapiente rem, sequi labore, nemo impedit eum, natus laudantium doloremque illum. Incidunt quis voluptate ab cum debitis.
+                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe in, quibusdam natus similique pariatur illo provident sequi velit nesciunt molestiae, sint voluptate maxime est voluptatum sunt sed, fugiat dolorum porro?
+                                </b></p>
+                                <p><b>htttps://wwwkjhkdhkh@.com</b></p>
+                                <p><b>1</b></p>
+                                <p><b>string</b></p>
+                                <p><b>uytyy49875kjhk548jfi545u5fuj4588948k858uf958858fj5jfkrkh5745hfh485</b></p>
+                                
+                            </div> 
+                        </div> 
+                         
+                    </mat-card> 
+                     -->
+                     <mat-card class="password-right" fxFlex="80" fxFlex.xs="100%" [ngClass]="{'min-width-resp': isDesktopDevice, 'password-right-tab': isTablet && !isPortrait, 'max-width-resp mt-15': isPortrait, 'mt-15': isMobile}">
+                        <table class="custom-table" [ngClass]="{'min-width-resp': isDesktopDevice, 'password-right-tab': isTablet && !isPortrait, 'max-width-resp mt-15': isPortrait, 'mt-15': isMobile}" style="width: 100%; table-layout: auto;">
+                          <tr>
+                            <td><b>FIU name</b></td>
+                            <td>bank ltd</td>
+                          </tr>
+                          <tr>
+                            <td><b>Id</b></td>
+                            <td>FIU799347749797</td>
+                          </tr>
+                          <tr>
+                            <td><b>Code</b></td>
+                            <td>BBL2</td>
+                          </tr>
+                          <tr>
+                            <td><b>Base url</b></td>
+                            <td>httpps://www@.com</td>
+                          </tr>
+                          <tr>
+                            <td><b>In bound ports</b></td>
+                            <td>['"7545323"]</td>
+                          </tr>
+                          <tr>
+                            <td><b>Out bound ports</b></td>
+                            <td>['"2435366']</td>
+                          </tr>
+                          <tr>
+                            <td><b>Ips</b></td>
+                            <td>['"'745794579757957979579'""]</td>
+                          </tr>
+                          <tr>
+                            <td><b>Certificate</b></td>
+                            <td style="line-height: 1;">Lorem ipsum, dolor sit amet consectetur adipisicing elit Lorem ipsum, dolor sit amet consectetur adipisicing elit.  excepturi accusantium neque obcaecati natus delectus. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Veritatis, natus earum a nesciunt explicabo, illo est itaque dolor deserunt ullam iste ratione magnam neque commodi animi facilis doloribus impedit modi! Lorem ipsum dolor sit amet consectetur adipisicing elit. Quidem provident ipsa asperiores vel, officia autem dolorum iste omnis tempora eligendi ad repudiandae at eaque voluptas fugiat nobis? Veritatis, eum aliquam.</td>
+                          </tr>
+                          <tr>
+                            <td><b>Token url</b></td>
+                            <td>htttps://wwwkjhkdhkh@.com</td>
+                          </tr>
+                          <tr>
+                            <td><b>Token maxcalls</b></td>
+                            <td>1</td>
+                          </tr>
+                          <tr>
+                            <td><b>Token desc</b></td>
+                            <td>string</td>
+                          </tr>
+                          <tr>
+                            <td><b>Signature</b></td>
+                            <td class="message-content">uytyy49875kjhk548jfi545u5fuj4588riyiyi</td>
+                          </tr>
+                        </table>
+                      </mat-card>
+                      
+                    <!-- <div  fxFlex="10">
+
+                    </div> -->
+                </div>
+                
+        </div>
+    </div>
+</div>

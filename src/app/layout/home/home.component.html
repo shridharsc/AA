@@ -1,0 +1,39 @@
+<div class="container">
+    <mat-card class="mat-card-home">
+        <div [ngClass]="[isMobile ? 'mobile-header' : 'card-header',isDesktopDevice ? 'min-width' : '']">
+            <h2 >{{getGreetings()}}, {{getUsername() | titlecase}}!</h2>
+            <p >Elevate your experience with our feature-rich product. Explore the diverse functionalities designed to simplify your tasks and enhance your productivity.</p>
+        </div>
+        <div fxLayout="row" [ngClass]="[isDesktopDevice ? 'desktop-view' : (isTablet && !isPortrait) ? 'tab-view' : 'card-body',(isMobile || isPortrait)  ? 'column': '']" style="overflow: hidden;">
+            <div fxFlex.xs="100%" class="baner-image" [ngClass]="[isDesktopDevice ? 'desktop-min-width' : isTablet ? 'table-left-width' : '']">
+                <div class="back-image" [ngClass]="(isTablet && !isPortrait) ? 'tab-back-image' : ''"> <img src="../../../assets/back_home.png"/> </div>
+            </div>
+            <div fxFlex.xs="100%" class="box-content" [ngClass]="[isDesktopDevice ? 'desktop-min-width' : (isTablet && !isPortrait) ? 'table-left-width': (isTablet && isPortrait || isMobile) ? 'margin-30Top' : '']">
+                <div fxLayout="row" routerLink="/fiu/products" *ngIf="checkPermission('read-product')">
+                    <div fxFlex="60" class="home-section" [ngClass]="[isMobile ? 'mobile-home-section' : '',(isTablet && !isPortrait) ? 'tablet-home-section' : (isTablet && isPortrait) ? 'poterate-box-width' : '']" fxFlex.xs="100%">
+                        <div class="body-content"><span class="material-icons-outlined">category</span><h2 > Configure products</h2></div>
+                        <p >Effortlessly tailor and manage product settings.</p>
+                    </div>
+                </div>
+                <div fxLayout="row" routerLink="/fiu/consents" *ngIf="checkPermission('read-consent')">
+                    <div fxFlex="60" class="home-section" [ngClass]="[isMobile ? 'mobile-home-section' : '',(isTablet && !isPortrait) ? 'tablet-home-section' : (isTablet && isPortrait) ? 'poterate-box-width':'']" fxFlex.xs="100%">
+                        <div class="body-content"><span class="material-icons-outlined">fact_check</span><h2 > Manage consents</h2></div>
+                        <p >Empower your customers with control and privacy.</p>
+                    </div>
+                </div>
+                <div fxLayout="row" routerLink="/fiu/requests" *ngIf="checkPermission('read-fiRequest')">
+                    <div fxFlex="60" class="home-section" [ngClass]="[isMobile ? 'mobile-home-section' : '',(isTablet && !isPortrait) ? 'tablet-home-section' : (isTablet && isPortrait) ? 'poterate-box-width' : '']" fxFlex.xs="100%">
+                        <div class="body-content"><span class="material-icons-outlined">currency_rupee</span><h2 > Data requests</h2></div>
+                        <p >Gain valuable insights with comprehensive financial data.</p>
+                    </div>
+                </div>
+                <div fxLayout="row" routerLink="/fiu/branding" *ngIf="checkPermission('read-appearance')">
+                    <div fxFlex="60" class="home-section" [ngClass]="[isMobile ? 'mobile-home-section' : '',(isTablet && !isPortrait) ? 'tablet-home-section' : (isTablet && isPortrait) ? 'poterate-box-width' : '']" style="margin-bottom: 0px;" fxFlex.xs="100%">
+                        <div class="body-content"><span class="material-icons-outlined">draw</span><h2 > Appearance</h2></div>
+                        <p >Infuse your brand identity into the user interface.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-card>
+</div>

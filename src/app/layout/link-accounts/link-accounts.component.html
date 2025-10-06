@@ -1,0 +1,30 @@
+<div class="consent-page" [ngClass]="[(!isOpenNavbar && !isMobile) ? 'isCloaseNavbar-padd':'padd15-tb',isMobile ? 'padd-0':'']">
+    <div class="breadcrumb-wrapper" [ngClass]="isMobile ? 'pt-15' : ''">
+        <span style="color: #667085;" routerLink="/fiu/home" class="material-icons-outlined cursor-pointer">home </span> <span style="color: #D0D5DD;" class="material-icons-outlined cursor-pointer" >chevron_right</span>
+    </div>
+    <div class="header" [ngClass]="isMobile ? 'mobile-head' : ''">
+        <div class="title">
+            <h2>Linked accounts</h2>
+        </div>
+    </div>
+    <div class="consent-ag-grid-container">
+        <!-- <ag-grid-angular
+        #agGrid
+        style="width:  100%; height: 48rem;"
+        class="ag-theme-alpine"
+        [rowData]="rowData"
+        [columnDefs]="columnDefs"
+        [defaultColDef]="defaultColDef"
+        [gridOptions]="gridOptions"
+        (gridReady)="onGridReady($event)"
+        [getRowClass]="getRowClass"
+        > 
+    </ag-grid-angular> -->
+
+    <app-ag-grid-enterprise *ngIf="enterpriseUser"  [columnDefss]="columnDefs" [apiUrl]="apiUrl" [type]="type" [tableHeight]="tableHeight"></app-ag-grid-enterprise>
+
+    <app-ag-grid-community *ngIf="!enterpriseUser" [columnDefss]="columnDefs" [apiUrl]="apiUrl" [type]="type" [tableHeight]="tableHeight"></app-ag-grid-community>
+
+    </div>
+</div>
+<router-outlet></router-outlet>

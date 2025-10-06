@@ -1,0 +1,77 @@
+.consent-page {
+    .header {
+        padding-left: 18px;
+
+    }
+  
+    .filter-container {
+        text-align: end;
+        padding: 2% 2% 0 2%;
+
+        .fiType-filter {
+            padding: 0 1% 0 1%;
+        }
+
+        .status-filter {
+            padding: 0 1% 0 1%;
+        }
+
+        .clear {
+            cursor: pointer;
+            padding: 0 1% 0 1%;
+        }
+    }
+
+   
+
+
+}
+.filter-container {
+    padding: 15px 15px;
+}
+
+.field-width {
+    width: 47%;
+}
+
+.mdc-evolution-chip-set .mdc-evolution-chip {
+    margin-left: 15px;
+}
+
+.title {
+    display: flex;
+    position: relative;
+    .addButton {
+        float: right;
+        float: right;
+        right: 0;
+        position: absolute;
+        margin-right: 8%;
+        margin-top: 15px;
+    }
+}
+
+.isCloaseNavbar-padd {
+    padding: 15px 40px;
+}
+.padd15-tb {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+.breadcrumb-wrapper {
+    margin-top: 15px !important;
+    .material-icons-outlined {
+        font-size: 24px !important;
+    }
+    .pt-0{
+        margin-top: 0px !important;
+    }
+}
+.padd-0 {
+    padding: 0px !important;
+}
+.refresh{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

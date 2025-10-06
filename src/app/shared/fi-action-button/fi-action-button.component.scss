@@ -1,0 +1,51 @@
+.fi-action {
+    position: relative;
+    margin-top: 7px;
+}
+.padl-5 {
+    padding-left: 5px;
+}
+.child_menu {
+    background-color: #fff !important;
+}
+.menu-item {
+    top: 15px;
+    position: relative;
+}
+
+.badge-style{
+    background-color: #DBFDD8;
+    color: #259f31;
+    border-radius: 14px;
+    border: 1px solid #259f31;
+    font-size: 16px;
+    // vertical-align: -webkit-baseline-middle;
+}
+// .align-badge-center{
+//     display: flex;
+//     align-self: center;
+//     margin-top: 14px;
+// }
+.request-badge-style{
+    // background-color: #FFF3E2;
+    // color: #F38605;
+    // border-radius: 14px;
+    // border: 1px solid #F38605;
+    // font-size: 16px;
+    vertical-align: middle;
+    margin-top: 15px;
+    font-size: 23px;
+    color: #F38605;
+}
+.align-badge-center{
+    display: flex;
+    align-self: center;
+    margin-top: 14px;
+}
+.disable-action{ 
+    color: #A6ACAF;
+}
+.vert-ali{
+    vertical-align: middle;
+}
+  

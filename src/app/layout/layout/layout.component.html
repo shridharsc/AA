@@ -1,0 +1,384 @@
+<mat-toolbar *ngIf="isMobile" class="example-toolbar" style="background: #FFFFFF;position: fixed;z-index: 100;" >
+    <button mat-icon-button class="pl-0" (click)="toggleMenu()">
+        <mat-icon>menu</mat-icon>
+    </button>
+    <div [ngClass]="realm === 'growxcd-uat-fiu' || realm === 'growxcd' ? 'image-logo-grow' :'image-logo' " (click)="toggleMenu()">
+        <img *ngIf="realm === 'growxcd-uat-fiu' || realm === 'growxcd'" src="./../../../assets/grow.png" class="logo"  style="height: 28px; position: relative; left: 9px;">
+         <img *ngIf="realm === 'vdcap-uat-fiu' || realm === 'vdcap'" src="./../../../assets/VD-logo2.png" class="logo"  style="
+         height: 28px;position: relative;left: 1px;"> 
+        <!-- <img *ngIf="constentStyleData?.imageLink" [src]="constentStyleData?.imageLink" class="logo" style="width: 63px;
+        height: 30px;"> -->
+    </div>
+
+    <span class="example-spacer"></span>
+                    <!-- <button mat-fab color="primary" class="example-icon support_agent" style="float: right;margin-right: 15px;" routerLink="/fiu/supports">
+                      <span class="material-icons-outlined">support_agent</span></button>
+                      
+                    <button mat-fab color="primary" class="example-icon" [matMenuTriggerFor]="menu">
+                        <span (mouseenter)="onMouseEnter($event)" (mouseleave)="onMouseLeave($event)"
+                            class="displayName" >{{firstletter}}</span>
+                    </button>
+                    <mat-menu class="ag-menu ag-ltr child_menu" #menu="matMenu">
+                        <button mat-menu-item routerLink="/fiu/profile">
+                            <span class="material-icons-outlined">account_circle</span><span class="profile-text">Profile</span>
+                        </button>
+                        <button mat-menu-item (click)="logout()">
+                            <span class="material-icons-outlined">logout</span><span class="profile-text">Logout</span>
+                            </button>
+                        </mat-menu> -->
+                    <!-- <button mat-icon-button class="example-icon parent" aria-label="Example icon-button with share icon"
+                        (click)="showSubmenu = !showSubmenu; logout()">
+                        <mat-icon mat-list-icon class="menu-item" (mouseenter)="onMouseEnter($event)"
+                            (mouseleave)="onMouseLeave($event)">
+                            <span class="material-icons-outlined">logout</span>
+                        </mat-icon>
+                        <p class="logout">Logout</p>
+                    </button> -->
+</mat-toolbar>
+<mat-sidenav-container class="example-container" autosize>
+    <!-- For phone -->
+    <mat-sidenav *ngIf="isMobile" class="mat-sidenav display-mobile" #sidenav mode="over" [(opened)]="opened"
+        (opened)="events.push('open!')" (closed)="events.push('close!')"   >
+
+        <mat-toolbar-row (click)="openDialog()" >
+            <div class="raise-consent">
+                <p  >Request Consent <span class="material-icons-outlined">add</span></p>
+            </div>
+        </mat-toolbar-row>
+
+        <mat-nav-list    class="mobile-sidebar-scroll">
+            <mat-list-item class="mobile-menu-item" routerLink="/fiu/home" (click)="toggleMenu()"
+                [routerLinkActive]="['active']">
+                <span class="material-icons-outlined">home</span>
+                <span class="full-width">Home</span>
+            </mat-list-item>
+            <mat-list-item class="mobile-menu-item" routerLink="/fiu/products" (click)="toggleMenu()"
+                [routerLinkActive]="['active']" *ngIf="checkPermission('read-product')">
+                <span class="material-icons-outlined">category</span>
+                <span class="full-width">Products</span>
+            </mat-list-item>
+            <mat-list-item (click)="showSubmenuitems = !showSubmenuitems" class="mobile-menu-item"
+                [routerLinkActive]="['active']" *ngIf="checkMainPermission(activityPermission)">
+                <span class="material-icons-outlined">analytics</span>
+                <span class="full-width">Activity</span>
+                <mat-icon class="menu-button" [ngClass]="{'rotated' : showSubmenuitems}"
+                    *ngIf="isExpanded || isShowing">expand_more</mat-icon>
+            </mat-list-item>
+            <div class="submenu" [ngClass]="{'expanded' : showSubmenuitems}" *ngIf="isShowing || isExpanded"
+                (click)="toggleMenu()"   >
+                <mat-list-item (click)="showSubmenuitems = !showSubmenuitems" [routerLinkActive]="['active']"
+                    class="mobile-menu-item" routerLink="/fiu/consents" *ngIf="checkPermission('read-consent')">
+                    <span class="material-icons-outlined">fact_check</span>
+                    <span class="full-width">Consents</span>
+                </mat-list-item>
+                <mat-list-item (click)="showSubmenuitems = !showSubmenuitems" [routerLinkActive]="['active']"
+                    class="mobile-menu-item" routerLink="/fiu/requests" *ngIf="checkPermission('read-fiRequest')">
+                    <span class="material-icons-outlined">currency_rupee</span>
+                    <span class="full-width">Data requests</span>
+                </mat-list-item>
+                <mat-list-item (click)="showSubmenuitems = !showSubmenuitems" [routerLinkActive]="['active']"
+                    class="mobile-menu-item" routerLink="/fiu/dashboard" *ngIf="checkPermission('read-home')">
+                    <span class="material-icons-outlined">bar_chart</span>
+                    <span class="full-width">Dashboard</span>
+                </mat-list-item>
+
+                <mat-list-item (click)="showSubmenuitems = !showSubmenuitems" [routerLinkActive]="['active']"
+                class="mobile-menu-item" routerLink="/fiu/analytical_report" *ngIf="checkPermission('read-home')">
+                <span class="material-icons-outlined">search</span>
+                <span class="full-width">analytical report</span>
+                </mat-list-item>
+            </div>
+            <mat-list-item (click)="showSubmenu = !showSubmenu" class="mobile-menu-item"
+                [routerLinkActive]="['active']"  *ngIf="checkMainPermission(settingPermissions)">
+                <span class="material-icons-outlined">settings</span>
+                <span class="full-width">Settings</span>
+                <mat-icon class="menu-button" [ngClass]="{'rotated' : showSubmenu}" *ngIf="isExpanded || isShowing">
+                    expand_more</mat-icon>
+            </mat-list-item>
+            <div class="submenu" [ngClass]="{'expanded' : showSubmenu}" *ngIf="isShowing || isExpanded"
+                (click)="toggleMenu()" >
+                <mat-list-item (click)="showSubmenu = !showSubmenu" class="mobile-menu-item"
+                    [routerLinkActive]="['active']" [routerLink]="['/fiu/profile']" *ngIf="checkPermission('read-home')">
+                    <span class="material-icons-outlined">account_box</span>
+                    <span class="full-width">Profile</span>
+                </mat-list-item>
+                <!-- <mat-list-item (click)="showSubmenu = !showSubmenu" class="mobile-menu-item"
+                    [routerLinkActive]="['active']" [routerLink]="['/fiu/fiudetails']" >
+                    <span class="material-icons-outlined">group</span>
+                    <span class="full-width">FIU</span>
+                </mat-list-item>
+                <mat-list-item (click)="showSubmenu = !showSubmenu" class="mobile-menu-item"
+                    [routerLinkActive]="['active']" [routerLink]="['/fiu/password']">
+                    <span class="material-icons-outlined">password</span>
+                    <span class="full-width">Password</span>
+                </mat-list-item> -->
+                <mat-list-item (click)="showSubmenu = !showSubmenu" class="mobile-menu-item"
+                [routerLinkActive]="['active']" [routerLink]="[appearanceUrl]" *ngIf="checkPermission('read-appearance')">
+                <span class="material-icons-outlined">draw</span>
+                <span class="full-width">Appearance</span>
+                </mat-list-item>
+                <mat-list-item (click)="showSubmenu = !showSubmenu" class="mobile-menu-item"
+                    [routerLinkActive]="['active']" [routerLink]="['/fiu/users']" *ngIf="checkPermission('read-user')">
+                    <span class="material-icons-outlined">group</span>
+                    <span class="full-width">Users</span>
+                </mat-list-item>
+                <mat-list-item (click)="showSubmenu = !showSubmenu" class="mobile-menu-item"
+                    [routerLinkActive]="['active']" [routerLink]="['/fiu/roles']" *ngIf="checkPermission('read-role')">
+                    <span class="material-icons-outlined">groups</span>
+                    <span class="full-width">Roles</span>
+                </mat-list-item>
+                <mat-list-item (click)="showSubmenu = !showSubmenu" class="mobile-menu-item"
+                    [routerLinkActive]="['active']" [routerLink]="['/fiu/groups']" *ngIf="checkPermission('read-group')">
+                    <span class="material-icons-outlined">manage_accounts</span>
+                    <span class="full-width">Groups</span>
+                </mat-list-item>
+                <mat-list-item (click)="showSubmenu = !showSubmenu" class="mobile-menu-item"
+                    [routerLinkActive]="['active']" [routerLink]="['/fiu/aggregators']" *ngIf="checkPermission('read-aggregator')">
+                    <span class="material-icons-outlined">account_tree</span>
+                    <span class="full-width">Account aggregators</span>
+                </mat-list-item>
+            </div>
+            
+            <!-- <mat-list-item (click)="showFiuSubmenuitems = !showFiuSubmenuitems" class="mobile-menu-item"
+                [routerLinkActive]="['active']">
+                <span class="material-symbols-outlined">flex_direction</span>
+                <span class="full-width">FIP</span>
+                <mat-icon class="menu-button" [ngClass]="{'rotated' : showFiuSubmenuitems}"
+                    *ngIf="isExpanded || isShowing">expand_more</mat-icon>
+            </mat-list-item>
+            <div class="submenu" [ngClass]="{'expanded' : showFiuSubmenuitems}" *ngIf="isShowing || isExpanded"
+                (click)="toggleMenu()"   >
+                <mat-list-item (click)="showFiuSubmenuitems = !showFiuSubmenuitems" [routerLinkActive]="['active']"
+                    class="mobile-menu-item" routerLink="/fip/consents">
+                    <span class="material-icons-outlined">fact_check</span>
+                    <span class="full-width">Consents</span>
+                </mat-list-item>
+                <mat-list-item (click)="showFiuSubmenuitems = !showFiuSubmenuitems" [routerLinkActive]="['active']"
+                    class="mobile-menu-item" routerLink="/fip/requests">
+                    <span class="material-icons-outlined">currency_rupee</span>
+                    <span class="full-width">Data requests</span>
+                </mat-list-item>
+                <mat-list-item (click)="showFiuSubmenuitems = !showFiuSubmenuitems" [routerLinkActive]="['active']"
+                    class="mobile-menu-item" routerLink="/fip/linked-account">
+                    <span class="material-icons-outlined">link</span>
+                    <span class="full-width">Linked accounts</span>
+                </mat-list-item>
+            </div> -->
+            <mat-list-item class="bottom-navbar" style="height: 50px !important;padding-top: 57px;
+            padding-bottom: 20px;padding-left: 15px;">
+                <div class="usernam-profile">
+                    <p class="userName">{{profileName.firstName | titlecase}} {{profileName.lastName | titlecase}} <span class="material-icons-outlined" (click)="logout()">logout</span></p>
+                    <p class="userName-gmail">{{username}} </p>
+                </div>
+            </mat-list-item>
+        </mat-nav-list>
+    </mat-sidenav>
+    <!-- For phone -->
+    <!-- For Desktop -->
+    <mat-sidenav *ngIf="isDesktopDevice || isTablet" #sidenav class="example-sidenav" mode="side" opened="true"
+        openedWidth="9%">
+        <mat-nav-list class="menu-list">
+            <mat-list-item class="parent" routerLink="/fiu/home" (click)="toggleMenu(); checkIcon('logo')">
+            <!-- <div class="left-logo"> -->
+                <span style="width: 6%;">
+                    <img *ngIf="realm === 'growxcd-uat-fiu' || realm === 'growxcd'" src="./../../../assets/grow.png" class="logo" style="height: 28px; position: relative; left: 1px;">
+                    <img *ngIf="realm === 'vdcap-uat-fiu' || realm === 'vdcap'" src="./../../../assets/VD-logo2.png" class="logo" style="height: 28px;position: relative;left: 9px;">
+                    <!-- <img *ngIf="imageLink" [src]="imageLink" class="logo" style="
+                    height: 28px;position: relative;left: 9px;"> -->
+                </span>
+            <!-- </div> -->
+            </mat-list-item>
+            <mat-list-item (click)="showSubmenu = !showSubmenu; checkIcon('home')" class="parent"
+                routerLink="/fiu/home">
+                <mat-icon class="menu-item" [routerLinkActive]="['active']" 
+                     #tooltip="matTooltip"
+                    matTooltip="Home"
+                    matTooltipPosition="right" >
+                    <span class="material-icons-outlined" [routerLinkActive]="['activated']">home</span>
+                </mat-icon>
+                <!-- <p [routerLinkActive]="['activated']" class="iconName"  > Home</p> -->
+            </mat-list-item>
+            <mat-list-item (click)="showSubmenu = !showSubmenu; checkIcon('product');" class="parent "
+                routerLink="/fiu/products" *ngIf="checkPermission('read-product')"
+                [ngClass]="(isActiveRoute('/fiu/products') || isActiveRoute('/fiu/product/addProduct')) ? 'parent-active' : ''"
+                >
+                <!-- *ngIf="checkPermission('product:view')"-->
+
+                <mat-icon mat-list-icon class="menu-item" [routerLinkActive]="['active']"
+                    #tooltip="matTooltip"
+                    matTooltip="Products"
+                    matTooltipPosition="right" 
+                    class="actives"
+                    >
+                    <span class="material-icons-outlined" [routerLinkActive]="['activated']">category</span>
+                </mat-icon>
+                <!-- <p [routerLinkActive]="['activated']" class="iconName"  > Products</p> -->
+            </mat-list-item>
+            <mat-list-item (click)="showSubmenu = !showSubmenu;openRightSidenav('insights'); checkIcon('insights')"
+                class="parent" *ngIf="checkMainPermission(activityPermission)">
+                <mat-icon mat-list-icon class="menu-item" [class.active]="activeIconType === 'insights'"
+                    [routerLinkActive]="['active']" 
+                     #tooltip="matTooltip"
+                    matTooltip="Activity"
+                    matTooltipPosition="right">
+                    <span [class.activated]="activeIconType === 'insights'" class="material-icons-outlined"
+                        [routerLinkActive]="['activated']">analytics</span>
+                </mat-icon>
+                <!-- <p [class.activated]="activeIconType === 'insights'" [routerLinkActive]="['activated']"
+                    class="iconName"  > Activity</p> -->
+            </mat-list-item>
+            <!-- <mat-list-item (click)="showSubmenu = !showSubmenu; checkIcon('dashboard')" class="parent"
+                routerLink="/fiu/dashboard">
+                <mat-icon class="menu-item" [routerLinkActive]="['active']" (mouseenter)="onMouseEnter($event)"
+                    (mouseleave)="onMouseLeave($event)">
+                    <span class="material-icons-outlined" [routerLinkActive]="['activated']">bar_chart_4_bars</span>
+                </mat-icon>
+                <p [routerLinkActive]="['activated']" class="iconName"  > Dashboard</p>
+            </mat-list-item> -->
+            <!-- <mat-list-item (click)="showSubmenu = !showSubmenu; openRightSidenav('settings'); checkIcon('settings')"
+                class="parent" *ngIf="checkPermission('settings:view')">
+                <mat-icon mat-list-icon class="menu-item" [class.active]="activeIconType === 'settings'"
+                    [routerLinkActive]="['active']" (mouseenter)="onMouseEnter($event)"
+                    (mouseleave)="onMouseLeave($event)">
+                    <span [class.activated]="activeIconType === 'settings'" class="material-icons-outlined"
+                        [routerLinkActive]="['activated']">settings</span>
+                </mat-icon>
+                <p [class.activated]="activeIconType === 'settings'" [routerLinkActive]="['activated']"
+                    class="iconName"  > Settings</p>
+            </mat-list-item> -->
+            <!-- <mat-list-item (click)="showSubmenu = !showSubmenu; openRightSidenav('FIP'); checkIcon('FIP')"
+            class="parent">
+            <mat-icon mat-list-icon class="menu-item" [class.active]="activeIconType === 'FIP'"
+                [routerLinkActive]="['active']">
+                    <span [class.activated]="activeIconType === 'FIP'" class="material-symbols-outlined" [routerLinkActive]="['activated']">
+                        flex_direction
+                        </span>
+            </mat-icon>
+            </mat-list-item> -->
+            <!-- <mat-list-item class="parent notification">
+                <notification-center-web-component
+                  [backendUrl]="'http://localhost:3000'" 
+                  [socketUrl]="'http://localhost:3002'"
+                  [subscriberId]="subscriberId"
+                  [applicationIdentifier]="applicationIdentifier"
+                  [sessionLoaded]="sessionLoaded"
+                  [styles]="styles"
+                ></notification-center-web-component>
+        </mat-list-item> --> 
+        </mat-nav-list>
+
+        <mat-nav-list class="bottom-navbar">
+            <mat-list-item (click)="showSubmenu = !showSubmenu;checkIcon('supports')"
+            class="parent bottom-submenu" (click)="openSupportModal()" *ngIf="posthog.isFeatureEnabled('support-flag')">
+                <mat-icon mat-list-icon class="menu-item" [class.active]="activeIconType === 'supports'"
+                    [routerLinkActive]="['active']" 
+                    #tooltip="matTooltip"
+                    matTooltip="Support"
+                    matTooltipPosition="right">
+                    <span [class.activated]="activeIconType === 'supports'" class="material-icons-outlined"
+                        [routerLinkActive]="['activated']">support</span>
+                </mat-icon>
+            </mat-list-item>
+            <mat-list-item (click)="showSubmenu = !showSubmenu; openRightSidenav('settings'); checkIcon('settings')"
+                class="parent bottom-submenu" *ngIf="checkMainPermission(settingPermissions)">
+                <mat-icon mat-list-icon class="menu-item" [class.active]="activeIconType === 'settings'"
+                    [routerLinkActive]="['active']"
+                    #tooltip="matTooltip"
+                    matTooltip="Settings"
+                    matTooltipPosition="right">
+                    <span [class.activated]="activeIconType === 'settings'" class="material-icons-outlined"
+                        [routerLinkActive]="['activated']">settings</span>
+                </mat-icon>
+                <!-- <p [class.activated]="activeIconType === 'settings'" [routerLinkActive]="['activated']"
+                    class="iconName"  > Settings</p> -->
+            </mat-list-item>
+            
+            <mat-list-item class="parent" (click)="showSubmenu = !showSubmenu; openRightSidenav('settings'); checkIcon('settings')">
+                <button mat-fab color="primary" class="example-icon">
+                    <span class="displayName" [routerLinkActive]="['displayNameActive']">{{firstletter}}</span></button>    
+            </mat-list-item>
+        </mat-nav-list>
+    </mat-sidenav>
+    <mat-sidenav-content>
+        <mat-sidenav-container class="example-container" autosize >
+            <!-- <mat-toolbar *ngIf="isDesktopView" style="background: #F2F4FA;">
+                <span>
+                    <img src="./../../../assets/Logo2.png" class="logo">
+                </span>
+                <span class="example-spacer"></span>
+                <button mat-icon-button class="example-icon" [matMenuTriggerFor]="menu">
+                    <span (mouseenter)="onMouseEnter($event)" (mouseleave)="onMouseLeave($event)" class="displayName"
+                        [routerLinkActive]="['displayNameActive']">{{firstletter}}</span>
+                </button>
+                 <button mat-icon-button class="example-icon parent" aria-label="Example icon-button with share icon"
+                        (click)="showSubmenu = !showSubmenu; logout()">
+                        <mat-icon mat-list-icon class="menu-item" (mouseenter)="onMouseEnter($event)"
+                            (mouseleave)="onMouseLeave($event)">
+                            <span class="material-icons-outlined">logout</span>
+                        </mat-icon>
+                        <p class="logout">Logout</p>
+                    </button> 
+                <mat-menu class="ag-menu ag-ltr child_menu" #menu="matMenu">
+                    <button mat-menu-item routerLink="/fiu/orgProfile">
+                        <span>Profile</span>
+                    </button>
+                    <button mat-menu-item (click)="logout()">
+                        <span>Logout</span>
+                    </button>
+                </mat-menu>
+            </mat-toolbar> -->
+            <mat-sidenav *ngIf="isDesktopDevice || isTablet" #sidenav1 class="inner-sidenav" mode="side"
+                 openedWidth="9%">
+                <mat-nav-list class="inner-menu-list">
+                    <div *ngFor="let item of rightSidenavItems;let i=index">
+                        <p *ngIf="i == 0" >{{item.header}} </p>
+                    </div>
+                    <div *ngIf="consentFlag" (click)="openDialog()" class="raise-consent">
+                        <p >Request Consent <span class="material-icons-outlined">add</span></p>
+                    </div>
+                    <mat-list-item [routerLinkActive]="['activateTab']" (click)="showSubmenu = !showSubmenu"
+                        class="parent" *ngFor="let item of rightSidenavItems" [routerLink]="item.link"
+                        [queryParams]="item.query" [ngClass]="checkPermission(item.role) ? '' : 'none'">
+                        <div class="icon-label-container" >
+                            <mat-icon class="menu-item" [routerLinkActive]="['active']" (click)="posthogCall()"
+                                >
+                                <span class="material-icons-outlined"
+                                    [routerLinkActive]="['activated']">{{item.icon}}</span>
+                            </mat-icon>
+                            <p [routerLinkActive]="['activated']" class="iconName" > {{item.label}}</p>
+                        </div>
+                    </mat-list-item>
+                    <mat-list-item class="bottom-navbar" style="height: 50px !important;padding-top: 57px;
+                    padding-bottom: 20px;">
+                        <div class="usernam-profile">
+                            <p class="userName">{{profileName.firstName | titlecase}} {{profileName.lastName | titlecase}} <span class="material-icons-outlined" (click)="logout()">logout</span></p>
+                            <p class="userName-gmail">{{username}} </p>
+                        </div>
+                    </mat-list-item>
+                </mat-nav-list>
+            </mat-sidenav>
+
+            <div [ngClass]="{'inner-sidenav-content': isMobile}" >
+                <router-outlet></router-outlet>
+                <div class="footer-wrapper">
+                    <div class="footer">
+                        <div>
+                            <p class="footer-text">Powered by &nbsp;</p>
+                        </div>
+                        <div style="padding-right: 5px;">
+                            <img src="../../assets/logo.png" alt="logo">
+                        </div>
+                        <div style="border-left: 1px solid #8591A7;padding-left: 5px;">
+                            <img src="../../assets/cateinaLogo.png" alt="logo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </mat-sidenav-container>
+    </mat-sidenav-content>
+    <!-- For Desktop -->
+    <!-- <div class="sidenav-content">
+        <router-outlet></router-outlet>
+    </div> -->
+
+</mat-sidenav-container>

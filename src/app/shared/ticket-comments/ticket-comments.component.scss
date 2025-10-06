@@ -1,0 +1,48 @@
+.update-btn {
+    float: right;
+  }
+  .file-upload {
+    display: none;
+  }
+  .full-width {
+    width: 100%;
+    margin: 0px;
+  }
+  .full-width-mobile{
+    width: 99%;
+  }
+  .comments-wrapper {
+    margin-top: 20px;
+  }
+  .attachment {
+    display: flex;
+    cursor: pointer;
+    p {
+        margin-top: 0px;
+    }
+    span {
+      font-size: 17px;
+    }
+}
+.example-icon {
+  background-color: #A6DDFF;
+  box-shadow: unset !important;
+  width: 25px;
+  height: 25px;
+}
+.disabled-continue {
+  background: #79747E !important;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+.expansion-panel-mobile{
+  mat-accordion:nth-last-child(1) {
+    // margin-bottom: 50px !important;
+}
+}
+.mat-expansion-panel.last {
+  /* Add your custom styles for the last panel here */
+  margin-bottom: 50px  /* Set your desired background color */
+  /* Add other custom styles as needed */
+}

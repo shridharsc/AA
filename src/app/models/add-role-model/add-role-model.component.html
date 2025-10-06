@@ -1,0 +1,66 @@
+<div class="model-wrapper" [ngClass]="isDesktopDevice ? 'desktop-device-view' : ''">
+    <div class="model-header">
+        <h3 *ngIf="!data.groupData">Add Role</h3>
+        <h3 *ngIf="data.groupData">Edit Role</h3>
+        <div class="close-model"><mat-icon mat-dialog-close style="cursor: pointer">clear</mat-icon></div>
+    </div>
+   
+    <div class="form-wrapper">
+        <form [formGroup]="addRole" (ngSubmit)="onSubmit()">
+            <mat-form-field class="full-width mb-15 branding" appearance="outline" *ngIf="!data.groupData" [ngClass]="isMobile?'input-margin':''">
+                <mat-label>Role name</mat-label>
+                <input matInput formControlName="name" required>
+            </mat-form-field>
+            <mat-form-field class="full-width mb-15 branding" appearance="outline" *ngIf="data.groupData" [ngClass]="isMobile?'input-margin':''">
+              <mat-label>Role name</mat-label>
+              <input matInput formControlName="name" class="cursor-disable">
+          </mat-form-field>
+            <mat-form-field class="full-width mb-15 branding" appearance="outline" [ngClass]="isMobile?'input-margin':''">
+                <mat-label>Description</mat-label>
+                <input matInput formControlName="description" required>
+            </mat-form-field>
+        <div [ngStyle]="isMobile ? { 'flex-direction': 'column' } : {}">
+          <div fxFlex="30" style="color: #101828; font-weight: bold;" >Permissions</div>
+          <div fxFlex="70">
+            <table class="policy-table">
+              <tr [ngStyle]="isMobile?{'margin-top':'10px'}:{}">
+                <th *ngFor="let columnName of columnNames">{{ columnName }}</th>
+              </tr>
+          </table>
+          </div>
+        </div>
+        <ng-container *ngFor="let policyCategory of policyList">  
+          <hr class="hr-style" [ngClass]="isMobile?'input-margin':''"> 
+          <div class="table-style" [ngClass]="isMobile?'input-margin':''">      
+          <p class="catagory-name">{{policyCategory.category_name}}</p>
+          <div *ngFor="let component of policyCategory.component"  [ngClass]="isMobile? 'flex-dir' : ''">
+            <div fxFlex="30">
+              <p class="component-name">{{ component.name }}</p>
+            </div>
+            <div fxFlex="70">
+              <table class="policy-table">
+                <tr >
+                  <td *ngFor=" let column of columnNames" [ngClass]="isMobile? 'toggle-mob' : 'toggle-desk' ">
+                    <ng-container *ngFor="let policy of component.policies" >
+                      <ng-container  *ngIf="column === policy.display_name" >
+                        <mat-slide-toggle  [color]="color" [formControl]="addRole.get('permissions')['controls'][component.name + policy.display_name]" (change)="toggleChange($event, component.name, policy.display_name,policy.role_id,policy.role_name)"></mat-slide-toggle> 
+                        <span *ngIf="addRole.get('permissions')['controls'][component.name + policy.display_name].value">Yes</span> 
+                        <span *ngIf="!addRole.get('permissions')['controls'][component.name + policy.display_name].value">No</span>
+                        </ng-container>
+                    </ng-container>
+                  </td>
+                </tr>
+            </table>
+            </div>
+          </div>
+          </div>
+        </ng-container>
+        </form>
+
+        <div class="model-footer" [ngClass]="isDesktopDevice ? 'min-width-desktop' : ''">
+            <button class="primary" [ngClass]="isMobile ? 'mobile-btn-cancel' : 'btn-cancel'" mat-dialog-close>Cancel</button>
+            <button *ngIf="!data.groupData" class="primary btn-org" [ngClass]="[addRole.invalid ? 'disabled':'',isMobile ? 'mobile-btn-primary' : 'btn-org']" [disabled]="addRole.invalid" (click)="onSubmit()">Add role</button>
+            <button *ngIf="data.groupData" class="primary btn-org" [ngClass]="[addRole.invalid ? 'disabled':'',isMobile ? 'mobile-btn-primary' : 'btn-org']" [disabled]="addRole.invalid" (click)="onSubmit()">Edit role</button>
+        </div>
+    </div>
+</div>

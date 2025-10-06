@@ -1,0 +1,68 @@
+<div class="consent-page" *ngIf="isLoggedin" [ngClass]="[(!isOpenNavbar && !isMobile) ? 'isCloaseNavbar-padd':'padd15-tb',isMobile ? 'padd-0':'']">
+    <div class="breadcrumb-wrapper" [ngClass]="isMobile ? 'pt-15' : ''">
+        <span style="color: #667085;" routerLink="/fiu/home" class="material-icons-outlined cursor-pointer">home </span> <span style="color: #D0D5DD;" class="material-icons-outlined cursor-pointer" >chevron_right</span>
+    </div>
+    <div class="spaceBetween" [ngClass]="isMobile ? 'mobile-head' : ''">
+        <div fxLayout="row" [ngClass]="isMobile ? 'mobile-header-body' : ''">
+            <div fxFlex="100" fxFlex.xs="100" class="header-label" [ngClass]="isDesktopDevice ? 'min-500width':''">
+                <h2 class="ml-20">Users</h2>
+                <p>Expand your community with effortless user addition.</p>
+            </div>
+            <div fxFlex="100" fxFlex.xs="100" class="btn-header">
+                <button class="btn btn-primary btn-org addButton User-button float-right" [ngClass]="[isMobile ? 'mobile-btn-primary' : 'btn-org',checkPermission('create-user') ? '' : 'disabled']"  type="button" (click)="openDialog()">Add User <span class="material-icons-outlined" style="vertical-align: bottom;font-size: 15px;">add</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="filter-wrapper">
+        <div fxLayout="row" class="search-filter">
+            <div fxFlex.xs="40" style="position: relative;display: inline-table;">
+                <div class="delete-btn" style="max-width: max-content;;display: flex;" *ngIf="selectedRow.length > 0">
+                    <span class="material-icons-outlined cursor-pointer"  #tooltip="matTooltip" matTooltip="Delete User"
+                    matTooltipPosition="above" type="button" [ngClass]="checkPermission('create-user') ? '' : 'disabled'" (click)="deleteOption()">delete</span>
+                    <span class="material-icons-outlined cursor-pointer" #tooltip="matTooltip" matTooltip="Assign Roles"
+                    matTooltipPosition="above" type="button" [ngClass]="checkPermission('update-user') ? '' : 'disabled'" (click)="addRoles()">group_add</span>
+                    <span class="material-icons-outlined cursor-pointer" *ngIf="isActive" type="button" #tooltip="matTooltip" matTooltip="Deactivate"
+                    matTooltipPosition="above" type="button" [ngClass]="checkPermission('update-user') ? '' : 'disabled'" (click)="deactivate()">toggle_off</span>
+                    <span class="material-icons-outlined cursor-pointer" *ngIf="isDeaftive" type="button" #tooltip="matTooltip" matTooltip="Activate"
+                    matTooltipPosition="above" type="button" [ngClass]="checkPermission('update-user') ? '' : 'disabled'" (click)="activate()">toggle_on</span>
+                </div>
+            </div>
+
+            <div  fxFlex="100" fxFlex.xs="60">
+            </div>
+        </div>
+
+        <div class="chipList">
+            <mat-chip-listbox *ngFor="let chip of chipList" aria-label="Dog selection">
+                <mat-chip>
+                    {{chip}}
+                    <mat-icon class="cursor-pointer chip-icon" (click)="removeChip(chip)">cancel</mat-icon>
+                </mat-chip>
+            </mat-chip-listbox>
+        </div>
+    </div>
+    
+    <div class="consent-ag-grid-container">
+        <ag-grid-angular
+        #agGrid
+        style="width:  100%; height: 45rem;"
+        id="agGrid"
+        class="ag-theme-alpine"
+        [columnDefs]="columnDefs"
+        [defaultColDef]="defaultColDef"
+        [gridOptions]="gridOptions"
+        [components]="components"
+        (gridReady)="onGridReady($event)"
+        [getRowClass]="getRowClass"
+        [rowHeight]="rowHeight"
+        (selectionChanged)="onSelectionChanged($event)"
+        (rowClicked)="onRowClicked($event)"
+        [pagination]="true" 
+        [paginationPageSize]="20"
+        [frameworkComponents]="frameworkComponents"
+        >  <!-- [rowGroupPanelShow]="'always'"  [sideBar]="sideBar" -->
+    </ag-grid-angular>
+    </div>
+</div>
+<router-outlet></router-outlet>

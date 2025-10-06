@@ -1,0 +1,20 @@
+<div class="container">
+    <h2 class="dialog-title"> About SMS </h2>
+    <div>
+        <p> Do you want to send the SMS again?</p>
+        <div class="btn-style">
+            <button class="yes-btn" (click)="sendSmsAgain()"> Yes </button>
+            <button class="no-btn" [mat-dialog-close] (click)="dontSendSmsAgain()" cdkFocusInitial> No </button>
+        </div>
+    </div>
+</div>
+
+<!-- <div>
+    <h2 mat-dialog-title> About SMS </h2>
+    <p> Do you want SMS Again </p>
+    <div>
+        <button class="btn-org" (click)="sendSmsAgain()"> Yes </button>
+        <button class="btn-org" mat-dialog-close (click)="DontSendSmsAgain()" > No </button>
+    </div>
+</div> -->
+

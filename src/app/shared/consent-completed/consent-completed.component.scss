@@ -1,0 +1,21 @@
+::ng-deep .cdk-overlay-dark-backdrop {
+    background: rgba(29, 27, 75, 0.29) !important;
+}
+.container {
+    // position: absolute;
+    // top: 300px;
+    // left: 50%;
+    // transform: translate(-50%, -50%);
+    // text-align: center;
+    margin: auto;
+    top: 200px;
+    text-align: center;
+    position: relative;
+    .success-logo{
+        padding-bottom: 35px;
+    }
+}
+.success-btn {
+    width: auto !important;
+    font-size: 13px;
+}

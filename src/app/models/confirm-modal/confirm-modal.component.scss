@@ -1,0 +1,25 @@
+.model-wrapper {
+    padding: 15px;
+    .model-header {
+        margin-left: 10px;
+        h3{
+            display: inline-block;
+        }
+    }
+    .form-wrapper {
+        margin-left: 10px;
+        margin-right: 10px;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+}
+.model-wrapper {
+    .close-model {
+        float: right;
+    }
+}
+.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}

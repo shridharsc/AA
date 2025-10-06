@@ -1,0 +1,54 @@
+<div class="appearance-page" [ngClass]="isMobile ? '' : 'isCloaseNavbar-padd'">
+    <div class="breadcrumb-wrapper" [ngClass]="isMobile ? 'pt-15' : ''">
+        <span style="color: #667085;" routerLink="/fiu/home" class="material-icons-outlined cursor-pointer">home </span> <span style="color: #D0D5DD;" class="material-icons-outlined cursor-pointer" >chevron_right</span>
+    </div>
+
+    <div class="spaceBetween">
+        <div fxLayout="row">
+            <div fxFlex="100" class="header-label">
+                <h2 class="ml-20 ">Appearance</h2>
+            </div>
+            <div fxFlex="100" >
+                <button style="float: right; width: 153px;" class="btn btn-primary btn-org" (click)="addAppearance()">Add appearance <span class="material-icons-outlined" style="vertical-align: bottom;font-size: 15px;">add</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="filter-wrapper" >
+        <div fxLayout="row" class="search-filter">
+           
+            <div fxFlex.xs="40" style="position: relative;display: inline-table;">
+                <div class="delete-btn" style="max-width: max-content;display: flex;" *ngIf="selectedRow.length > 0">
+                    
+                    <span class="material-icons-outlined cursor-pointer"  #tooltip="matTooltip" matTooltip="Delete Group"
+                    matTooltipPosition="above" type="button" (click)="deleteGroup()">delete</span>
+                </div>
+            </div>
+    
+            <div  fxFlex="100" fxFlex.xs="60" style="text-align: end;">
+            </div>
+        </div>
+    
+    </div>
+    
+    <div class="consent-ag-grid-container">
+        <ag-grid-angular
+            #agGrid
+            style="width:  100%; height: 47rem;"
+            id="agGrid"
+            class="ag-theme-alpine"
+            [rowData]="rowData"
+            [columnDefs]="colDefs"
+            (gridReady)="onGridReady($event)"
+            [rowHeight]="rowHeight"
+            [defaultColDef]="defaultColDef"
+            [gridOptions]="gridOptions"
+            (selectionChanged)="onSelectionChanged($event)"
+            (rowClicked)="onRowClicked($event)"
+            [pagination]="true" 
+            [paginationPageSize]="20"
+        >  
+        </ag-grid-angular>
+    </div>
+    
+</div>

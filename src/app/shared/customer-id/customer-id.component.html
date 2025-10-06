@@ -1,0 +1,5 @@
+<span class="cursor-pointer"> <button mat-fab color="primary" class="example-icon">
+    <span class="displayName" >{{firstletter}}</span>
+</button> &nbsp;<span style="vertical-align: sub;"><span class="userName mobile-userName" >{{rowData?.firstName ? (rowData?.firstName | titlecase) : '-'}} {{rowData?.lastName ? (rowData?.lastName | titlecase) : ''}}</span><span class="email mobile-email">{{rowData?.email}} </span></span>
+<!-- <span class="material-icons-outlined delete-icon" (click)="deleteUser(rowData)">delete</span> -->
+</span>

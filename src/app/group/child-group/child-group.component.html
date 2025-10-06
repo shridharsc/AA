@@ -1,0 +1,26 @@
+<div class="container">
+    <form [formGroup]="childGroup">
+        <div fxLayout="row" class="full-width branding">
+            <mat-form-field fxFlex="75" appearance="fill" appearance="outline" [ngClass]="isTablet ? 'max-width-resp' : ''">
+                <mat-label>Group name</mat-label>
+                <input matInput autocomplete="off" formControlName="name">
+            </mat-form-field>&nbsp;&nbsp;
+            <button class="btn-consent addChildGroup" (click)="createChildGroup()" [disabled]="!childGroup.get('name').value">Create group <span class="material-icons-outlined" style="vertical-align: bottom;font-size: 15px;">add</span></button>
+        </div>
+    </form>
+    <div *ngIf="groupData?.subGroups?.length > 0">
+        <div>
+            <p class="group-title">Child groups</p>
+        </div>
+        <div fxLayout="row">
+            <div fxFlex="30">
+                <p *ngFor="let name of groupData?.subGroups">
+                    <a style="cursor: pointer;
+                    text-decoration: underline;color: #4A47E4;font-size: 15px;" (click)="groupName(name)">{{name.name}}</a>
+                    <span class="material-symbols-outlined deleteIcon" *ngIf="isEditGroup" (click)="deleteGroup(name)">delete</span>
+                </p>
+            </div>
+            <div fxFlex="60"></div>
+        </div>
+    </div>
+</div>

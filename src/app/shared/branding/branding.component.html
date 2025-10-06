@@ -1,0 +1,149 @@
+<div class="branding-wrapper" *ngIf="isLoggedin" [ngClass]="[(!isOpenNavbar && !isMobile) ? 'isCloaseNavbar-padd':'padd15-tb',isMobile?'padd-0':'']">
+    <div class="breadcrumb-wrapper" [ngClass]="isMobile ? 'pt-15' : ''">
+        <span style="color: #667085;" routerLink="/fiu/home" class="material-icons-outlined cursor-pointer">home </span> <span style="color: #D0D5DD;" class="material-icons-outlined cursor-pointer" >chevron_right</span> <span style="color: #667085;" *ngIf="!nonAdmin" routerLink="/fiu/appearance" class="material-icons-outlined cursor-pointer">draw </span> <span style="color: #D0D5DD;" class="material-icons-outlined cursor-pointer" *ngIf="!nonAdmin">chevron_right</span>
+    </div>
+    <section class="ml-20 spaceBetween" [ngClass]="isMobile ? 'mobile-head' : isDesktopDevice ? 'desktop-head-res' : ''">
+        <h2>Appearance</h2>
+        <p>Expand your community with effortless user addition.</p>
+    </section>
+    <div fxLayout="row" [class.show]="isFixed" [ngClass]="[isMobile ? 'footer-btn' : 'footer-btn',isTablet ? 'display-flex' : '',(isFixed && isMobile)  ? 'fixed':'scroll-button',(isDesktopDevice || isTablet) ? 'footer-button' :'']">
+        <button class="primary" [ngClass]="isMobile ? 'mobile-ui-btn-cancel' : 'btn-cancel'" (click)="clear()">Cancel</button>
+        <button class="primary" [ngClass]="[isMobile ? 'mobile-btn-primary' : 'btn-org',checkPermission('read-appearance') ? '' : 'disabled']"  *ngIf="!group || !appearanceData" (click)="addApperance()">Add</button> 
+        <button class="primary" [ngClass]="[isMobile ? 'mobile-btn-primary' : 'btn-org',checkPermission('update-appearance') ? '' : 'disabled']"  *ngIf="group && appearanceData" (click)="saveBrandingData()">Update</button>      
+    </div>
+    <section  fxLayout="row" [ngClass]="{'column': (isMobile || isPortrait),'mobile-inner': isMobile,'portrait-view':(isPortrait && !isMobile),'mobile-branding-view':isMobile}" class="branding-inner" style="overflow: hidden;">
+        <div fxFlex.xs="100%"  class="form-data" [ngClass]="[isDesktopDevice ? 'min-width' : (isTablet && !isLandscape) ? 'table-left-width' : (isTablet && isLandscape) ? 'landScap-width' : '']">
+            <form [formGroup]="brandingForm">
+                <div class="field-width branding familyName">
+                    <mat-form-field class="ml-65 width-100" [ngClass]="!isMobile ? 'mb-15' : ''" appearance="outline">
+                        <mat-label>Select groups</mat-label>
+                        <mat-select formControlName="chooseGroup">
+                          <mat-option *ngFor="let group of chooseGroup" [value]="group.name">{{group.name}} </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="field-width mb-20">
+                    <label class="add-logo">Add Logo&nbsp;</label><br/>
+                    <input type="file" class="file-upload" #fileUpload (change)="addFile($event)"/>
+                    <div style="display: flex;">
+                        <div class="preview" >
+                            <img *ngIf="bckgrndImgUrl" class="img" [src]="bckgrndImgUrl" alt="Background Image">
+                            <img *ngIf="!bckgrndImgUrl"  class="img" src="./../../../assets/VD-logo2.png" >
+                        </div>
+                        <div [ngClass]="[isMobile ? 'mobile-upload-btn' : 'upload-btn']" (click)="fileUpload.click()">
+                            <div><span class="material-symbols-outlined upload-icons">upload</span></div>
+                            <p  [ngClass]="[isLandscape ? 'landscap-upload-text' : isMobile ? 'mobile-text' : 'upload-text']" ><a>Click to upload </a><br/> PNG,JPG(max 150mb)</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="field-width branding label-text">
+                    <mat-form-field class="form-field">
+                        <mat-label  >Button color </mat-label> <img #tooltip="matTooltip"
+                        matTooltip="The main color that sets the tone and represents our brand. It guides your way through important elements like buttons and headings, adding a touch of identity and enhancing your overall experience."
+                        matTooltipPosition="right" src="./../../../assets/tootip.png" >
+                        <input matInput type="color" formControlName="primaryColor" placeholder="Select color" (change)="updateBranding()">
+                    </mat-form-field>
+                </div>
+
+                <div class="field-width branding label-text">
+                    <mat-form-field class="form-field">
+                        <mat-label >Header Text color</mat-label>
+                        <input matInput type="color" formControlName="headertextColor" placeholder="Select color" (change)="updateBranding()">
+                    </mat-form-field>
+                </div>
+
+                <div class="field-width branding label-text">
+                    <mat-form-field class="form-field">
+                        <mat-label >Text color</mat-label>
+                        <input matInput type="color" formControlName="textColor" placeholder="Select color" (change)="updateBranding()">
+                    </mat-form-field>
+                </div>
+
+                <div class="field-width branding label-text">
+                    <mat-form-field class="form-field">
+                        <mat-label >Background color 1</mat-label>
+                        <input matInput type="color" formControlName="BackgroundColorOne" placeholder="Select color" (change)="updateBranding()">
+                    </mat-form-field>
+                </div>
+
+                <div class="field-width branding familyName">
+                    <mat-label style="font-size: 13px;" >Select Default Theme</mat-label><br/>
+                    <mat-radio-group formControlName="defaultTheme" (change)="selectDefaultTheme()" aria-label="Select an option">
+                        <mat-radio-button *ngFor="let item of selectTheme" [value]="item">{{item}}</mat-radio-button>
+                      </mat-radio-group>
+                </div>
+            </form>
+        </div>
+        <div fxFlex.xs="100%" class="review-right" [ngClass]="[isDesktopDevice ? 'preview-min-width preview-desktop-view' : '',(isTablet && !isLandscape) ? 'table-right-width':'',(isTablet && isLandscape) ? 'landscap-review-righ' : '']">
+        
+                <div class="item" [ngClass]="[(isLandscape && !isMobile) ? 'left-100' : '',(isPortrait && !isMobile) ? 'tab-potraite' : '',isMobile ? 'paddl-40':'']">
+                    <div [ngClass]="isTablet  ? 'tab-content' : isMobile ? 'mobile-content' : 'desktop-content'">
+                        <div [ngClass]="isTablet  ? 'inner-tab-preview' : isMobile ? 'inner-mobile-preview' : 'inner-desktop-preview'">
+                            <div [ngClass]="isTablet  ? 'tab-tabs--preview-wrapper' : isMobile ? 'tab-mobile--preview-wrapper' : 'desktop-tabs--preview-wrapper width917'">
+                                <div class="consent-page" [style.color]="brandingForm.get('textColor').value" *ngIf="isLoggedin">
+                                    <div [ngClass]=" isTablet ? 'inner-content-preview-header-tab':'inner-content-preview-header' ">
+                                        <span [style.color]="brandingForm.get('textColor').value"><mat-icon>keyboard_arrow_left</mat-icon>Consent generation</span>
+                                    </div>
+                                    <div class="logo" [ngClass]="isDesktopDevice ? 'min-width-image' : ''">
+                                        <img *ngIf="constentStyleData?.imageLink || bckgrndImgUrl" [src]="constentStyleData?.imageLink ? constentStyleData?.imageLink : bckgrndImgUrl" >
+                                        <img *ngIf="!constentStyleData?.imageLink && !bckgrndImgUrl" src="./../../../assets/VD-logo2.png" >
+                                    </div>
+                                    <div class="container-tab">
+                                        <div class="tabs--preview-wrapper">
+                                            <mat-tab-group mat-align-tabs="center" mat-stretch-tabs="responsive">
+                                                <mat-tab style="min-width: 100px !important;">
+                                                    <p class="custId" style="margin-left: 15px;">Enter your customer Id</p>
+                                                    <div style="display: flex;">
+                                                        <div class="scrollableContent">
+                                                            <div *ngFor="let item of previewItems" [ngClass]="isTablet ? 'tab-details' : 'desktop-details'" >
+                                                                <app-preview-model [productData]="item" [apperanceData]="brandingForm" [appearance]="appearance"></app-preview-model>
+                                                            </div>
+                                                        </div>
+                                                        <div>
+                                                            <div class="fixed-field-Content">
+                                                                <div class="right-body">
+                                                                    <div class="field-width forId branding">
+                                                                        <mat-form-field appearance="outline" class="stretch-it stretch">
+                                                                            <input matInput type="text" placeholder="Customer ID">
+                                                                        </mat-form-field> 
+                                                                    </div>
+                                                                    <span class="alpha">@</span>   
+                                                                    <div class="field-width forAA branding">
+                                                                        <mat-form-field appearance="outline" class="stretch-it stretchAA">
+                                                                            <mat-select placeholder="Select AA">
+                                                                                <mat-option>
+                                                                                    
+                                                                                </mat-option>
+                                                                            </mat-select>
+                                                                        </mat-form-field>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="floatToRight">
+                                                                    <button class="btn-consnet">Add&nbsp; +</button>
+                                                                </div>
+                                                                <div class="create-text">
+                                                                    <p>Don’t have customer id?<a href="http://www.google.com"> Create one</a></p>
+                                                                </div>
+                                                                <div class="bottom-btn">
+                                                                    <button class="btn-org continue" [ngClass]="[previewItems?.length === 0 ? 'disabled-continue' :'',isMobile ? '' : 'desktop-btn']" [style.background]="brandingForm.get('primaryColor').value">Continue</button>
+                                                                </div>
+                                                               
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </mat-tab>
+                                                <mat-tab disabled></mat-tab>
+                                                <mat-tab disabled></mat-tab>
+                                            </mat-tab-group>
+                                        </div>
+                                    </div>     
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+            </div>
+    </section>
+</div>

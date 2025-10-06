@@ -1,0 +1,64 @@
+<div class="background-light" (click)="closeModel()"></div>
+<div [style.background]="constentStyleData?.BackgroundColorOne" [ngClass]="{'consent-detail-container-phone': isMobile, 'consent-detail-container-tab': isTablet, 'consent-detail-container' : isDesktopDevice}">
+    <div class="consent-header">
+        <div fxLayout="row">
+            <div fxFlex="80">
+                <ng-container>
+                    <div class="header-Consent-details" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily"><span class="material-icons-outlined cursor-pointer" (click)="closeModel()">chevron_left</span><h3>Data Request details</h3></div>
+                    <!-- <h2>Consent details</h2> -->
+                </ng-container>
+            </div>
+            <!-- <div fxFlex="20" class="close-button">
+                <mat-icon class="cursor-pointer" (click)="closeModel()">close</mat-icon>
+            </div> -->
+        </div>
+    </div>
+    <div [ngClass]="isPortrait ? 'potraite-tab-view' : 'consent-body'">
+        <div class="row" fxFlex="100">
+            <div fxFlex="40" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily">
+                <p><span class="material-icons-outlined">person</span><b>Customer id</b></p>
+                <p><span class="material-icons-outlined">account_tree</span><b>Account aggregator</b></p>
+                <p><span class="material-symbols-outlined">target</span><b>Status</b></p>
+                <p><span class="material-icons-outlined">verified_user</span><b>Session Id</b></p>
+                <p><span class="material-icons-outlined">date_range</span><b>FI start Date</b></p>
+                <p><span class="material-icons-outlined">date_range</span><b>FI end Date</b></p>
+            </div>
+            <div fxFlex="60" class="view-details-body" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily">
+                <p><span class="displayName" *ngIf="firstletter">{{firstletter}}</span>{{consentData?.customer_id ? consentData?.customer_id : '-'}}</p>
+                <p>{{ consentData?.aggregator_id || '-'}}</p>
+                <p class="fiType-info"><span class="fyType" [ngClass]="[consentData?.session_status === 'COMPLETED' ? 'completedstatus' : consentData?.session_status === 'ACTIVE' ? 'ActiveReady' :  consentData?.session_status === 'FAILED' ? 'fail' : consentData?.session_status === 'EXPIRED' ? 'expire' :'hide']">{{ consentData?.session_status || '-'}}</span></p>
+                <p >{{ consentData?.session_id || '-'}}</p>
+                <p>{{ consentData?.fi_data_range_from | date }}</p>
+                <p>{{ consentData?.fi_data_range_to | date }}</p>
+            </div>
+        </div>
+        <div class="row" [ngClass]="isPortrait ? 'consent-potraite-view' : 'consent-view'" fxFlex="100" *ngIf="consentData && consentData.fi_status_response.length">
+            <p><b>Linked accounts</b></p>
+            <div class="bank-details" *ngFor="let account of consentData.fi_status_response;let i = index">
+                <!-- <h2><img src="../../assets/hdfcbank.png" /> &nbsp; HDFC Bank</h2> -->
+                <h2>{{account.fipID | titlecase}}</h2> 
+                <div class="details-inner" *ngFor="let bankDetail of account.Accounts;let i = index">
+                    <p class="fiType-info"><span class="fyType" [ngClass]="[consentData?.fi_status === 'READY' ? 'completedstatus' : consentData?.fi_status === 'TIMEOUT' ? 'timeout_status' : consentData?.fi_status === 'DENIED' ? 'denied_status' : consentData?.fi_status === 'DELIVERED' ? 'delivered_status'  : consentData?.fi_status === 'PENDING' ? 'pending' :'hide']">  {{bankDetail?.FIStatus.toString()}} </span></p>
+                    <!-- <div class="bank-number">
+                        <div class="saving" [ngClass]="isMobile ? 'mobile-width':''">
+                            <p><span>{{bankDetail.linkRefNumber}}</span></p>
+                            <p>{{bankDetail.description}}</p>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+        <div class="row" [ngClass]="isPortrait ? 'consent-potraite-view' : 'consent-view'" fxFlex="100" *ngIf="consentData && (consentData?.bsa_report_status || consentData?.session_status === 'COMPLETED')">
+            <p><b>Files For Download</b></p>
+            <div class="Download-details"  >
+                <div *ngIf="consentData?.bsa_report_status">
+                    <h2 ><span class="material-symbols-outlined download-icon"> download </span> Analytics CSV </h2> 
+                </div>    
+                <div *ngIf = "consentData?.session_status === 'COMPLETED'" >
+                    <h2 > <span class="material-symbols-outlined download-icon"> download </span> PDF  </h2>  
+                </div>        
+            </div> 
+             
+        </div>
+    </div>
+</div>

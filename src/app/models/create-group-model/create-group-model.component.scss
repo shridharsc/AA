@@ -1,0 +1,13 @@
+.model-wrapper {
+    padding: 15px;
+    .model-header {
+        h3{
+            display: inline-block;
+        }
+    }
+}
+.model-wrapper {
+    .close-model {
+        float: right;
+    }
+}

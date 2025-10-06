@@ -1,0 +1,30 @@
+.org-setting-page {
+    .header {
+        padding-left: 18px;
+        .org-inner {
+            display: flex;
+            .org-right {
+                margin-left: 15px;
+            }
+        }
+    }
+    .tabs-wrapper {
+        margin-left: 25px;
+        margin-right: 25px;
+    }
+}
+.mat-mdc-tab:not(.mat-mdc-tab-disabled).mdc-tab--active .mdc-tab__text-label, .mat-mdc-tab-link:not(.mat-mdc-tab-disabled).mdc-tab--active .mdc-tab__text-label {
+    color: #5235F6 !important;
+    font-weight: bolder;
+}
+.mdc-tab-indicator--active{
+    border-bottom: 1px solid #5235F6 !important;
+}
+@media (max-width: 480px) {
+    .org-setting-page {
+        .tabs-wrapper {
+            margin-left: 5px;
+            margin-right: 7px;
+        }   
+    }
+}

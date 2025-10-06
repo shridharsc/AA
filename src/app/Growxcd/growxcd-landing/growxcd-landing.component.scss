@@ -1,0 +1,227 @@
+// ::ng-deep body {
+//     overflow: visible !important; // Override style for specific page
+// }
+
+.btn-org {
+    color: #fff;
+    background-color: #5235F6;
+    border-radius: 5px;
+    border: 1px solid;
+    padding: 10px 20px;
+    cursor: pointer;
+    width: 130px;
+    max-height: 37px;
+    font-weight: 500;
+    font-size: 12px;
+}
+.btn-org-monile {
+    color: #fff;
+    background-color: #5235F6;
+    border-radius: 5px;
+    border: 1px solid;
+    padding: 10px 20px;
+    cursor: pointer;
+    width: 130px;
+    max-height: 37px;
+    font-weight: 500;
+    font-size: 12px;
+    margin: 0% 3% 0% 1% !important; 
+}
+.btn-consent {
+    color: #fff;
+    background-color: #5235F6;
+    border-radius: 5px;
+    border: 1px solid;
+    padding: 10px 20px;
+    cursor: pointer;
+    max-height: 37px;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+.btn-cancel {
+    color: #000;
+    margin-right: 10px;
+    background-color: #fff;
+    border-radius: 5px;
+    border: 1px solid;
+    padding: 10px 20px;
+    cursor: pointer;
+    width: 120px;
+    max-height: 37px;
+    font-weight: 500;
+    font-size: 12px !important;
+}
+
+.logo {
+    // background: #db5c2414; //rgb(236, 239, 254);
+    background-color: #ffff;
+
+    .img {
+        height: 60px;
+        text-align: center;
+        margin: auto;
+        display: block;
+        padding: 10px;
+        float: left;
+        align-self: center;
+        margin: .25rem 0 0 3rem;
+    }
+    .img-mob{
+        height: 40px;
+        text-align: center;
+        margin: auto;
+        display: block;
+        padding: 10px;
+        float: left;
+        align-self: center;
+        margin: .25rem 0 0 1rem;
+    }
+}
+
+.redirect-link {
+    margin: auto;
+    text-align: center;
+}
+
+.redirect-link {
+    cursor: pointer;
+    color: #ae644e;
+    text-decoration: underline;
+    margin-top: 200px;
+}
+
+.bottom-btn {
+    margin: auto;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.FIU-Style{
+    text-align: center;
+    margin: 4% 9% 2% 9%;
+    // background: rgba(250, 235, 215, 0.18);
+    background-color: #fffaf1;
+    padding: 1% 1% 2% 1%;
+    border-radius: 50px;
+    flex-direction: row;
+    box-sizing: border-box;
+    display: flex;
+    .image-FIU-tab{
+        flex: 1 1 100%;
+        box-sizing: border-box;
+        max-width: 45%;
+        align-items: center;
+        display: flex !important;
+        .image-FIU{
+            width: 100%;
+        }
+    
+    }
+    
+}
+
+.FIU-Style-mobile{
+    text-align: center;
+    // background: rgba(250, 235, 215, 0.18);
+    background-color: #fffaf1;
+    flex-direction: column;
+    box-sizing: border-box;
+    display: flex;
+    margin: 4% 9% 2% 9%;
+    padding: 1% 1% 2% 1%;
+    border-radius: 50px;
+    .image-FIU{
+        width: -webkit-fill-available;
+    }
+}
+
+.FIP-Style{
+    text-align: center;
+    margin: 4% 9% 2%;
+    // background: rgba(250, 235, 215, 0.18);
+    background-color: #fffaf1;
+    padding: 1% 1% 2%;
+    border-radius: 50px;
+    flex-direction: row;
+    box-sizing: border-box;
+    display: flex;
+
+    .image-FIP-tab{
+        flex: 1 1 100%;
+        box-sizing: border-box;
+        max-width: 45%;
+        align-items: center;
+        display: flex !important;
+        .image-FIP{
+            width: 100%;
+        }
+    }
+    
+}
+.FIP-Style-mobile{
+    text-align: center;
+    // background: rgba(250, 235, 215, 0.18);
+    background-color: #fffaf1;
+    flex-direction: column;
+    box-sizing: border-box;
+    display: flex;
+    margin: 4% 9% 2% 9%;
+    padding: 1% 1% 2% 1%; 
+    border-radius: 50px;
+    .image-FIP{
+        width: -webkit-fill-available;
+    }
+}
+.min-50width {
+    min-width: 400px !important;
+}
+.min-firstWidth{
+    min-width: 1100px
+}
+.min-header-footer-width{
+    min-width: 400px;
+}
+.desktop-overflow{
+    overflow-x: hidden;
+}
+.growXcd{
+    background-image: url('../../../assets/growxcd_bg_img.png');
+    .login_btn {
+        color: #fbfbfb;
+        font-style: normal;
+        font-weight: 800;
+        line-height: normal;
+        border-radius: 6px;
+        background: #ffb302;
+        border: none;
+        float: right;
+        align-self: 
+        center;margin: 0% 1% 0% 1%;
+        cursor: pointer;
+        width: 130px;
+        margin: 0% 3% 0% 1% !important; 
+    }
+    .login_btn_mob {
+        font-size: 18px;
+        padding: 5px;
+    }
+    .login_btn_desk {
+        font-size: 21px;
+        padding: 6px;
+    }
+    .headline{
+        color: #ae644e;
+        font-weight:800;
+    }
+    .AA-style{
+        text-align: center;
+        margin: 4% 9% 2% 9%;
+        background: #fffaf1;
+        padding: 1% 1% 2% 1%; 
+        border-radius: 50px;
+    }
+    .min-AAWidth{
+        min-width: 1075px
+    }
+}

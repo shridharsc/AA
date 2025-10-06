@@ -1,0 +1,62 @@
+<div class="consent-page" *ngIf="isLoggedin" [ngClass]="!isOpenNavbar ? isMobile ? 'isCloaseNavbar-padd-mobile' : 'isCloaseNavbar-padd':'padd15-tb'">
+    <div class="breadcrumb-wrapper">
+        <span style="color: #667085;" routerLink="/fiu/home" class="material-icons-outlined cursor-pointer">home </span> <span style="color: #D0D5DD;" class="material-icons-outlined cursor-pointer" >chevron_right</span>
+    </div>
+    <div class="spaceBetween" [ngClass]="isMobile ? 'mobile-head' : ''">
+        <div [ngClass]="isMobile ? 'flexForHeader-mobile' : 'flexForHeader'">
+            <div fxFlex="100" fxFlex.xs="100" class="header-label" [ngClass]="isDesktopDevice ? 'min-500width':''">
+                <h2 class="ml-20">Supports</h2>
+                <p class="subHeding">Expand your community with effortless user addition.</p>
+            </div>
+            <div fxFlex="100" class="btn-header">
+                <button class="btn btn-primary btn-org addButton User-button" [ngClass]="isMobile ? 'mobile-btn-primary bt-padding-mobile raise-btn-mobile' : 'btn-org raise-btn'"  type="button" [style.background]="constentStyleData?.body?.primaryColor" (click)="openDialog()">Raise ticket <span class="material-icons-outlined" style="vertical-align: bottom;font-size: 15px;">add</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div class=" filter-wrapper " [style.background]="constentStyleData?.body?.BackgroundColorOne"
+        [style.color]="constentStyleData?.body?.textColor">
+        <div fxLayout="row" class="search-filter">
+            <div fxFlex.xs="40" style="position: relative;display: inline-table;">
+                <div class="delete-btn" style="max-width: max-content;;display: flex;" *ngIf="selectedRow.length > 0">
+                    <span class="material-icons-outlined cursor-pointer"  #tooltip="matTooltip" matTooltip="Delete User"
+                    matTooltipPosition="above" type="button" (click)="deleteOption()">delete</span>
+                </div>
+            </div>
+
+            <div  fxFlex="100" fxFlex.xs="60">
+                <!-- <button class="btn btn-primary btn-org addButton User-button" [ngClass]="isMobile ? 'mobile-btn-primary bt-padding-mobile' : 'btn-org'"  type="button" [style.background]="constentStyleData?.body?.primaryColor" (click)="openDialog()">Raise ticket <span class="material-icons-outlined" style="vertical-align: bottom;font-size: 15px;">add</span></button> -->
+            </div>
+        </div>
+
+        <div class="chipList">
+            <mat-chip-listbox *ngFor="let chip of chipList" aria-label="Dog selection">
+                <mat-chip>
+                    {{chip}}
+                    <mat-icon class="cursor-pointer chip-icon" (click)="removeChip(chip)">cancel</mat-icon>
+                </mat-chip>
+            </mat-chip-listbox>
+        </div>
+    </div>
+
+    <div [ngClass]=" isMobile ? 'consent-ag-grid-container-mob' : 'consent-ag-grid-container' ">
+        <ag-grid-angular
+        #agGrid
+        style="width:  100%; height: 46rem;"
+        id="agGrid"
+        class="ag-theme-alpine"
+        [rowData]="rowData"
+        [columnDefs]="columnDefs"
+        [defaultColDef]="defaultColDef"
+        [gridOptions]="gridOptions"
+        (gridReady)="onGridReady($event)"
+        [getRowClass]="getRowClass"
+        [rowHeight]="rowHeight"
+        (selectionChanged)="onSelectionChanged($event)"
+        (rowClicked)="onRowClicked($event)"
+        [overlayNoRowsTemplate]="overlayNoRowsTemplate"
+        >  <!-- [rowGroupPanelShow]="'always'"  [sideBar]="sideBar" -->
+    </ag-grid-angular>
+    </div>
+</div>
+<router-outlet></router-outlet>

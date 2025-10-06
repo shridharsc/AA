@@ -1,0 +1,46 @@
+<div class="model-wrapper">
+    <div class="model-header">
+        <h3>Create Group</h3>
+        <div class="close-model"><mat-icon mat-dialog-close style="cursor: pointer">clear</mat-icon></div>
+    </div>
+   
+    
+    <div class="form-wrapper">
+        <form>
+            <mat-form-field class="full-width" appearance="outline">
+                <mat-label>Enter role</mat-label>
+                <input matInput >
+            </mat-form-field>
+    
+            <mat-form-field class="full-width" appearance="outline">
+                <mat-label>Decription</mat-label>
+                <textarea matInput
+                          cdkTextareaAutosize
+                          #autosize="cdkTextareaAutosize"
+                          cdkAutosizeMinRows="1"
+                          cdkAutosizeMaxRows="5"></textarea>
+            </mat-form-field>
+    
+            <mat-form-field class="full-width" appearance="outline">
+                <mat-label>Roles</mat-label>
+                <input matInput placeholder="User role">
+            </mat-form-field>
+    
+            <div>
+                <mat-checkbox>Check me!</mat-checkbox>  
+    
+                <mat-checkbox>Check me!</mat-checkbox>  
+    
+                <mat-checkbox>Check me!</mat-checkbox>  
+    
+                <mat-checkbox>Check me!</mat-checkbox>  
+            </div>
+    
+            <div>
+                <button mat-dialog-close class="primary btn-cancel">cancel</button>
+                <button class="primary btn-org">Create group</button>
+            </div>
+        </form>
+    </div>
+    
+</div>

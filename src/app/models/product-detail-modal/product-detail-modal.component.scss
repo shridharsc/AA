@@ -1,0 +1,269 @@
+.background-light {
+    width: 100%;
+    // background-color: rgba(0, 0, 0, 0.5);
+    background: rgba(20, 22, 80, 0.20);
+    height: 100%;
+    position: relative;
+    position: fixed;
+    top: 0;
+    height: 100%;
+    z-index: 999;
+}
+
+.consent-detail-container {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    background-color: #fff;
+    z-index: 999;
+    right: 0px;
+    width: 650px;
+    animation: slideIn 250ms ease-in-out !important;
+    .product-header {
+        border-bottom: 1px solid #ebebeb;
+        .header-product-details {
+            display: flex;
+            padding-left: 3%;
+            span {
+                line-height: 2.9;
+                margin-right: 1%;
+                margin-top: 3px;
+            }
+            h3 {
+                margin-bottom: 0px;
+                padding-bottom: 0px
+            }
+        }
+        h2 {
+            padding: 5% 3%;
+            margin-bottom: 0;
+            font-size: 1.5em;
+            color: #0F3636;
+        }
+    }
+    .productDetail-body {
+        flex-direction: column;
+        padding: 4% 3%;
+        display: block !important;
+        // color: #0F3636;
+        // border-bottom: 1px solid #ebebeb;
+        max-height: 55rem !important;
+        position: relative;
+        overflow-x: hidden;
+        overflow-y: auto;
+        span {
+            color: #747474 ;
+            padding-right: 5px;
+            height: 34%;
+        }   
+        b {
+            color: #747474 !important;
+            font-size: 13px;
+        }
+
+        p {
+            margin: 0%;
+            color: #1E1E1E;
+            display: flex;
+            height: 37px;
+            font-size: 14px;
+        }
+        .p-span{
+            margin: 0%;
+            color: #1E1E1E;
+            display: flex;
+            height: 40px;
+            font-size: 13px !important;
+        }
+        .hedings{
+            color: black !important;
+            font-weight: 600;
+            font-size: 14px;
+        }
+    }
+}
+.consent-detail-container-phone {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    height: 100%;
+    background-color: #fff;
+    overflow-y: auto;
+    z-index: 999;
+    right: 0px;
+    animation: slideIn 250ms ease-in-out !important;
+    width: 85% !important;
+    .product-header {
+        border-bottom: 1px solid #ebebeb;
+        .header-product-details {
+            display: flex;
+            margin-top: 10px;
+            padding-left: 3%;
+            span {
+                line-height: 2.3 !important;
+                margin-right: 1%;
+                margin-top: 3px;
+            }
+            h3 {
+                margin-bottom: 0px;
+                padding-bottom: 0px;
+                font-size: 1em !important;
+            }
+        }
+        h2 {
+            padding: 5% 3%;
+            margin-bottom: 0;
+            font-size: 1.5em;
+            color: #0F3636;
+        }
+
+        .close-button {
+            padding: 5%;
+            margin-top: 11%;
+            .mat-icon {
+                float: right;
+                color: #526E6E;
+            }
+        }
+        
+    }
+
+    .productDetail-body {
+        flex-direction: column;
+        padding: 4% 3%;
+        display: block !important;
+        span {
+            color: #747474 ;
+            padding-right: 5px;
+            height: 34%;
+            font-size: 11px;
+        }   
+        b {
+            color: #747474 !important;
+            font-size: 13px !important;
+        }
+
+        p {
+            margin: 0%;
+            color: #1E1E1E;
+            display: flex;
+            height: 40px;
+            font-size: 13px !important;
+            span{
+                margin-top: 1.3%;
+            }
+        }
+        .hedings{
+            color: black !important;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .p-span{
+            margin: 0%;
+            color: #1E1E1E;
+            display: flex;
+            height: 40px;
+            font-size: 13px !important;
+        }
+    }
+}
+.consent-detail-container-tab {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    background-color: #fff;
+    z-index: 999;
+    right: 0px;
+    animation: slideIn 250ms ease-in-out !important;
+    width: 58% !important;
+    .product-header {
+        border-bottom: 1px solid #ebebeb;
+        .header-product-details {
+            display: flex;
+            padding-left: 3%;
+            span {
+                margin-top: 3px;
+                line-height: 2.3 !important;
+                margin-right: 1%;
+            }
+            h3 {
+                margin-bottom: 0px;
+                padding-bottom: 0px;
+                font-size: 1.2em !important;
+                margin: 3.5% 0% 0% 2% !important;
+            }
+        }
+        h2 {
+            padding: 5% 3%;
+            margin-bottom: 0;
+            font-size: 1.5em;
+            color: #0F3636;
+        }
+
+        .close-button {
+            padding: 5%;
+            margin-top: 11%;
+            .mat-icon {
+                float: right;
+                color: #526E6E;
+            }
+        }
+    }
+
+    .productDetail-body {
+        flex-direction: column;
+        padding: 4% 3%;
+        display: block !important;
+        span {
+            color: #747474 ;
+            padding-right: 5px;
+            height: 34%;
+        }   
+        b {
+            color: #747474 !important;
+            font-size: 14px;
+        }
+
+        p {
+            margin: 0%;
+            color: #1E1E1E;
+            display: flex;
+            height: 35px;
+            font-size: 14px;
+        }
+        .p-span{
+            margin: 0%;
+            color: #1E1E1E;
+            display: flex;
+            height: 40px;
+            font-size: 13px !important;
+        }
+        .hedings{
+            color: black !important;
+            font-weight: 600;
+            font-size: 14px;
+        }
+    }
+}
+.edit-btn{
+    margin-top: 25px;
+}
+.edit-mob{
+    margin-right: 10px;
+}
+.material-icons-outlined {
+    font-size: 17px;
+}
+.material-symbols-outlined {
+    font-size: 17px;
+}
+@keyframes slideIn {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }

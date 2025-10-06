@@ -1,0 +1,30 @@
+<div fxLayout="row" style="margin-top: 10px;">
+    <!-- <div fxLayout="33" class="action_delete" (click)="detailsView(rowData)">
+        <span class="material-icons-outlined">visibility</span>
+                <p>View</p>
+        </div>  -->
+    <!-- <div fxLayout="33" class="action_delete" >
+        <mat-checkbox class="example-margin" [disabled]="rowData.status === 'BLOCKED'" [checked]="rowData.default_aggregator" (click)="setDefaultAggregator(rowData)">Set as default</mat-checkbox>
+    </div> -->
+
+    <!-- <div fxLayout="33" class="action_delete" (click)="onButtonClick(rowData,'BLOCKED')" *ngIf="rowData.status === 'ACTIVE'">
+    <span class="material-icons-outlined">toggle_off</span>
+            <p>Deactivate</p>
+    </div>
+    <div fxLayout="33" class="action_delete" (click)="onButtonClick(rowData,'ACTIVE')" *ngIf="rowData.status === 'BLOCKED' || !rowData.status">
+        <span class="material-icons-outlined">toggle_on</span>
+        <p>Activate</p>
+    </div>  -->
+
+    <div fxLayout="33" class="action_delete">
+        <input
+            type="checkbox"
+            id="toggleCheckbox"
+            [checked]="rowData?.link"
+            (change)="toggleLinkDelink(rowData, rowData.link)"
+        />
+        <label for="toggleCheckbox">{{ rowData?.link ? 'Delink' : 'Link' }}</label>
+    </div>
+    
+
+</div>

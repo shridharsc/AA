@@ -1,0 +1,28 @@
+<div class="div-style">
+        <div *ngIf="type === 'consent' || type === 'FI'">
+                <button class="btn btn-primary btn-org " [ngClass]="isMobile ? 'refresh-btn-mob' : 'refresh-btn' " (click)="refreshGrid()">
+                <span *ngIf="!isRefresh">Refresh</span>
+                <span *ngIf="isRefresh" class="spinner-Style">  <mat-spinner ></mat-spinner>       </span>
+                </button>
+        </div>
+        <ag-grid-angular
+        #agGrid
+        style="width:  100%;"
+        [style.height.rem]="tableHeight"
+        id="agGrid"
+        class="ag-theme-alpine"
+        [ngClass]="isDesktopDevice ? 'pagination-width' : ''"
+        [rowData]="rowData"
+        [columnDefs]="columnDefs"
+        [defaultColDef]="defaultColDef"
+        [gridOptions]="gridOptions"
+        (gridReady)="onGridReady($event)"
+        [overlayNoRowsTemplate]="overlayNoRowsTemplate"
+        [getRowClass]="getRowClass"
+        [pagination]="true" 
+        (rowClicked)="onRowClicked($event)"
+        [rowHeight]="rowHeight"
+        [paginationPageSize]="20"
+        >  
+</ag-grid-angular>
+</div>

@@ -1,0 +1,75 @@
+<div class="consent-page" *ngIf="isLoggedin" [ngClass]="isMobile ? '' : 'isCloaseNavbar-padd'">
+    <div class="breadcrumb-wrapper" [ngClass]="isMobile ? 'pt-15' : ''">
+        <span style="color: #667085;" routerLink="/fiu/home" class="material-icons-outlined cursor-pointer">home </span> <span style="color: #D0D5DD;" class="material-icons-outlined cursor-pointer" >chevron_right</span>
+    </div>
+    <div class="spaceBetween" [ngClass]="isMobile ? 'mobile-head' : ''">
+        <div fxLayout="row" >
+            <div fxFlex="100" fxFlex.xs="40" class="header-label" [ngClass]="isDesktopDevice ? 'min-500width':''" >
+                <h2>Products Configuration</h2>
+                <!-- <p> Products Configuration </p> -->
+            </div>
+            <div fxFlex="100" fxFlex.xs="60" class="btn-header">
+                <button style="float: right;" [ngClass]="checkPermission('create-product') ? '' : 'disabled'" class="btn btn-primary btn-org" [ngClass]="{'addButton': isMobile}"  type="button" (click)="openDialog()" [ngClass]="isMobile ? 'mobile-btn-add-product' : 'descktop-btn'" >Add Product <span class="material-icons-outlined" style="vertical-align: bottom;font-size: 15px;">add</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="filter-wrapper" [ngClass]="{'filter-wrapper-resp':isDesktopDevice}">
+        <div fxLayout="row" class="search-filter">
+            <div fxFlex.xs="40" style="position: relative;display: inline-table;">
+                <div class="delete-btn" style="max-width: max-content;;display: flex;" *ngIf="selectedRow.length > 0">
+                    <span class="material-icons-outlined cursor-pointer" #tooltip="matTooltip" matTooltip="Edit Product"
+                    matTooltipPosition="above" type="button" [ngClass]="checkPermission('update-product') ? '' : 'disabled'" (click)="editProduct()">edit</span>
+                    <span class="material-icons-outlined cursor-pointer"  #tooltip="matTooltip" matTooltip="Delete Product"
+                    matTooltipPosition="above" type="button" [ngClass]="checkPermission('delete-product') ? '' : 'disabled'" (click)="deleteProduct()">delete</span>
+                </div>
+            </div>
+
+            <div  fxFlex="100" fxFlex.xs="60">
+            </div>
+        </div>
+    
+        <div class="chipList">
+            <mat-chip-listbox *ngFor="let chip of chipList" aria-label="Dog selection">
+                <mat-chip>
+                  {{chip}}
+                  <mat-icon class="cursor-pointer chip-icon" (click)="removeChip(chip)">cancel</mat-icon>
+                </mat-chip>
+            </mat-chip-listbox>
+        </div>
+    </div>
+
+    <div class="consent-ag-grid-container">
+       
+
+    <!-- <app-ag-grid-enterprise *ngIf="enterpriseUser"  [columnDefss]="columnDefs" [apiUrl]="apiUrl" [type]="type" [tableHeight]="tableHeight" 
+    [rowHeight]="rowHeight"
+    ></app-ag-grid-enterprise> -->
+
+    <!-- <app-ag-grid-community *ngIf="!enterpriseUser" [columnDefss]="columnDefs" [apiUrl]="apiUrl" [type]="type" [tableHeight]="tableHeight"
+    [rowHeight]="rowHeight"
+    ></app-ag-grid-community> -->
+
+    <ag-grid-angular
+        #agGrid
+        style="width:  100%; height: 47rem;"
+        id="agGrid"
+        class="ag-theme-alpine product-agGrid"
+        [rowData]="rowData"
+        [columnDefs]="columnDefs"
+        [defaultColDef]="defaultColDef"
+        [gridOptions]="gridOptions"
+        (gridReady)="onGridReady($event)"
+        [getRowClass]="getRowClass"
+        (rowClicked)="onRowClicked($event)"
+        (selectionChanged)="onSelectionChanged($event)"
+        [rowHeight]="rowHeight"
+        [overlayNoRowsTemplate]="overlayNoRowsTemplate"
+        [pagination]="true" 
+        [paginationPageSize]="20"
+        >  
+</ag-grid-angular>
+    </div>
+
+</div>
+<router-outlet></router-outlet>

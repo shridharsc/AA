@@ -1,0 +1,67 @@
+.branding .mat-mdc-form-field .mat-mdc-floating-label.mdc-floating-label {
+    top: 16px !important;
+}
+::ng-deep .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-label--float-above {
+    --mat-mdc-form-field-label-transform: translateY( -23.75px) scale(var(--mat-mdc-form-field-floating-label-scale, 0.75));
+}
+::ng-deep {
+    .mat-mdc-select-value {
+        font-size: 14px;
+    }
+}
+::ng-deep .branding .mat-mdc-text-field-wrapper {
+    border: none !important;
+    height: 37px !important;
+    font-size: 14px !important;
+}
+.container{
+    margin-top: 25px;
+    // padding: 0 15px;
+}
+.branding{
+    ::ng-deep .mat-mdc-form-field .mat-mdc-floating-label.mdc-floating-label {
+        font-size: 14px !important;
+    }
+}
+.btn-consent{
+    display: flex;
+    
+}
+.max-width-resp{
+    width: 100% !important;
+    
+}
+.user-title{
+    color: #747474;
+    font-style: normal;
+    font-weight: 500;
+}
+.displayName{
+    height: 23px;
+    width: 22px;
+    background-color: #A6DDFF;
+    box-shadow: none;
+    margin-right: 5px;
+    margin-top: -2px;
+}
+.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+    background-color: #737373;
+    border: 1px solid;
+    color: #fff;
+}
+.deleteIcon{
+    font-size: 17px;
+    padding-left: 6px;
+    vertical-align: middle;
+    color: red;
+    cursor: pointer;
+}
+.useradd{
+    margin: 10px;
+}
+.pt-20{
+    margin-top: 20px;
+}

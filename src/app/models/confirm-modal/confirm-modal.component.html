@@ -1,0 +1,17 @@
+<div class="model-wrapper">
+    <div class="model-header">
+        <h3>Confirm</h3>
+        <div class="close-model"><mat-icon mat-dialog-close style="cursor: pointer">clear</mat-icon></div>
+    </div>
+   
+    <div class="form-wrapper">
+        <p>{{message}}</p>
+
+        <div>
+            <button class="primary btn-cancel" [ngClass]="isMobile ? 'mobile-btn-cancel' : 'btn-cancel'" *ngIf="type !== 'changePassword'" mat-dialog-close>Cancel</button>
+            <button class="primary btn-org" [ngClass]="isMobile ? 'mobile-btn-primary' : 'btn-org'" *ngIf="type !== 'changePassword'" (click)="delete()">Delete</button>
+            <button class="primary btn-cancel" [ngClass]="isMobile ? 'mobile-btn-cancel' : 'btn-cancel'" *ngIf="type === 'changePassword'" mat-dialog-close>No</button>
+            <button class="primary btn-org" [ngClass]="isMobile ? 'mobile-btn-primary' : 'btn-org'" *ngIf="type === 'changePassword'" (click)="delete()">Yes</button>
+        </div>
+    </div>
+</div>

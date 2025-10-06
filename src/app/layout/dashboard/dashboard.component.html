@@ -1,0 +1,188 @@
+<!-- <div class="spinner-container" *ngIf="!finalFlag">
+    <mat-spinner></mat-spinner>
+</div> -->
+<div class="container"[ngClass]="[(!isOpenNavbar && !isMobile) ? 'isCloaseNavbar-padd':'padd15-tb',isMobile?'padd-0':'']">
+    <div class="breadcrumb-wrapper" routerLink="/fiu/home" [ngClass]="isMobile ? 'pt-15' : ''">
+        <span style="color: #667085;"  class="material-icons-outlined cursor-pointer">home </span> <span style="color: #D0D5DD;" class="material-icons-outlined cursor-pointer" >chevron_right</span>
+    </div>
+    <div [ngClass]="isMobile ? 'mobile-head' : ''" class="heder">
+    <h2 >Dashboard</h2>
+    <div class="userGroup" *ngIf="isAdmin">
+        <mat-form-field  class="ml-65 width-100" appearance="fill" appearance="outline">
+            <mat-label >User Group</mat-label>
+        
+            <mat-select (selectionChange)="onSelectionChange($event)">
+                <mat-option *ngFor="let item of GroupData" [value]="item">{{item.name}}</mat-option>
+            </mat-select>
+        </mat-form-field>
+        
+    </div>
+    </div>
+   
+    <section>
+        <div fxLayout="row" [ngClass]="{'column': isMobile}" class="rowSpace">
+            <div fxFlex="31" fxFlex.xs="100%" class="boxes" [ngClass]="{'min-width-resp-boxes':isDesktopDevice}" *ngIf="consentReqCountFlag">
+                <div fxLayout="row" [ngClass]="isDesktopDevice ? 'desktop-dashboard' : ''" >
+                    <mat-icon class="menu-item">
+                        <span class="material-icons-outlined">verified_user</span>
+                    </mat-icon>
+                    <span class="cardSpan" [ngClass]="{'cardSpan-tab':isTablet}">Total consents</span>
+                </div>
+                <div>
+                    <h2>{{finalConsentCount}}</h2>
+                </div>
+            </div>
+            <div fxFlex="31" fxFlex.xs="100%" *ngIf="!consentReqCountFlag">
+                <ngx-skeleton-loader count="1" appearance="circle" [theme]="{
+              width: '100%',
+              height: '120px',
+              'border-radius': '10px'
+            }"></ngx-skeleton-loader>
+            </div>
+            <div fxFlex="31" fxFlex.xs="100%" class="boxes" [ngClass]="{'min-width-resp-boxes':isDesktopDevice}" *ngIf="dataReqCountFlag">
+                <div fxLayout="row" [ngClass]="isDesktopDevice ? 'desktop-dashboard' : ''" >
+                    <mat-icon class="menu-item">
+                        <span class="material-icons-outlined">currency_rupee</span>
+                    </mat-icon>
+                    <span class="cardSpan" [ngClass]="{'cardSpan-tab':isTablet}">Total data requests</span>
+                </div>
+                <div>
+                    <h2>{{finalDataReqCount}}</h2>
+                </div>
+            </div>
+            <div fxFlex="31" fxFlex.xs="100%" *ngIf="!dataReqCountFlag">
+                <ngx-skeleton-loader count="1" appearance="circle" [theme]="{
+              width: '100%',
+              height: '120px',
+              'border-radius': '10px'
+            }"></ngx-skeleton-loader>
+            </div>
+            <div fxFlex="31" fxFlex.xs="100%" class="boxes" [ngClass]="{'min-width-resp-boxes':isDesktopDevice}" *ngIf="TotalUserFlag">
+                <div fxLayout="row" [ngClass]="isDesktopDevice ? 'desktop-dashboard' : ''" >
+                    <mat-icon class="menu-item">
+                        <span class="material-icons-outlined">account_circle</span>
+                    </mat-icon>
+                    <span class="cardSpan" [ngClass]="{'cardSpan-tab':isTablet}">Total customers</span>
+                </div>
+                <div>
+                    <h2>{{numberOfUniqueCustomerIDs}}</h2>
+                </div>
+            </div>
+            <div fxFlex="31" fxFlex.xs="100%" *ngIf="!TotalUserFlag">
+                <ngx-skeleton-loader count="1" appearance="circle" [theme]="{
+              width: '100%',
+              height: '120px',
+              'border-radius': '10px'
+            }"></ngx-skeleton-loader>
+            </div>
+        </div>
+    </section>
+    <!-- <br> -->
+    <section class="chart-section">
+        <div fxLayout="row" [ngClass]="{'column': isMobile || isPortrait}" class="rowSpace">
+            <div fxFlex="66" fxFlex.xs="100%" [ngClass]="{'min-width-resp-div1':isDesktopDevice, 'max-width-resp' : isPortrait}">
+                <div class="chart-card customHeight" *ngIf="isLoadedTree">
+                    <ag-charts-angular [options]="optionsFortreeMap">
+                    </ag-charts-angular>
+                </div>
+                <div class="chart-card" *ngIf="!isLoadedTree">
+                    <ngx-skeleton-loader count="1" appearance="circle" [theme]="{
+                      width: '100%',
+                      height: '450px',
+                      'border-radius': '10px'
+                    }"></ngx-skeleton-loader>
+                </div>
+                <br>
+                <div class="chart-card" *ngIf="areaChartForFiTypeByDataReq">
+                    <ag-charts-angular [options]="optionsForFiTypesByDataReq">
+                    </ag-charts-angular>
+                </div>
+                <div class="chart-card" *ngIf="!areaChartForFiTypeByDataReq">
+                    <ngx-skeleton-loader count="1" appearance="circle" [theme]="{
+                      width: '100%',
+                      height: '518px',
+                      'border-radius': '10px'
+                    }"></ngx-skeleton-loader>
+                </div>
+            </div>
+            <div fxFlex="31" fxFlex.xs="100%" [ngClass]="{'min-width-resp':isDesktopDevice,'max-width-resp' : isPortrait}">
+                <div class="chart-card bgColorCard" *ngIf="isLoaded">
+                    <ag-charts-angular [options]="optionsForPie">
+                    </ag-charts-angular>
+                    <div class="progressBarDiv">
+                        <p>Active</p>
+                        <mat-progress-bar class="progress-bar1" mode="determinate" [value]="activeCount"
+                            [max]="totalCount" matTooltip="{{activeCount}}"
+                            matTooltipPosition="above"></mat-progress-bar>
+                        <p>Revoke</p>
+                        <mat-progress-bar class="progress-bar2" mode="determinate" [value]="revokeCount"
+                            [max]="totalCount" matTooltip="{{revokeCount}}"
+                            matTooltipPosition="above"></mat-progress-bar>
+                        <p>Pending</p>
+                        <mat-progress-bar class="progress-bar3" mode="determinate" [value]="pendingCount"
+                            [max]="totalCount" matTooltip="{{pendingCount}}"
+                            matTooltipPosition="above"></mat-progress-bar>
+                        <p>Paused</p>
+                        <mat-progress-bar class="progress-bar4" mode="determinate" [value]="pausedCount"
+                            [max]="totalCount" matTooltip="{{pausedCount}}"
+                            matTooltipPosition="above"></mat-progress-bar>
+                        <p>Expired</p>
+                        <mat-progress-bar class="progress-bar5" mode="determinate" [value]="expiryCount"
+                            [max]="totalCount" matTooltip="{{expiryCount}}"
+                            matTooltipPosition="above"></mat-progress-bar>
+                        <p>Rejected</p>
+                        <mat-progress-bar class="progress-bar6" mode="determinate" [value]="rejectCount"
+                            [max]="totalCount" matTooltip="{{rejectCount}}"
+                            matTooltipPosition="above"></mat-progress-bar>
+                    </div>
+                </div>
+                <div class="chart-card" *ngIf="!isLoaded">
+                    <ngx-skeleton-loader count="1" appearance="circle" [theme]="{
+                  width: '100%',
+                  height: '450px',
+                  'border-radius': '10px'
+                }"></ngx-skeleton-loader>
+                </div>
+                <br>
+                <div class="chart-card" *ngIf="isLineLoaded">
+                    <ag-charts-angular [options]="optionsForLine">
+                    </ag-charts-angular>
+                </div>
+                <div class="chart-card" *ngIf="!isLineLoaded">
+                    <ngx-skeleton-loader count="1" appearance="circle" [theme]="{
+                  width: '100%',
+                  height: '518px',
+                  'border-radius': '10px'
+                }"></ngx-skeleton-loader>
+                </div>
+            </div>
+        </div>
+    </section>
+    <br>
+    <section>
+        <div fxLayout="row" [ngClass]="{'column': isMobile  || isPortrait}" class="rowSpace">
+            <div fxFlex="49" fxFlex.xs="100%" class="chart-card" *ngIf="isLoadedAggDataReq" [ngClass]="{'min-width-resp-bar':isDesktopDevice, 'max-width-resp' : isPortrait}">
+                <ag-charts-angular [options]="optionsForAggDataReq">
+                </ag-charts-angular>
+            </div>
+            <div fxFlex="49" fxFlex.xs="100%" *ngIf="!isLoadedAggDataReq">
+                <ngx-skeleton-loader count="1" appearance="circle" [theme]="{
+                  width: '100%',
+                  height: '100px',
+                  'border-radius': '10px'
+                }"></ngx-skeleton-loader>
+            </div>
+            <div fxFlex="49" fxFlex.xs="100%" class="chart-card" *ngIf="isLoadedAgg" [ngClass]="{'min-width-resp-bar':isDesktopDevice, 'max-width-resp' : isPortrait}">
+                <ag-charts-angular [options]="optionsForAgg">
+                </ag-charts-angular>
+            </div>
+            <div fxFlex="49" fxFlex.xs="100%" *ngIf="!isLoadedAgg">
+                <ngx-skeleton-loader count="1" appearance="circle" [theme]="{
+                  width: '100%',
+                  height: '100px',
+                  'border-radius': '10px'
+                }"></ngx-skeleton-loader>
+            </div>
+        </div>
+    </section>
+</div>

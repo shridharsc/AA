@@ -1,0 +1,86 @@
+<div class="background-light" (click)="closeModel()"></div>
+
+<div [ngClass]="{'consent-detail-container-phone': isMobile, 'consent-detail-container-tab': isTablet, 'consent-detail-container' : isDesktopDevice}">
+    <div class="product-header">
+        <div fxLayout="row">
+            <div fxFlex="80">
+                <ng-container>
+                    <div class="header-product-details"><span class="material-icons-outlined cursor-pointer" (click)="closeModel()">chevron_left</span><h3>Product details</h3></div>
+                </ng-container>
+            </div>
+            <div fxFlex="20" class="edit-btn cursor-pointer" [ngClass]=" isMobile ? 'edit-mob' : '' ">
+                <span (click)="edit()" style="display: flex;font-size: 14px;">Edit &nbsp;<span class="material-icons-outlined" style="padding-left: 3px; font-size: 19px; ">edit</span></span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="productDetail-body">
+        <div class="row" fxFlex="100">
+
+        
+        <div fxFlex="40">
+            <p><span class="material-symbols-outlined">category</span><b>Product Name</b></p>
+            <p><span class="material-icons-outlined" style="font-weight: 600;">verified_user</span><b class="hedings">Consent Details</b></p>
+            <p><span class="material-icons-outlined">verified_user</span><b>Consent mode</b></p>
+            <p><span class="material-symbols-outlined">target</span><b>Purpose</b></p>
+            <p><span class="material-icons-outlined">verified_user</span><b>Consent Type</b></p>
+            <p><span class="material-icons-outlined">date_range</span><b>Consent Term</b></p>
+            <p><span class="material-symbols-outlined" style="font-weight: 600;">account_balance</span><b class="hedings"> FI Details</b></p>
+            <p><span class="material-icons-outlined">date_range</span><b>FI Date Term</b></p>
+            <p><span class="material-symbols-outlined">account_balance</span><b>FI Type</b></p>
+            <p><span class="material-symbols-outlined">download</span><b>FI Fetch Type</b></p>
+            <p><span class="material-icons-outlined">sync_alt</span><b>Frequency</b></p>
+            <p><span class="material-icons-outlined">hourglass_empty</span><b>Data Life Term</b></p>
+            <p><span class="material-icons-outlined">filter_alt</span><b>Data</b></p>
+        </div>
+        <div fxFlex="60">
+            <p>{{ (data?.productName | titlecase) || '-'}}</p>
+            <ng-container *ngFor="let productDetails of data?.productDetail">
+                <p></p>
+                <p>{{ (productDetails.consentMode | titlecase) || '-'}}</p>
+                <p>{{ (productDetails.Purpose?.text | titlecase) || '-'}}</p>
+                <p>
+                    <ng-container *ngFor="let consentType of productDetails.consentTypes; let last = last">
+                      <span class="p-span">{{ consentType | titlecase }}</span>
+                      <span *ngIf="!last">,</span>
+                    </ng-container>
+                  </p>          
+                <p> 
+                    {{ (productDetails.consentNumber && productDetails.consentDate) ? 
+                        productDetails.consentNumber + ' ' + (productDetails.consentDate | titlecase) : 
+                        '-' }}
+                </p>
+                <p></p>
+                <p>
+                    {{(productDetails.FIDataRangeFrom && productDetails.FIDataRangeTo) ?
+                        (productDetails.FIDataRangeFrom | date : 'd MMM y' ) + '-' + (productDetails.FIDataRangeTo | date : 'd MMM y' ) :
+                        '-' }}
+                    
+                </p>
+                <p>{{ (productDetails.fiTypes[0] | titlecase) || '-'}}</p>
+                <p>{{ (productDetails.fetchType | titlecase) || '-'}}</p>
+                <p>
+                    {{(productDetails.freqValue && productDetails. freqType) ?
+                        productDetails.freqValue + ' ' + (productDetails. freqType| titlecase) :
+                        '-' }}
+                   
+                </p>
+                <p>
+                    {{(productDetails.DataLife?.value && productDetails. DataLife?.unit) ?
+                        productDetails.DataLife?.value + ' ' + (productDetails. DataLife?.unit| titlecase) :
+                        '-' }}
+                   
+                </p>
+                <p>
+                    {{ (productDetails.DataFilter[0]?.type && productDetails.DataFilter[0]?.operator && productDetails.DataFilter[0]?.value) ?
+                        (productDetails.DataFilter[0]?.type | titlecase) +' '+ productDetails.DataFilter[0]?.operator +' '+ productDetails.DataFilter[0]?.value :
+                        '-' }}
+                    
+                </p>
+            </ng-container>
+            
+        </div>
+    </div>
+    </div>
+</div>
+

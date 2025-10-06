@@ -1,0 +1,95 @@
+<div class="container" [ngClass]="{'mobile-container': isMobile}">
+    <p class="text-align" [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily" [ngClass]="isDesktopDevice ? 'min-width-resp' : ''">Enter your customer Id</p>
+    <div class="container-body" [ngClass]="{'container-body-phone': isMobile}">
+        <div fxLayout="row" [ngClass]="{'column': isMobile}">
+        <div fxFlex="50" fxFlex.xs="100%" class="resScroll"  [ngClass]="{'min-width-resp':isDesktopDevice}">
+            <div class="preview-wrapper" *ngFor="let productData of productInfo;let i = index">
+                <div class="mt-10">
+                    <span class="product-label" [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily">{{productData?.fiTypes}} <span class="asterisk-if-mandatory" *ngIf="productData?.verified"></span> </span>
+                </div>
+                <div class="productChipList">
+                    <mat-chip-listbox *ngFor="let chip of productData?.customer" aria-label="Dog selection">
+                        <mat-chip [style.font-family]="constentStyleData?.body?.fontsFamily">
+                          {{chip}}
+                          <mat-icon class="cursor-pointer chip-icon" (click)="removeChipFromProduct(chip,i)">cancel</mat-icon>
+                        </mat-chip>
+                    </mat-chip-listbox>
+                </div>    
+                <div class="preview-inner" [style.background]="constentStyleData?.body?.BackgroundColorOne">
+                    <p class="preview-header" (click)="showdetails(productData)" [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily">Details of the consents <mat-icon>keyboard_arrow_down</mat-icon></p>
+                    <div class="inner-body" *ngIf="productData?.hidden">
+                        <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily"><span [style.color]="constentStyleData?.body?.headertextColor" >Purpose</span>&nbsp; {{productData?.Purpose.text}}</p>
+                        <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily"><span [style.color]="constentStyleData?.body?.headertextColor" >Data requested</span>&nbsp; <span class="consent-type" *ngIf="productData.consentTypes.length === 1" [style.color]="constentStyleData?.body?.textColor">{{productData.consentTypes}}</span> <span class="consent-type" *ngIf="productData.consentTypes.length === 2" [style.color]="constentStyleData?.body?.textColor">{{productData.consentTypes[0]}} and {{productData.consentTypes[1]}}</span>  <span class="consent-type" *ngIf="productData.consentTypes.length === 3" [style.color]="constentStyleData?.body?.textColor">{{productData.consentTypes[0]}} , {{productData.consentTypes[1]}} and {{productData.consentTypes[2]}}</span>.</p>
+                        <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily"><span [style.color]="constentStyleData?.body?.headertextColor" >Consent validity</span>&nbsp; {{productData?.consentStart | date: 'dd MMM YYYY'}} - {{productData?.consentExpiry | date: 'dd MMM YYYY'}}</p>
+                        <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily" style="text-wrap: nowrap;" [style.color]="constentStyleData?.body?.textColor" ><span [style.color]="constentStyleData?.body?.headertextColor" >Date range</span>&nbsp; {{productData?.FIDataRange?.from | date: 'dd MMM YYYY'}} - {{productData?.FIDataRange?.to | date: 'dd MMM YYYY'}} 
+                            <span class="datepicker">
+                                <mat-form-field class="invisible" [formGroup]="dateRangeForm">
+                                    <mat-date-range-input [rangePicker]="picker" [max]="productData?.consentExpiry">
+                                        <input matStartDate (dateChange)="onStartDateChange($event)" >
+                                        <input matEndDate  (dateChange)="onEndDateChange($event,i)" >
+                                    </mat-date-range-input>
+                                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                                    <mat-date-range-picker #picker></mat-date-range-picker>
+                                </mat-form-field>
+                            </span> 
+                        </p>
+                        <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily"><span [style.color]="constentStyleData?.body?.headertextColor" >Data permission</span>&nbsp; {{productData?.dataLifeNumber}} {{productData?.dataLifeDate}}</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        <div fxFlex="50" fxFlex.xs="100%" class="container-right fixButtons"  [ngClass]="{'min-width-resp':isDesktopDevice}">
+            <div class="chipList">
+                <mat-chip-listbox *ngFor="let chip of chipList" aria-label="Dog selection">
+                    <mat-chip  [style.background]="constentStyleData?.body?.headertextColor" [style.color]="constentStyleData?.body?.textColor">
+                      {{chip}}
+                      <mat-icon class="cursor-pointer chip-icon" (click)="removeChip(chip)">cancel</mat-icon>
+                    </mat-chip>
+                </mat-chip-listbox>
+            </div>
+            <form [formGroup]="consentForm" (ngSubmit)="onSubmit()">
+                <div class="right-body">
+                    <div class="field-width forId branding">
+                        <mat-form-field appearance="outline" class="stretch-it">
+                            <!-- <input matInput type="text" placeholder="Customer ID" formControlName="customerId"> -->
+                            <input matInput type="text" placeholder="Customer ID" formControlName="customerId" maxlength="10" (keypress)="validateNumber($event)">
+                            <mat-error *ngIf="consentForm.get('customerId').hasError('minlength')">Please enter 10 digits number</mat-error>
+                        </mat-form-field> 
+                    </div>
+                    <span class="alpha">@</span>   
+                    <div class="field-width forAA branding">
+                        <mat-form-field appearance="outline" class="stretch-it">
+                            <mat-select placeholder="Select AA" formControlName="AAName">
+                                <mat-option *ngFor="let mode of consentMode" [value]="mode.handle">
+                                   <span  style="line-height: 26px;display: flex;"><img [src]=" mode.image_url" style="
+                                    height: 30px; width: 30px;"> <span style="padding-left: 5px;">{{ mode.aggregator_id }}</span></span> 
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <p class="error-messages" *ngIf="isAlredyCustomer">The above customer ID alredy added in Consnet</p>
+                <div class="right-body">
+                    <div class="field-width forId branding">
+                        <mat-form-field appearance="outline" class="stretch-it">
+                            <input matInput type="text" placeholder="Customer Reference" formControlName="customer_ref">
+                        </mat-form-field> 
+                    </div>
+                </div>
+                <div class="float-right">
+                    <button [style.color]="constentStyleData?.body?.primaryColor" [style.font-family]="constentStyleData?.body?.fontsFamily"
+                    [style.border]="constentStyleData?.body?.primaryColor ? '1px solid ' + constentStyleData?.body?.primaryColor : '1px solid #5235F6'" class="btn-consnet" [ngClass]="consentForm.get('customerId').value !== '' && consentForm.get('AAName').value !== '' && consentForm.get('customerId').value !== null && consentForm.get('AAName').value !== null && (chipList.length < 1 || chipList.length === 0)  ? '':'disabled'">Add&nbsp; +</button>
+                </div><br/><br/>
+                <div class="float-right create-label cursor-pointer" (click)="openEmailPopup()">
+                    <!-- <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily">Don’t have customer id?<a [href]="defaultAAUrl" target="_blank"> Create one</a></p> -->
+                    <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily" >Don’t have customer id? Create one</p>
+                </div>
+            </form>
+        </div>
+        </div>
+    </div>
+    <div class="footer-button divCon" [ngClass]="isDesktopDevice ? 'footer-button-desktop' : ''">
+        <button class="btn-org continue" [ngClass]="[!isValid ? 'disabled-continue' :'',isMobile ? '' : 'desktop-btn']" (click)="next()" [style.background]="constentStyleData?.body?.primaryColor" [style.font-family]="constentStyleData?.body?.fontsFamily">Continue</button>
+    </div>
+</div>

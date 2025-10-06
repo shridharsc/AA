@@ -1,0 +1,535 @@
+<div class="container" *ngIf="isLoggedin" [ngClass]="isMobile ? '' : 'isCloaseNavbar-padd'">
+    <div class="breadcrumb-wrapper" [ngClass]="isMobile ? 'pt-15' : ''">
+        <span style="color: #667085;" routerLink="/fiu/home" class="material-icons-outlined cursor-pointer">home </span> <span style="color: #D0D5DD;" class="material-icons-outlined cursor-pointer" >chevron_right</span> <span style="color: #667085;" routerLink="/fiu/products" class="material-icons-outlined cursor-pointer">category </span> <span style="color: #D0D5DD;" class="material-icons-outlined cursor-pointer" >chevron_right</span>
+    </div>
+
+    <div class="spaceBetween" [ngClass]="isMobile ? 'mobile-head' : ''">
+        <div fxLayout="row">
+            <div fxFlex="100" fxFlex.xs="100" class="header-label" [ngClass]="isDesktopDevice ? 'min-500width':''">
+                <h2 class="ml-20" [ngClass]="{'title-phone':isMobile , 'title-tab': isTablet,'min-width-resp':isDesktopDevice}" >Product Configuration</h2>
+                <p [ngClass]="{'sub-title-phone':isMobile , 'sub-title-tab': isTablet,'min-width-resp':isDesktopDevice}" >Customize Your Consent Preferences.</p>
+            </div>
+            <div fxFlex="100" *ngIf="!isMobile" fxFlex.xs="60" class="btn-header">
+            </div>
+        </div>
+    </div>
+    <div class="pb-15" [class.show]="isFixed"  [ngClass]="[isDesktopDevice ? 'min-width-button' : '',(isFixed && isMobile)  ? 'fixed':'scroll-button',(isDesktopDevice || isTablet) ? 'footer-button' :'']">
+        <button mat-button class="cancel" (click)="back()" [ngClass]="isMobile ? 'mobile-btn-cancel' : 'cancel-button'">Cancel</button>
+        <button mat-button *ngIf="!draftFlag" type="button" [ngClass]="[isMobile ? 'mobile-btn-draft' : '',checkPermission('create-product') ? '' : 'disabled']"  [disabled]="!productForm.get('productName').valid" class="btn-draft"  
+        [style.border]="constentStyleData?.body?.primaryColor ? '1px solid ' + constentStyleData?.body?.primaryColor : '1px solid #5235F6'" (click)="saveDraft()">
+        Draft</button>
+        <button  mat-button *ngIf="!editFlag"  class="submit btn-org" [ngClass]="[isMobile ? 'mobile-btn-secondary pd-17' : 'btn-org',checkPermission('create-product') ? '' : 'disabled']" type="button" (click)="onSubmit()" [disabled]="!productForm.valid">Publish</button>
+        <button  mat-button *ngIf="editFlag" class="btn-org submit btn-org" type="button" (click)="onEdit()" [ngClass]="isMobile ? 'mobile-btn-secondary pd-17' : 'btn-org'" [disabled]="!productForm.valid">Update</button>
+    </div>
+    <div  fxLayout="row" [ngClass]="{'column': (isMobile || isPortrait || isLandscape)}" class="product-inner">
+        <div fxFlex="35" fxFlex.xs="100%" fxFlexFill class="form-data" [ngClass]="{'min-width-resp':isDesktopDevice , 'max-width-resp' : (isPortrait || isLandscape)}">
+            <form [formGroup]="productForm" class="form-scroll">
+                <div class="full-width branding product-name">
+                    <mat-form-field class="full-width productName" appearance="outline">
+                        <mat-label>Product name</mat-label>
+                        <input matInput formControlName="productName">
+                    </mat-form-field>
+                </div>
+                <div class="form-product" formArrayName="product"
+                  *ngFor="let item of product.controls; let i = index;">
+                  <div class="form-container" [formGroupName]="i">
+                    <div class="full-width remove-consent" *ngIf="product.controls.length > 1">
+                        <mat-icon class="cursor-pointer deleteIcon" (click)="removeDataFilter(i)">delete_outline</mat-icon>
+                    </div>
+                    <div class="product-header" fxLayout="row" [ngClass]="{'column': isMobile}">
+                        <div fxFlex="50" fxFlex.xs="100%" fxFlexFill>
+                            <div fxLayout="row">
+                            <img class="imgLogo" src="./../../../assets/consent_icon.svg" />
+                            <p class="cDetailsText"> Consent details </p>
+                            <mat-icon mat-list-icon class="menu-item checkcircleSize" [ngClass]="productForm.valid ? 'checkcircle' : ''">check_circle_outline</mat-icon>
+                            </div>
+                        </div>
+                        <div fxFlex="50" fxFlex.xs="100%" fxFlexFill>
+                            <p class="full-width verified">
+                                <label class="Mandatory">Mandatory</label>
+                                <mat-slide-toggle formControlName="verified" class="ml-7"></mat-slide-toggle>
+                            </p>
+                        </div>
+                    </div>
+                    <div fxLayout="row" class="full-width branding">
+                        <mat-form-field fxFlex="48" class="width-48" appearance="fill" appearance="outline">
+                            <mat-label>Consent Mode</mat-label>
+                            <mat-select formControlName="consentMode">
+                                <mat-option *ngFor="let type of consentMode" [value]="type.value">{{type.display | titlecase}}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <mat-form-field fxFlex="49" class="ml-15 full-width width-49" appearance="fill" appearance="outline">
+                            <mat-label>Purpose</mat-label>
+                            <mat-select formControlName="Purpose">
+                                <mat-option *ngFor="let type of extractedValues" [value]="type">{{type.text}}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="full-width branding">
+                        <mat-form-field class="width-100" appearance="fill" appearance="outline">
+                            <mat-label>Consent Type</mat-label>
+                            <mat-select formControlName="consentTypes" multiple>
+                                <mat-option *ngFor="let type of consentTypes" [value]="type.value">{{type.display | titlecase}}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div fxLayout="row"  class="full-width branding">
+                                
+                        <mat-form-field fxFlex="49" class="width-48" appearance="fill" appearance="outline">
+                            <mat-label>Valid for</mat-label>
+                            <mat-select formControlName="consentDate">
+                                <mat-option *ngFor="let type of dateType" [value]="type">{{type}}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <mat-form-field fxFlex="49" class="ml-15 full-width width-49" appearance="outline">
+                            <mat-label>Validity span</mat-label>
+                            <input matInput type="number" min="0" (input)="onInputChange($event)" formControlName="consentNumber">
+                        </mat-form-field>
+
+                    </div>
+                    <p class="product-header"><img src="./../../../assets/VectorHome.png" />&nbsp;&nbsp;FI details</p>
+                    <div fxLayout="row" class="full-width branding">
+                        <mat-form-field fxFlex="49" class="width-48" appearance="fill" appearance="outline">
+                            <mat-label>Data from</mat-label>
+                                <input matInput [matDatepicker]="fiFrom" formControlName="fiDate" autocomplete="off" required (dateChange)="setMinConsentDate()"> <!--[min]="minFIDate" -->
+                                <mat-datepicker-toggle class="dateRange" matSuffix [for]="fiFrom"></mat-datepicker-toggle>
+                                <mat-datepicker #fiFrom>
+                                </mat-datepicker>
+                        </mat-form-field>
+                        <mat-form-field fxFlex="49" class="ml-15  full-width width-49" appearance="outline">
+                            <mat-label>Data to</mat-label>
+                            <input matInput [matDatepicker]="fiTo" formControlName="fiNumber" autocomplete="off" [min]="getMinFiDate(i)" [max]="getMaxFiDate(i)" required> <!--[max]="maxFIdate" [max]="getMaxFiDate()"-->
+                            <mat-datepicker-toggle class="dateRange" matSuffix [for]="fiTo"></mat-datepicker-toggle>
+                            <mat-datepicker #fiTo>
+                            </mat-datepicker>
+                        </mat-form-field>
+        
+
+                    </div>
+                    <div class="full-width branding">
+                        <mat-form-field class="width-100" appearance="fill" appearance="outline">
+                            <mat-label>FI type</mat-label>
+                            <mat-select formControlName="fiTypes">
+                                <mat-option  *ngFor="let type of fiTypes" [value]="type.value"> <span style="line-height: 26px;display: flex;align-items: center;"><img [src]=" type.image_url" alt="Selected Image" style="width: 20px;height: 20px;margin-right: 5px;"><span>{{type.display | titlecase}}</span></span></mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="full-width branding">
+                        <mat-form-field class="width-100" appearance="fill" appearance="outline">
+                            <mat-label>FI fetch type</mat-label>
+                            <mat-select formControlName="fetchType">
+                                <mat-option  *ngFor="let type of fetchType" [value]="type">{{type | titlecase}}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div fxLayout="row" class="full-width branding">
+                        <mat-form-field fxFlex="49" class="full-width width-48" appearance="fill" appearance="outline">
+                            <mat-label>Frequency units</mat-label>
+                            <mat-select formControlName="freqType">
+                                <mat-option *ngFor="let unit of frequencyUnit" [value]="unit">
+                                    {{ unit | titlecase }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <mat-form-field fxFlex="49" class="full-width ml-15 width-49" appearance="outline">
+                            <mat-label>Value</mat-label>
+                            <input matInput formControlName="freqValue" type="number" min="0">
+                        </mat-form-field>
+                    </div>
+                    <div fxLayout="row" class="full-width branding">
+                        <mat-form-field fxFlex="49" class="width-48" appearance="fill" appearance="outline">
+                            <mat-label>Data life span</mat-label>
+                            <mat-select formControlName="dataLifeDate">
+                                <mat-option *ngFor="let type of dataLifeUnits" [value]="type">{{type | titlecase}}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <mat-form-field fxFlex="49" class="ml-15 full-width width-49" appearance="outline">
+                            <mat-label>Value</mat-label>
+                            <input matInput formControlName="dataLifeNumber" type="number" min="0">
+                        </mat-form-field>
+        
+
+                    </div>
+
+                    <div class="full-width branding" formArrayName="DataFilter">
+        <div *ngFor="let item of getDataFilterFormArray(i).controls; let j = index" [formGroupName]="j">
+            <div fxLayout="row" class="labelClass">
+                <div>
+                </div>
+                <div fxFlex="2" class="remove-funds mt-8 cursor-pointer" *ngIf="getDataFilterFormArray(i).controls.length > 1">
+                    <a class="action remove" (click)="removeDataFilterArray(i,j)">
+                        <mat-icon class="remove_circle">remove_circle</mat-icon>
+                    </a>
+                </div>
+            </div>
+            <div fxLayout="row" [ngClass]="{'column': isMobile || isTablet}">
+            <mat-form-field fxFlex="32" fxFlex.xs="100%" fxFlex.sm="100%" xFlex.md="100%" fxFlexFill class=" width-32" appearance="fill" appearance="outline" [ngClass]="isLandscape ? 'max-width-resp' : ''">
+                <mat-label>Data filter</mat-label>
+                <mat-select formControlName="type">
+                    <mat-option *ngFor="let type of dataFilterTypes" [value]="type.value">
+                        {{ type.name | titlecase}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field fxFlex="32" fxFlex.xs="100%" fxFlex.sm="100%" xFlex.md="100%" fxFlexFill [ngClass]="[isDesktopDevice ? 'ml-10' : '', isLandscape ? 'max-width-resp' : '']" class="width-32" appearance="fill" appearance="outline">
+                <mat-label>Operation</mat-label>
+                <mat-select formControlName="operator">
+                    <mat-option *ngFor="let operator of dataFilterOperator" [value]="operator.value">
+                        {{ operator.display | titlecase }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field fxFlex="32" fxFlex.xs="100%" fxFlex.sm="100%" xFlex.md="100%" fxFlexFill [ngClass]="[isDesktopDevice ? 'ml-10' : '', isLandscape ? 'max-width-resp' : '']" class="width-32" appearance="fill" appearance="outline">
+                <mat-label>Value</mat-label>
+                <input matInput formControlName="value" (input)="onInputChange($event)" autocomplete="off">
+            </mat-form-field>
+        </div>
+        </div>
+        <div style="position: relative;padding: 10px;">
+            <p class="addMore" (click)="addDataFIlter(i)"><a>Add more +</a></p>
+            <div style="clear: both;"></div>
+        </div>
+
+
+                    </div>
+                  </div>
+                </div>
+            </form>
+            <div class="footer">
+                </div>
+            <div *ngIf="showProducts">
+                <p>{{productForm.value.product | json}}</p>
+            </div>
+        </div>
+        <div fxFlex="65" fxFlex.xs="100%" fxFlexFill class="view-data" [ngClass]="{'view-data-resp':isMobile || isPortrait,'min-width-resp':isDesktopDevice, 'max-width-resp' : (isPortrait || isLandscape)}">   
+                <div class="cursor-pointer">
+                    <div style="position: absolute;top: 5px;right: 70px;">
+                        <span (click)="showCarousal('mobile')" style="padding: 5px;" class="material-icons-outlined">smartphone</span>
+                       <span (click)="showCarousal('desktop')" style="padding: 5px;" class="material-icons-outlined">computer</span>
+                   </div>
+                </div>
+                <div fxLayout="row" [ngClass]="isDesktopDevice ? 'desktop-view' : 'desktop-view' ">
+                    <div style="margin: 5px;">
+                        <span class="material-symbols-outlined" (click)="DecrementFun()" [ngClass]="isMobile ? '' : 'left-btn' ">
+                            keyboard_arrow_left
+                        </span>
+                        
+                    </div>
+                    <div *ngIf="isMobilePreview"> 
+                        <div *ngIf="mobIndex === 1" > 
+                            <article
+                            class="cursor-pointer"
+                            ngx-light-carousel-item
+                            [ngClass]="{'article-open': (isOpenNavbar && isDesktopDevice), 'article-close': (!isOpenNavbar && isDesktopDevice), 'portrait-artical-open': (isOpenNavbar && portrait && !isDesktopDevice && !isLandscape), 'portrait-artical-close': (!isOpenNavbar && portrait && !isDesktopDevice && !isLandscape), 'landscap-artical-open': (isOpenNavbar && !isDesktopDevice && isLandscape), 'landscap-artical-close': (!isOpenNavbar && !isDesktopDevice && isLandscape) }"
+                            >
+                            <div class="item">
+                                <div [ngClass]="isMobile ? 'inner-content-mobile' : 'inner-content' " >
+                                    <div [ngClass]="isMobile ? 'inner-content-preview-mobile' : 'inner-content-preview' " >
+                                        <div [ngClass]=" isTablet ? 'inner-content-preview-header-tab':'inner-content-preview-header' ">
+                                            <span><mat-icon>keyboard_arrow_left</mat-icon>Consent generation</span>
+                                        </div>
+                                        <div class="container-tab">
+                                            <div class="tabs--preview-wrapper">
+                                                <mat-tab-group mat-align-tabs="center" mat-stretch-tabs="responsive">
+                                                    <mat-tab style="min-width: 100px !important;">
+                                                        <p class="custId">Enter your customer Id</p>
+                                                        <div [ngClass]=" isMobile ? 'scrollableContent-mob' : 'scrollableContent' " >
+                                                            <div *ngFor="let item of previewItems">
+                                                                <app-preview-model [productData]="item"></app-preview-model>
+                                                            </div>
+                                                        </div>
+                                                        <div [ngClass]="isMobile ? 'fixedContent-mobile' : 'fixedContent' " >
+                                                            <div class="right-body">
+                                                                <div class="field-width forId branding">
+                                                                    <mat-form-field appearance="outline" class="stretch-it stretch">
+                                                                        <input matInput type="text" placeholder="Customer ID">
+                                                                    </mat-form-field> 
+                                                                </div>
+                                                                <span class="alpha">@</span>   
+                                                                <div class="field-width forAA branding">
+                                                                    <mat-form-field appearance="outline" class="stretch-it stretchAA">
+                                                                        <mat-select placeholder="Select AA">
+                                                                            <mat-option>
+                                                                                
+                                                                            </mat-option>
+                                                                        </mat-select>
+                                                                    </mat-form-field>
+                                                                </div>
+                                                            </div>
+                                                            <div class="floatToRight">
+                                                                <button class="btn-consnet">Add&nbsp; +</button>
+                                                            </div>
+                                                            <div class="float-center create-label">
+                                                                <p>Don’t have customer id?<a href="http://www.google.com"> Create one</a></p>
+                                                            </div>
+                                                            <div>
+                                                                <button type="button" class="continue btn-org">Continue</button>
+                                                            </div>
+                                                            <div class="footerLogo">
+                                                                <div>
+                                                                    <p class="footer-text">Powered securely by &nbsp;</p>
+                                                                </div>
+                                                                <div>
+                                                                    <img src="../../assets/logo.png" alt="logo">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </mat-tab>
+                                                    <mat-tab disabled></mat-tab>
+                                                    <mat-tab disabled></mat-tab>
+                                                </mat-tab-group>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </article>
+                        
+                        </div>
+                        <div *ngIf="mobIndex === 2" > 
+                            <article
+                        class="cursor-pointer"
+                        ngx-light-carousel-item
+                        [ngClass]="{'article-open': (isOpenNavbar && isDesktopDevice), 'article-close': (!isOpenNavbar && isDesktopDevice), 'portrait-artical-open': (isOpenNavbar && portrait && !isDesktopDevice && !isLandscape), 'portrait-artical-close': (!isOpenNavbar && portrait && !isDesktopDevice && !isLandscape), 'landscap-artical-open': (isOpenNavbar && !isDesktopDevice && isLandscape), 'landscap-artical-close': (!isOpenNavbar && !isDesktopDevice && isLandscape) }"
+                        >
+                        <div class="item">
+                            <div [ngClass]="isMobile ? 'inner-content-mobile' : 'inner-content' ">
+                                <div [ngClass]="isMobile ? 'inner-content-preview-mobile' : 'inner-content-preview' ">
+                                    <div [ngClass]=" isTablet ? 'inner-content-preview-header-tab':'inner-content-preview-header' ">
+                                        <span><mat-icon>keyboard_arrow_left</mat-icon>Consent generation</span>
+                                    </div>
+                                    <div class="container-tab">
+                                        <div class="tabs--preview-wrapper">
+                                            <mat-tab-group mat-align-tabs="center" mat-stretch-tabs="responsive">
+                                                <mat-tab style="overflow: hidden;">
+                                                    <p class="custId">Review consent summary</p>
+                                                    <div  class="reviewContent container-inner">
+                                                        <div class="contain" [ngClass]=" isMobile ? 'contain-mob':'' ">
+                                                            <div class="preview-wrapper" *ngFor="let productData of previewItems">
+                                                                <div class="preview-inner" >
+                                                                    <p class="preview-header"  >{{productData.fiTypes}}  
+                                                                    <mat-icon>keyboard_arrow_down</mat-icon></p>
+                                                                    <div>
+                                                                        <div class="preview-list"><span><img src="../../assets/purpose.png" >Purpose</span> <p >{{productData?.Purpose?.text}}</p></div>
+                                                                        <div class="preview-list"><span><img src="../../assets/dataRequest.png" >Data requested</span> <p >VD finance will access your profile and summary data.</p></div>
+                                                                        <div class="preview-list"><span><img src="../../assets/calender.png" >Consent validity</span> <p >VD finance can access data from <strong>{{productData?.consentStart | date: 'dd MMM YYYY'}}</strong>, to &nbsp;<strong>{{productData?.consentExpiry | date: 'dd MMM YYYY'}}</strong></p></div>
+                                                                        <div class="preview-list"><span><img src="../../assets/calender.png" >Date range</span> <p >Fetch financial data for the specified date range, spanning from <strong>{{productData?.FIDataRangeFrom | date: 'dd MMM YYYY'}}</strong> - <strong>{{productData?.FIDataRangeTo | date: 'dd MMM YYYY'}}</strong></p></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="footer-button buttons">
+                                                        <button style="overflow: hidden !important;" class="btn-consnet grid-item cancel" [ngClass]="isMobile ? '' : 'desktop-btn'"  [style.font-family]="constentStyleData?.body?.fontsFamily"
+                                                        [style.border]="constentStyleData?.body?.primaryColor ? '1px solid ' + constentStyleData?.body?.primaryColor : '1px solid #5235F6'" (click)="back()">Cancel</button>&nbsp;&nbsp;
+                                                        <button style="overflow: hidden !important;"  class="btn-org approve grid-item" [ngClass]="isMobile ? '' : 'desktop-btn'"  [style.font-family]="constentStyleData?.body?.fontsFamily">Approve</button>
+                                                    </div>
+                                                </mat-tab>
+                                                <mat-tab disabled></mat-tab>
+                                                <mat-tab disabled></mat-tab>
+                                            </mat-tab-group>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </article>    
+                        </div>
+                        <div *ngIf="mobIndex === 3" > 
+                            <article
+                        class="cursor-pointer"
+                        ngx-light-carousel-item
+                        [ngClass]="{'article-open': (isOpenNavbar && isDesktopDevice), 'article-close': (!isOpenNavbar && isDesktopDevice), 'portrait-artical-open': (isOpenNavbar && portrait && !isDesktopDevice && !isLandscape), 'portrait-artical-close': (!isOpenNavbar && portrait && !isDesktopDevice && !isLandscape), 'landscap-artical-open': (isOpenNavbar && !isDesktopDevice && isLandscape), 'landscap-artical-close': (!isOpenNavbar && !isDesktopDevice && isLandscape) }"
+                        >
+                        <div class="item">
+                            <div [ngClass]="isMobile ? 'inner-content-mobile' : 'inner-content' ">
+                                <div [ngClass]="isMobile ? 'inner-content-preview-mobile' : 'inner-content-preview' ">
+                                    <div [ngClass]=" isTablet ? 'inner-content-preview-header-tab':'inner-content-preview-header' ">
+                                        <span><mat-icon>keyboard_arrow_left</mat-icon>Consent generation</span>
+                                    </div>
+                                    <div class="container-tab">
+                                        <div class="tabs--preview-wrapper ">
+                                            <mat-tab-group mat-align-tabs="center" mat-stretch-tabs="responsive" >
+                                                <mat-tab > 
+                                                    <div class="success" [ngClass]="isMobile ? 'consentGenration-mobile' :'' ">
+                                                        <img src="../../assets/success.png" >
+                                                        <p >You have successfully<br/>
+                                                            raised consents</p>
+                                                    </div>
+                                                </mat-tab>
+                                                <mat-tab disabled></mat-tab>
+                                                <mat-tab disabled></mat-tab>
+                                            </mat-tab-group>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </article>    
+                        </div>
+                    </div>
+
+                    <div *ngIf="isDesktopPreview">
+                        
+                            <div *ngIf="desktopIndex === 1" > 
+                                <article
+                                class="cursor-pointer"
+                                ngx-light-carousel-item
+                                [ngClass]="{'article-open': (isOpenNavbar && isDesktopDevice), 'article-close': (!isOpenNavbar && isDesktopDevice), 'desktop-portrait-artical-open': (isOpenNavbar && portrait && !isDesktopDevice && !isLandscape), 'desktop-portrait-artical-close': (!isOpenNavbar && portrait && !isDesktopDevice && !isLandscape), 'desktop-landscap-artical-open': (isOpenNavbar && !isDesktopDevice && isLandscape), 'desktop-landscap-artical-close': (!isOpenNavbar && !isDesktopDevice && isLandscape) }"
+                                >
+                                <div class="item" [ngClass]="isLandscape ? 'left-100' : ''">
+                                    <div [ngClass]="isTablet ? 'tab-content' : isMobile ? 'desktop-content-mobile' : 'desktop-content'">
+                                        <div [ngClass]="isTablet ? 'inner-tab-preview' : isMobile ? 'inner-mobile-preview': 'inner-desktop-preview'">
+                                            <div class="inner-content-preview-header">
+                                                <span><mat-icon>keyboard_arrow_left</mat-icon>Consent generation</span>
+                                            </div>
+                                            <div class="container-tab " [ngClass]="isMobile ? 'mob-data-h' :isTablet ? 'tab-data-h': ''" >
+                                                <div [ngClass]="isTablet ? 'tab-tabs--preview-wrapper' : isMobile ? 'desktop-tabs--preview-wrapper-mob': 'desktop-tabs--preview-wrapper width917'">
+                                                    <mat-tab-group mat-align-tabs="center" mat-stretch-tabs="responsive" selectedIndex="0">
+                                                        <mat-tab>
+                                                            <p class="custId">Enter your customer Id</p>
+                                                            <div style="display: flex;">
+                                                                <div class="scrollableContent">
+                                                                    <div *ngFor="let item of previewItems" [ngClass]="isTablet ? 'tab-details' : 'desktop-details'" >
+                                                                        <app-preview-model [productData]="item"></app-preview-model>
+                                                                    </div>
+                                                                </div>
+                                                                <div>
+                                                                    <div class="fixed-field-Content">
+                                                                        <div class="right-body">
+                                                                            <div class="field-width forId branding">
+                                                                                <mat-form-field appearance="outline" class="stretch-it stretch">
+                                                                                    <input matInput type="text" placeholder="Customer ID">
+                                                                                </mat-form-field> 
+                                                                            </div>
+                                                                            <span class="alpha">@</span>   
+                                                                            <div class="field-width forAA branding">
+                                                                                <mat-form-field appearance="outline" class="stretch-it stretchAA">
+                                                                                    <mat-select placeholder="Select AA">
+                                                                                        <mat-option>
+                                                                                            
+                                                                                        </mat-option>
+                                                                                    </mat-select>
+                                                                                </mat-form-field>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="floatToRight">
+                                                                            <button class="btn-consnet">Add&nbsp; +</button>
+                                                                        </div>
+                                                                        <div class="create-text">
+                                                                            <p>Don’t have customer id?<a href="http://www.google.com"> Create one</a></p>
+                                                                        </div>
+                                                                        <div class="bottom-btn">
+                                                                            <button class="btn-org continue" [ngClass]="[previewItems?.length === 0 ? 'disabled-continue' :'',isMobile ? '' : 'desktop-btn']"  [style.font-family]="constentStyleData?.body?.fontsFamily">Continue</button>
+                                                                        </div>
+                                                                       
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </mat-tab>
+                                                        <mat-tab disabled></mat-tab>
+                                                        <mat-tab disabled></mat-tab>
+                                                    </mat-tab-group>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                </article>
+                            </div>
+                            <div *ngIf="desktopIndex === 2"> 
+                                <article
+                        class="cursor-pointer"
+                        ngx-light-carousel-item
+                        [ngClass]="{'article-open': (isOpenNavbar && isDesktopDevice), 'article-close': (!isOpenNavbar && isDesktopDevice), 'desktop-portrait-artical-open': (isOpenNavbar && portrait && !isDesktopDevice && !isLandscape), 'desktop-portrait-artical-close': (!isOpenNavbar && portrait && !isDesktopDevice && !isLandscape), 'desktop-landscap-artical-open': (isOpenNavbar && !isDesktopDevice && isLandscape), 'desktop-landscap-artical-close': (!isOpenNavbar && !isDesktopDevice && isLandscape) }"
+                        >
+                        <div class="item" [ngClass]="isLandscape ? 'left-100' : ''">
+                            <div [ngClass]="isTablet ? 'tab-content' : isMobile ? 'desktop-content-mobile' :'desktop-content'">
+                                <div [ngClass]="isTablet ? 'inner-tab-preview' : isMobile ? 'inner-mobile-preview': 'inner-desktop-preview'">
+                                    <div class="inner-content-preview-header">
+                                        <span><mat-icon>keyboard_arrow_left</mat-icon>Consent generation</span>
+                                    </div>
+                                    <div class="container-tab" [ngClass]="isMobile ? 'mob-data-h' : isTablet ? 'tab-data-h': ''">
+                                        <div [ngClass]="isTablet ? 'tab-tabs--preview-wrapper' : isMobile ? 'desktop-tabs--preview-wrapper-mob' : 'desktop-tabs--preview-wrapper'">
+                                            <mat-tab-group mat-align-tabs="center" mat-stretch-tabs="responsive" selectedIndex="1">
+                                                <mat-tab disabled></mat-tab>
+                                                <mat-tab>
+                                                    <p class="custId">Review consent summary</p>
+                                                    <div style="overflow: hidden;" class="container-inner">
+                                                        <div class="contain contain-body">
+                                                            <div class="preview-wrapper" *ngFor="let productData of previewItems">
+                                                                <div class="preview-inner">
+                                                                    <p class="preview-header"  >{{productData.fiTypes}}  
+                                                                    <mat-icon>keyboard_arrow_down</mat-icon></p>
+                                                                    <div>
+                                                                        <div class="preview-list"><span><img src="../../assets/purpose.png" >Purpose</span> <p >{{productData?.Purpose?.text}}</p></div>
+                                                                        <div class="preview-list"><span><img src="../../assets/dataRequest.png" >Data requested</span> <p >VD finance will access your profile and summary data.</p></div>
+                                                                        <div class="preview-list"><span><img src="../../assets/calender.png" >Consent validity</span> <p >VD finance can access data from <strong>{{productData?.consentStart | date: 'dd MMM YYYY'}}</strong>, to &nbsp;<strong>{{productData?.consentExpiry | date: 'dd MMM YYYY'}}</strong></p></div>
+                                                                        <div class="preview-list"><span><img src="../../assets/calender.png" >Date range</span> <p >Fetch financial data for the specified date range, spanning from <strong>{{productData?.FIDataRangeFrom | date: 'dd MMM YYYY'}}</strong> - <strong>{{productData?.FIDataRangeTo | date: 'dd MMM YYYY'}}</strong></p></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="footer-button buttons">
+                                                        <button style="overflow: hidden !important;" class="btn-consnet grid-item cancel" [ngClass]="isMobile ? '' : 'desktop-btn'"  [style.font-family]="constentStyleData?.body?.fontsFamily"
+                                                        [style.border]="constentStyleData?.body?.primaryColor ? '1px solid ' + constentStyleData?.body?.primaryColor : '1px solid #5235F6'" (click)="back()">Cancel</button>&nbsp;&nbsp;
+                                                        <button style="overflow: hidden !important;"  class="btn-org approve grid-item" [ngClass]="isMobile ? '' : 'desktop-btn'"  [style.font-family]="constentStyleData?.body?.fontsFamily">Approve</button>
+                                                    </div>
+                                                </mat-tab>
+                                                <mat-tab disabled></mat-tab>
+                                            </mat-tab-group>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </article>
+                            </div>
+                            <div *ngIf="desktopIndex === 3"> 
+                                <article
+                        class="cursor-pointer"
+                        ngx-light-carousel-item
+                        [ngClass]="{'article-open': (isOpenNavbar && isDesktopDevice), 'article-close': (!isOpenNavbar && isDesktopDevice), 'desktop-portrait-artical-open': (isOpenNavbar && portrait && !isDesktopDevice && !isLandscape), 'desktop-portrait-artical-close': (!isOpenNavbar && portrait && !isDesktopDevice && !isLandscape), 'desktop-landscap-artical-open': (isOpenNavbar && !isDesktopDevice && isLandscape), 'desktop-landscap-artical-close': (!isOpenNavbar && !isDesktopDevice && isLandscape) }"
+                        >
+                        <div class="item" [ngClass]="isLandscape ? 'left-100' : ''">
+                            <div [ngClass]="isTablet ? 'tab-content' :isMobile ? 'desktop-content-mobile' : 'desktop-content'">
+                                <div [ngClass]="isTablet ? 'inner-tab-preview' : isMobile ? 'inner-mobile-preview' : 'inner-desktop-preview'">
+                                    <div class="inner-content-preview-header">
+                                        <span><mat-icon>keyboard_arrow_left</mat-icon>Consent generation</span>
+                                    </div>
+                                    <div class="container-tab" [ngClass]="isMobile ? 'mob-data-h' : isTablet ? 'tab-data-h': ''">
+                                        <div [ngClass]="isTablet ? 'tab-tabs--preview-wrapper' : isMobile ? 'desktop-tabs--preview-wrapper-mob': 'desktop-tabs--preview-wrapper'">
+                                            <mat-tab-group mat-align-tabs="center" mat-stretch-tabs="responsive" selectedIndex="2">
+                                                <mat-tab disabled></mat-tab>
+                                                <mat-tab disabled></mat-tab>
+                                                <mat-tab >
+                                                    <div class="success" >
+                                                        <img style="width: 10%;" src="../../assets/success.png" >
+                                                        <p >You have successfully<br/>
+                                                            raised consents</p>
+                                                    </div>
+                                                </mat-tab>
+                                            </mat-tab-group>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </article>
+                            </div>
+                    </div>
+
+                    <div style="margin: 5px; z-index: 1;"> 
+                        <span class="material-symbols-outlined" [ngClass]="isMobile ? '' :'righ-btn' " (click)="IncrementFun()">
+                            keyboard_arrow_right
+                        </span>
+                    </div>
+                </div>
+                
+        </div>
+    </div>
+</div>
+<div class="spinner" *ngIf="isSpinner">
+    <mat-spinner></mat-spinner>
+</div>

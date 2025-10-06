@@ -1,0 +1,14 @@
+<mat-icon mat-list-icon  mat-icon-button [matMenuTriggerFor]="menu" class="menu-item ag-column-menu-visible">
+    <span class="material-icons-outlined">more_vert</span>
+    </mat-icon>
+    <mat-menu class="ag-menu ag-ltr child_menu" #menu="matMenu">
+    <button mat-menu-item (click)="viewConsent(rowData)">
+    <span>View details</span>
+    </button>
+    <button *ngIf="fiu" mat-menu-item (click)="checkStatus(rowData.consent_handle)" [disabled]="rowData?.consent_status == 'ACTIVE' || rowData?.consent_status == 'READY'">
+        <span>Check status</span>
+        </button>
+    <button *ngIf="fiu && checkPermission('create-fiRequest')" mat-menu-item (click)="raiseFIrequest(rowData.consent_handle)" [disabled]="(rowData?.consent_status !== 'ACTIVE' && rowData?.consent_status !== 'READY') || (rowData?.firequest_status === 'DONE' && rowData?.fetch_type !== 'PERIODIC')">
+    <span>Request FI</span>
+    </button>
+    </mat-menu>

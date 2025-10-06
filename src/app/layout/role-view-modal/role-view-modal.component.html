@@ -1,0 +1,79 @@
+<div class="background-light" (click)="closeModel()"></div>
+<div [style.background]="constentStyleData?.BackgroundColorOne" [ngClass]="{'consent-detail-container-phone': isMobile, 'consent-detail-container-tab': isTablet, 'consent-detail-container' : isDesktopDevice}">
+    <div class="consent-header">
+        <div fxLayout="row">
+            <div fxFlex="80">
+                <ng-container>
+                    <div class="header-Consent-details" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily"><span class="material-icons-outlined cursor-pointer" (click)="closeModel()">chevron_left</span><h3>Role details</h3></div>
+                </ng-container>
+            </div>
+            <div fxFlex="20" class="close-button cursor-pointer" [ngClass]=" isMobile ? 'edit-mob' : '' ">
+                <span (click)="edit()" style="display: flex;font-size: 14px;">Edit &nbsp;<span class="material-icons-outlined" style="padding-left: 3px; font-size: 19px; ">edit</span></span>
+            </div>
+        </div>
+    </div>
+    <div class="consent-body">
+
+        <div class="row" fxFlex="100" style="height: 50px;">
+            <div fxFlex="40" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily">
+                <p><b>Role</b></p>
+                <p><b>Description </b></p>
+            </div>
+            <div fxFlex="60" class="view-details-body" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily">
+                <p *ngIf="roleData?.role_name && !isEdit" class="roleName" [ngClass]="(isMobile || isTablet) ? 'p-mob' : ''">{{ roleData?.role_name || '-'}}</p>
+                <p *ngIf="!roleData?.role_name && !isEdit" >{{ roleData?.role_name || '-'}}</p>
+                <p [formGroup]="addRole" *ngIf="isEdit">
+                    <span  class="input-field"><div class="field-width branding">
+                            <input matInput type="text" formControlName="name" placeholder="Enter Name">
+                    </div></span>
+                </p>
+                <p [ngStyle]="isMobile ? {'margin-top': '15px'} : {}">{{ roleData?.role_description || '-'}}</p>
+            </div>
+        </div>
+       
+        <div class="permission-toggles" style="overflow: auto;">
+            
+            <div class="consent-table-container consent-tabel-role">
+                <form [formGroup]="addRole">
+                    <div>
+                        <p  [ngClass]="isMobile? 'permission-style-mob' :'permission-style'">Permissions</p>
+                    </div>
+                    <div *ngFor="let item of updatedPolicyList;let i = index" >
+                        <ng-container *ngIf="hasPolicies(item)">
+                            <ng-container *ngIf="categoryNameDisplayed(item)">
+                                <div  [ngClass] ="i == 0 ? '' : 'hr-style'"></div>
+                            </ng-container>
+                        </ng-container>
+                        <div class="view-style" [ngClass]="isMobile?'view-style-mob-margin':''" *ngIf="hasPolicies(item)">
+                            <ng-container *ngIf="hasPolicies(item)">
+                                <ng-container *ngIf="categoryNameDisplayed(item)">
+                                  <p class="catagory-name">{{ item.category_name }}</p>
+                                </ng-container>
+                            </ng-container>
+                            <div *ngFor="let component of item.component">
+                              <ng-container *ngIf="component.policies.length > 0">
+                                <p class="component-name">{{ component.name }}</p>
+    
+                                  <table class="policy-table">
+                                    <tr>
+                                        <td  *ngFor="let policy of component.policies" [ngClass]="isMobile?'td-mob':''">
+                                            <input type="radio" [checked]="true" id="rcolor"> <span class="display-name" [ngClass]="isMobile?'vert-align':''">{{ policy.display_name }}</span> 
+                                        </td>
+                                    </tr>
+                                </table>
+                              </ng-container>
+                        </div>
+                        
+                        </div>
+                    
+                      </div>
+                     
+                </form>
+            </div>
+        </div> 
+        <div class="buttons-section" *ngIf="isEdit">
+            <button mat-button class="cancel" (click)="cancel()">Cancel</button>
+            <button mat-button class="btn-org" (click)="update()">Update</button>
+        </div>
+    </div>
+</div>

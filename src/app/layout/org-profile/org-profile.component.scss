@@ -1,0 +1,234 @@
+.org-profile-page {
+    height: 100vh;
+    
+   
+    .banner-wrapper {
+        background: linear-gradient(92deg, #C4D5FF 25.83%, rgba(176, 159, 244, 0.63) 59.6%, rgba(218, 188, 255, 0.71) 93.36%);
+        height: 250px;
+    }
+    .mobile-banner-wrapper {
+        background: linear-gradient(92deg, #C4D5FF 25.83%, rgba(176, 159, 244, 0.63) 59.6%, rgba(218, 188, 255, 0.71) 93.36%);
+        height: 7rem;
+    }
+}
+
+::ng-deep .mdc-tab-indicator--active{
+    border-bottom: 1px solid #5235F6 !important;
+}
+::ng-deep .mat-mdc-tab:not(.mat-mdc-tab-disabled).mdc-tab--active .mdc-tab__text-label, .mat-mdc-tab-link:not(.mat-mdc-tab-disabled).mdc-tab--active .mdc-tab__text-label {
+    color: #5235F6 !important;
+    font-weight: bolder !important;
+}
+::ng-deep .mdc-text-field--invalid:not(.mdc-text-field--disabled) .mdc-floating-label {
+    color: var(--mdc-theme-error, #f44336) !important;
+}
+
+    .org-left{
+        margin-right: 4%;
+    }
+    .org-left-desktop{
+        margin-right: 50px;
+    }
+    .username-wrapper {
+        display: flex;
+        margin-left: 80px;
+        margin-right: 80px;
+        justify-content: space-between;
+        align-items: center;
+        min-width: 500px;
+        .profileName {
+            margin-top: -20px;
+            button {
+                width: 100px !important;
+                height: 100px !important;
+                box-shadow: none !important;
+                span {
+                    font-size: 35px;
+                }
+            }
+        }
+    }
+    .mobile-username-wrapper {
+        display: flex;
+        margin-left: 30px;
+        margin-right: 80px;
+        justify-content: space-between;
+        align-items: center;
+        min-width: 500px;
+        .profileName {
+            margin-top: -20px;
+            button {
+                width: 75px !important;
+                height: 75px !important;
+                box-shadow: none !important;
+                span {
+                    font-size: 35px;
+                }
+            }
+        }
+    }
+    .username-text {
+        margin-left: 30px;
+        h2 {
+            margin: 0px;
+            padding-top: 10px;
+        }
+        p {
+            margin: 0px;
+            padding-top: 3px;
+        }
+    }
+    .mobile-username-text {
+        margin-left: 20px;
+        h2 {
+            margin: 0px;
+            padding-top: 5px;
+            font-size: 20px;
+        }
+        p {
+            margin: 0px;
+            padding-top: 3px;
+        }
+    }
+    .password-wrapper {
+        padding-left: 20px;
+        margin-top: 40px;
+        margin-left: 35px;
+        margin-right: 35px;
+        .password-inner {
+            .password-left {
+                h4 {
+                    margin: 0px;
+                    padding: 0px;
+                }
+                p {
+                    margin: 0px;
+                    padding-top: 5px;
+                    color: #475467;
+                }
+            }
+            .password-right {
+                border-radius: 16px;
+                form {
+                    padding: 25px;
+                }
+            }
+            .password-right-tab{
+                margin-left: 60px !important;
+                width: 100%;
+            }
+            .field-style{
+                display: flex;
+                flex-direction: row;
+                box-sizing: border-box;
+            }
+            .firstName{
+                width: 50%;
+                margin-right: 20px;
+            }
+            .lastName{
+                width: 50%;
+            }
+            
+        }
+    }
+    .mobile-password-wrapper {
+        padding-left: 20px;
+        margin-top: 40px;
+        /* margin-left: 35px; */
+        /* margin-right: 35px; */
+        padding-right: 20px;
+        .password-inner {
+            .password-left {
+                h4 {
+                    margin: 0px;
+                    padding: 0px;
+                }
+                p {
+                    margin: 0px;
+                    padding-top: 5px;
+                    color: #475467;
+                }
+            }
+            .password-right {
+                border-radius: 16px;
+                form {
+                    padding: 30px;
+                }
+            }
+            .password-right-tab{
+                margin-left: 60px !important;
+                width: 100%;
+            }
+            .field-style{
+                display: flex;
+                flex-direction: column;
+                box-sizing: border-box;
+            }
+            .firstName{
+                width: 100%;
+            }
+            .lastName{
+                width: 100%;
+            }
+        }
+    }
+    ::ng-deep .mat-mdc-tab-body-content{
+        overflow-x: hidden !important;
+    }
+    ::ng-deep .btn-org:disabled{
+        color: #fff;
+        background: #737373;
+    
+    }
+    // changes for uniformity
+    ::ng-deep .mat-mdc-text-field-wrapper {
+        height: 37px !important;
+    }
+    ::ng-deep .mat-mdc-form-field .mat-mdc-floating-label.mdc-floating-label{
+        font-size: 14px;
+    }
+    ::ng-deep .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-label--float-above {
+        --mat-mdc-form-field-label-transform: translateY( -23.75px) scale(var(--mat-mdc-form-field-floating-label-scale, 0.75));
+    }
+    ::ng-deep .mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-label--float-above {
+        font-size: 14px !important;
+    }
+    .mb-10 {
+        margin-bottom: 10px;
+    }
+    .min-width-resp {
+        min-width: 500px;
+    }
+    .max-width-resp{
+        max-width: 100% !important;
+    }
+   
+    .mt-15 {
+        margin-top: 15px;
+    }
+    .column {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .field-style-mob{
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+    }
+ .cursor-disable {
+    cursor: not-allowed !important;
+ }
+
+ .div-hr{
+    display: block;
+    border: 1px solid #F2F4F4 ;
+    margin: 2rem 0 2rem 0;
+ }
+ .mb-40{
+    margin-bottom: 40px;
+ }
+ .mb-10{
+    margin-bottom: 10px;
+ }

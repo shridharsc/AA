@@ -1,0 +1,18 @@
+<div class="model-wrapper" [ngClass]="isDesktopDevice ? 'desktop-device-view' : ''">
+    <div class="model-header">
+        <h3>Support</h3>
+        <div class="close-model"><mat-icon mat-dialog-close style="cursor: pointer">clear</mat-icon></div>
+    </div>
+    <div class="form-wrapper">
+        <form [formGroup]="form" [ngClass]="isDesktopDevice ? 'min-width-desktop' : ''">
+            <mat-form-field class="full-width mb-15 textarea-height" appearance="outline">
+                <mat-label>Email body</mat-label>
+                <textarea type="text" matInput rows="8" formControlName="emailBody" required></textarea>
+            </mat-form-field>
+        </form>
+        <div class="model-footer" [ngClass]="isDesktopDevice ? 'min-width-desktop' : ''">
+            <button class="primary" [ngClass]="isMobile ? 'mobile-btn-cancel' : 'btn-cancel'" mat-dialog-close>Cancel</button>
+            <button class="primary btn-org" [ngClass]="[form.invalid ? 'disabled':'',isMobile ? 'mobile-btn-primary' : 'btn-org']" [disabled]="form.invalid" (click)="onSubmit()">Submit</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+<div class="fileList" [ngClass]=" isMobile ? 'fileList-mobile' : 'fileList' ">
+    <div class="file" *ngFor="let file of issueFiles">
+
+        <p> {{file.filename}} </p>
+        <div class="material-icons-outlined cursor-pointer delete-btn" style="float: right;" type="button" (click)="deleteAttachment(file)">
+            delete
+        </div>
+
+    </div>
+</div>

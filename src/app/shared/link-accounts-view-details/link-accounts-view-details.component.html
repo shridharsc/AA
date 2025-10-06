@@ -1,0 +1,35 @@
+<div class="background-light" (click)="closeModel()"></div>
+<div [style.background]="constentStyleData?.BackgroundColorOne" [ngClass]="{'consent-detail-container-phone': isMobile, 'consent-detail-container-tab': isTablet, 'consent-detail-container' : isDesktopDevice}">
+    <div class="consent-header">
+        <div fxLayout="row">
+            <div fxFlex="80">
+                <ng-container>
+                    <div class="header-Consent-details" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily"><span class="material-icons-outlined cursor-pointer" (click)="closeModel()">chevron_left</span><h3>Linked details</h3></div>
+                    <!-- <h2>Consent details</h2> -->
+                </ng-container>
+            </div>
+            <!-- <div fxFlex="20" class="close-button">
+                <mat-icon class="cursor-pointer" (click)="closeModel()">close</mat-icon>
+            </div> -->
+        </div>
+    </div>
+    <div class="consent-body">
+
+        <div class="row" fxFlex="100">
+            <div fxFlex="40" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily">
+                <p><span class="material-symbols-outlined">Person</span><b>Customer id</b></p>
+                <p><span class="material-icons-outlined">account_tree</span><b>Account aggregator</b></p>
+                <p><span class="material-icons-outlined">account_balance</span><b>FI type</b></p>
+                <p><span class="material-icons-outlined">folder_copy</span><b>Account type</b></p>
+                <p><span class="material-icons-outlined">privacy_tip</span><b>Account number</b></p>
+            </div>
+            <div fxFlex="60" class="view-details-body" [style.color]="constentStyleData?.textColor" [style.font-family]="constentStyleData?.fontsFamily">
+                <p><button *ngIf="firstletter" mat-mini-fab color="primary" class="displayName">{{firstletter}}</button>{{linkAccountDetails?.customerId ? linkAccountDetails?.customerId : '-'}}</p>
+                <p>{{ linkAccountDetails?.aggregator_id || '-'}}</p>
+                <p class="fiType-info"><span class="fyType" [ngClass]="[linkAccountDetails?.fiType === 'SIP' ? 'sip': linkAccountDetails?.fiType === 'RECURRING_DEPOSIT' ? 'rDeposit' : linkAccountDetails?.fiType === 'DEPOSIT' ? 'deposit' : linkAccountDetails?.fiType === 'TERM_DEPOSIT' ? 'teamDeposit' : linkAccountDetails?.fiType === 'GOVT_SECURITIES' ? 'govSecurity' : linkAccountDetails?.fiType === 'CIS' ? 'cis' : linkAccountDetails?.fiType === 'CP' ? 'cp' : linkAccountDetails?.fiType === 'EQUITIES' ? 'equities' : linkAccountDetails?.fiType === 'BONDS' ? 'bonds' : linkAccountDetails?.fiType === 'REIT' ? 'reit' : linkAccountDetails?.fiType === 'DEBENTURES' ? 'debentures' : linkAccountDetails?.fiType === 'MUTUAL_FUNDS' ? 'mutualFunds' : linkAccountDetails?.fiType === 'ETF' ? 'etf' : linkAccountDetails?.fiType === 'IDR' ? 'idr' : linkAccountDetails?.fiType === 'AIF' ? 'aif' : linkAccountDetails?.fiType === 'INSURANCE_POLICIES' ? 'insurance' : linkAccountDetails?.fiType === 'NPS' ? 'nps' : linkAccountDetails?.fiType === 'INVIT' ? 'invit' : linkAccountDetails?.fiType === 'OTHER' ? 'other' :'hide']"><img [src]="selectedImageURL" style="margin-right: 5px;width: 20px;height: 20px;margin-top: -2px;"> {{ (linkAccountDetails?.fiType | lowercase) || '-'}} </span></p>
+                <p>{{ (linkAccountDetails?.accountType | titlecase) || '-'}}</p>
+                <p>{{ linkAccountDetails?.maskedAccNumber || '-'}}</p>
+            </div>
+        </div>
+    </div>
+</div>

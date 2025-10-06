@@ -1,0 +1,67 @@
+
+<div style="display: flex;">
+<div>
+    <mat-icon mat-list-icon mat-icon-button class="menu-item disable-action" *ngIf="rowData?.session_status !== 'READY' && rowData?.session_status !== 'COMPLETED' && rowData?.session_status !== 'ACTIVE' || (!checkPermission('read-csv') && !checkPermission('read-pdf'))">
+        <span class="material-icons-outlined">more_vert</span>
+    </mat-icon>
+    <mat-icon mat-list-icon  mat-icon-button [matMenuTriggerFor]="menu" class="menu-item ag-column-menu-visible" *ngIf=" (rowData?.session_status === 'READY' || rowData?.session_status === 'COMPLETED' || rowData?.session_status === 'ACTIVE')">
+        <span class="material-icons-outlined">more_vert</span>
+    </mat-icon>
+    <mat-menu class="ag-menu ag-ltr child_menu" #menu="matMenu">
+        <button mat-menu-item (click)="requestExcelFI(rowData?.session_id)" *ngIf="checkPermission('read-csv') && (rowData?.bsa_report_status === null || rowData?.bsa_report_status === 'IN-PROGRESS') && (rowData?.session_status === 'READY' || rowData?.session_status === 'COMPLETED' || rowData?.session_status === 'ACTIVE')">
+            <span> 
+                <span class="material-symbols-outlined vert-ali vert-ali">
+                    csv
+                </span> 
+                Request Analytics </span>
+        </button>
+    
+        <button mat-menu-item (click)="downloadExcelFI(rowData?.session_id)" *ngIf="checkPermission('read-csv') && (rowData?.bsa_report_status === 'READY') && (rowData?.session_status === 'READY' || rowData?.session_status === 'COMPLETED' || rowData?.session_status === 'ACTIVE')">
+            <span><span class="material-symbols-outlined vert-ali vert-ali">
+                csv
+            </span> 
+             Download Analytics </span>
+        </button>
+        
+        <button mat-menu-item (click)="downloadPdfFI(rowData?.session_id)" *ngIf="checkPermission('read-pdf') && (rowData?.fetchType === 'ONETIME' || rowData?.fetchType === null) && (rowData?.session_status === 'READY' || rowData?.session_status === 'COMPLETED' || rowData?.session_status === 'ACTIVE')">
+            <span> <span class="material-symbols-outlined vert-ali vert-ali">
+                picture_as_pdf
+            </span>
+            Download PDF</span>
+        </button>
+
+         <button mat-menu-item (click)="downloadPdfExistingFI(rowData?.session_id,'old')" *ngIf="checkPermission('read-pdf') && rowData?.fetchType === 'PERIODIC' && (rowData?.session_status === 'READY' || rowData?.session_status === 'COMPLETED' || rowData?.session_status === 'ACTIVE')">
+            <span> <span class="material-symbols-outlined vert-ali vert-ali">
+                picture_as_pdf
+            </span>
+            Existing Download PDF</span>
+        </button>
+
+         <button mat-menu-item (click)="downloadPdfExistingFI(rowData?.session_id,'new')" *ngIf="checkPermission('read-pdf') && rowData?.fetchType === 'PERIODIC' && (rowData?.session_status === 'READY' || rowData?.session_status === 'COMPLETED' || rowData?.session_status === 'ACTIVE')">
+            <span> <span class="material-symbols-outlined vert-ali vert-ali">
+                picture_as_pdf
+            </span>
+            New Download PDF</span>
+        </button>
+       
+    </mat-menu>
+    
+</div>
+<span class="material-symbols-outlined align-badge-center" 
+[ngClass]=" 'badge-style '" 
+*ngIf="(rowData?.bsa_report_status === 'READY' && checkPermission('read-csv'))" 
+[matTooltip]=" 'Analytics ready'" 
+matTooltipPosition="right"> done </span>
+
+<span class="material-symbols-outlined request-badge-style"
+*ngIf="(rowData?.bsa_report_status === 'IN-PROGRESS' && checkPermission('read-csv'))" 
+[matTooltip]="  'Analytics inprogress'" 
+matTooltipPosition="right"
+>  hourglass_empty </span>
+<!-- <span class="material-symbols-outlined align-badge-center" 
+[ngClass]="rowData?.bsa_report_status === 'READY'? 'badge-style ' : 'request-badge-style ' " 
+*ngIf="(rowData?.bsa_report_status === 'READY' || rowData?.bsa_report_status === 'IN-PROGRESS')" 
+[matTooltip]="rowData?.bsa_report_status === 'READY' ? 'Analytics ready' : 'Analytics inprogress'" 
+matTooltipPosition="right"> done </span> -->
+</div>
+

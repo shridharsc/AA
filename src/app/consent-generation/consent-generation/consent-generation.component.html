@@ -1,0 +1,101 @@
+<div class="container" [ngClass]="{'mobile-container': isMobile}">
+    <div class="container-header" >
+        <!-- <mat-icon style="position: absolute;left: 10px;" (click)="onClick()">keyboard_arrow_left</mat-icon> -->
+        <p class="headerTitle" *ngIf="selectedIndex == 0">Consent generation</p>
+        <p class="headerTitle" *ngIf="selectedIndex !== 0">Consent approval</p>
+    </div>
+    <div class="logo" [ngClass]="isDesktopDevice ? 'min-width-image' : ''">
+        <!-- <img src="../../assets/VD-logo2.png" > -->
+        <img *ngIf="constentStyleData?.imageLink" [src]="constentStyleData?.imageLink" style="height: 30px;">
+        <!-- <img *ngIf="!constentStyleData?.imageLink"  class="img" src="./../../../assets/VD-logo2.png" > -->
+    </div>
+    <div class="container-body" [ngClass]="isTablet ? 'tab-container-body' : ''">
+        <div class="container-tab">
+            <div class="tabs--preview-wrapper" [ngClass]="[isTablet ? 'preview-wrapper-tablet' : '' , isMobile ? 'preview-wrapper-mobile' : '']">
+                <mat-tab-group mat-align-tabs="center" mat-stretch-tabs="responsive" [(selectedIndex)]="selectedIndex" (selectedIndexChange)="onTabSelectionChange($event)"> 
+                    <mat-tab *ngIf="isConsentForm" [disabled]="isTabGroupDisabled">
+                        <app-consent-form-generation (consentInfo)="productInfos($event)"></app-consent-form-generation>
+                    </mat-tab>
+                    <mat-tab *ngIf="!isConsentForm" [disabled]="isTabGroupDisabled">
+                        <app-consent-create [isopenDailog]="isopenDailog" (consentInfo)="productInfos($event)"></app-consent-create>
+                    </mat-tab>
+                    <mat-tab  [disabled]="isTabGroupDisabled"> 
+                        <app-consent-preview [productInfo]="parentProductInfo" (previewInfo)="approveFunc($event)" (previewPage)="backFunc($event)"></app-consent-preview>
+                    </mat-tab>
+                    <mat-tab  [disabled]="isTabGroupDisabled"> 
+                        <div class="spinner" *ngIf="isSpinner">
+                            <mat-spinner></mat-spinner>
+                            <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily">Processing Consent</p>
+                        </div>
+                        <div class="success"  *ngIf="!isSpinner" >
+                            <img src="../../assets/success.png" >
+                            <p [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily">You have successfully<br/>
+                                raised consents</p>
+                                <!-- <button class="btn-org mr-10 approve grid-item"  (click)="backConsent()">Back</button> -->
+                                <hr [ngClass]="isMobile ? 'hr-mob' : 'hr' " *ngIf="consentHandle">
+                                <div [ngClass]="isMobile ? 'copyToClipBoard-mob' : isTablet ? 'copyToClipBoard-tab' :'copyToClipBoard'" *ngIf="consentHandle">
+                                    <div fxFlex="80" class="mob-width">
+                                      <div class="label"> Consent Handle Id's </div>
+                                      <ul style="list-style-type:none; padding-inline-start: 5px;" [ngClass]="(consentHandle.length > 3 )? 'ul' : ''"  >
+                                        <li *ngFor="let consentHandleId of consentHandle" class="handleId_style">
+                                          <label>{{consentHandleId}}</label>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                    <div fxFlex="20" class="button-container mob-width">
+                                      <button class="copy-btn" [cdkCopyToClipboard]="consentHandle.join('\n')" (click)="copyUUID(consentHandle.join('\n'))">
+                                        <span class="material-symbols-outlined"  style="font-size: 16px;">content_copy</span>
+                                        {{copied}}
+                                      </button>
+                                    </div>
+                                </div> 
+                            <span style="color: blue;font-size: 15px;" [style.font-family]="constentStyleData?.body?.fontsFamily" *ngIf="consentResponse?.AARedirectURL">Redirecting to Account Aggregator in {{ countdown }} seconds...</span>
+                            <span style="color: blue;font-size: 15px;" [style.font-family]="constentStyleData?.body?.fontsFamily" *ngIf="!consentResponse?.AARedirectURL">Redirecting to VD finanace in {{ countdown }} seconds...</span>
+
+                            <!-- <P id="clipboard-example-textarea" cols="30" rows="10" [(ngModel)]="value">{{value}} <span class="material-symbols-outlined" [cdkCopyToClipboard]="value">content_copy</span></P>  -->
+                            <!-- <div *ngFor="let uuid of uuidArray">
+                                <p class="cursor-pointer" (click)="copyUUID(uuid)" [cdkCopyToClipboard]="uuid">
+                                  {{uuid}}
+                                  <span class="material-symbols-outlined" (click)="copyUUID(uuid)" [cdkCopyToClipboard]="uuid">content_copy</span>
+                                </p>
+                            </div> -->
+                            
+                                                      
+                        </div>
+                    </mat-tab>
+                </mat-tab-group>
+                <!-- <div class="footer-button float-left"  *ngIf="selectedIndex === 1">
+                    <button class="btn-consnet" (click)="back()">Back</button>&nbsp;
+                </div> -->
+                <!-- <div class="footer-button buttons" *ngIf="selectedIndex != 2" [ngClass]="isDesktopDevice ? 'min-width-resp-button' : ''">
+                    <button class="btn-consnet grid-item cancel" *ngIf="selectedIndex === 1"  [ngClass]="isMobile ? '' : 'desktop-btn'" (click)="back()" [style.color]="constentStyleData?.primaryColor" [style.font-family]="constentStyleData?.fontsFamily"
+                    [style.border]="constentStyleData?.primaryColor ? '1px solid ' + constentStyleData?.primaryColor : '1px solid #5235F6'">Cancel</button>&nbsp;&nbsp;
+                    <button class="btn-org approve grid-item" *ngIf="selectedIndex === 1" [ngClass]="isMobile ? '' : 'desktop-btn'" (click)="next()" [style.background]="constentStyleData?.primaryColor" [style.font-family]="constentStyleData?.fontsFamily">Approve</button>
+                </div> -->
+                <!-- <div class="footer-wrapper">
+                <div class="footer" [ngClass]="{'footer-2' : selectedIndex === 2 , 'min-width-image' : isDesktopDevice}">
+                    <div>
+                        <p class="footer-text" [style.color]="constentStyleData?.body?.textColor" [style.font-family]="constentStyleData?.body?.fontsFamily">Powered securely by &nbsp;</p>
+                    </div>
+                    <div>
+                        <img src="../../assets/logo.png" alt="logo">
+                    </div>
+                </div>
+            </div> -->
+            <div class="footer-wrapper">
+                <div class="footer">
+                    <div>
+                        <p class="footer-text">Powered by &nbsp;</p>
+                    </div>
+                    <div style="padding-right: 5px;">
+                        <img src="../../assets/logo.png" alt="logo">
+                    </div>
+                    <div style="border-left: 1px solid #8591A7;padding-left: 5px;">
+                        <img src="../../assets/cateinaLogo.png" alt="logo">
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>

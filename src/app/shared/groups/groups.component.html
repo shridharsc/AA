@@ -1,0 +1,62 @@
+<div class="consent-page" *ngIf="isLoggedin" [ngClass]="[(!isOpenNavbar && !isMobile) ? 'isCloaseNavbar-padd':'padd15-tb',isMobile?'padd-0':'']">
+    <div class="breadcrumb-wrapper" [ngClass]="isMobile ? 'pt-15' : ''">
+        <span style="color: #667085;" routerLink="/fiu/home" class="material-icons-outlined cursor-pointer">home </span> <span style="color: #D0D5DD;" class="material-icons-outlined cursor-pointer" >chevron_right</span>
+    </div>
+<div class="spaceBetween" [ngClass]="isMobile ? 'mobile-head' : ''">
+    <div fxLayout="row" [ngClass]="isMobile ? 'mobile-header-body' : ''">
+        <div fxFlex="100" fxFlex.xs="100" class="header-label" [ngClass]="isDesktopDevice ? 'min-500width':''">
+            <h2 class="ml-20">Groups</h2>
+            <p>Expand your community with effortless user addition.</p>
+        </div>
+        
+        <div fxFlex="100" fxFlex.xs="100" class="btn-header">
+            <button 
+                [disabled]="!role || !role.includes('realm-admin')"   
+                class="btn btn-primary btn-org addButton User-button float-right" 
+                [ngClass]="[isMobile ? 'mobile-btn-primary' : 'btn-org',checkPermission('create-group') ? '' : 'disabled']"  
+                type="button" 
+                (click)="openDialog()">Add Group 
+                <span class="material-icons-outlined" style="vertical-align: bottom;font-size: 15px;">add</span>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="filter-wrapper" >
+    <div fxLayout="row" class="search-filter">
+      
+        <div fxFlex.xs="40" style="position: relative;display: inline-table;">
+            <div class="delete-btn" style="max-width: max-content;display: flex;" *ngIf="selectedRow.length > 0">
+                
+                <span class="material-icons-outlined cursor-pointer"  #tooltip="matTooltip" matTooltip="Delete Group"
+                matTooltipPosition="above" [ngClass]="checkPermission('delete-group') ? '' : 'disabled'" type="button" (click)="deleteGroup()">delete</span>
+            </div>
+        </div>
+
+        <div  fxFlex="100" fxFlex.xs="60" style="text-align: end;">
+        </div>
+    </div>
+
+</div>
+<div class="consent-ag-grid-container">
+    <ag-grid-angular
+    #agGrid
+    style="width:  100%; height: 46rem;"
+    id="agGrid"
+    class="ag-theme-alpine"
+    [rowData]="rowData"
+    [columnDefs]="columnDefs"
+    [defaultColDef]="defaultColDef"
+    [gridOptions]="gridOptions"
+    (gridReady)="onGridReady($event)"
+    [getRowClass]="getRowClass"
+    [rowHeight]="rowHeight"
+    (selectionChanged)="onSelectionChanged($event)"
+    (rowClicked)="onRowClicked($event)"
+    [overlayNoRowsTemplate]="overlayNoRowsTemplate"
+    [pagination]="true" 
+    [paginationPageSize]="20"
+    >  <!-- [rowGroupPanelShow]="'always'"  [sideBar]="sideBar" -->
+</ag-grid-angular>
+</div>
+</div>
+<router-outlet></router-outlet>

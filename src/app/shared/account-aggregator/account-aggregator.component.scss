@@ -1,0 +1,23 @@
+@media (max-width: 480px) {
+    .mobile-aggregator { 
+        padding-top: 3%;
+    }
+}
+@media (min-width: 481px) and (max-width: 767px) {
+    .mobile-aggregator { 
+        padding-top: 3%;
+    }
+}
+.desktop-head-res {
+    min-width: 500px;
+}
+.isCloaseNavbar-padd {
+    padding: 15px 40px;
+}
+.padd15-tb {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+.padd-0 {
+    padding: 0px !important;
+}

@@ -1,0 +1,105 @@
+.appearance-page{
+    .filter-wrapper {
+        padding: 15px 15px;
+        background-color: #FCFCFD;
+        margin-left: 15px;
+        margin-right: 15px;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+        padding-bottom: 15px;
+        margin-top: 15px;
+        height: 30px;
+        
+    }
+    .spaceBetween {
+        margin-left: 15px;
+        margin-top: 20px;
+        border-bottom: 1px solid #EAECF0;
+        padding-bottom: 10px;
+        margin-right: 10px;
+    }
+    .header-label {
+        position: relative;
+        display: inline-table;
+        h2 {
+            padding: 0px;
+            margin: 0px;
+        }
+        p {
+            padding: 0px;
+            margin: 0px;
+            padding-top: 10px;
+        }
+    }
+}
+.isCloaseNavbar-padd {
+    padding: 15px 40px;
+}
+.group-button {
+    max-height: 37px;
+    overflow-y: auto;
+    width: 130px;
+}
+.filter-wrapper {
+    margin-left: 15px;
+    margin-right: 15px;
+    padding-bottom: 15px;
+    margin-top: 10px;
+    height: 30px;
+    .search-filter {
+        padding: 0px;
+    }
+}
+.delete-btn {
+    padding: 6px;
+    border-radius: 20px;
+    margin-left: 0px;
+    background-color: #eceffe;
+    span {
+        vertical-align: sub;
+        // padding-right: 10px;
+    }
+}
+.isCloaseNavbar-padd {
+    padding: 15px 40px;
+    
+}
+.padd15-tb {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+.header-label {
+    position: relative;
+    display: inline-table;
+    h2 {
+        padding: 0px;
+        margin: 0px;
+    }
+    p {
+        padding: 0px;
+        margin: 0px;
+        padding-top: 10px;
+    }
+}
+.spaceBetween {
+    margin-left: 15px;
+    margin-top: 20px;
+    border-bottom: 1px solid #EAECF0;
+    padding-bottom: 10px;
+    margin-right: 10px;
+}
+
+.consent-ag-grid-container {
+    padding-top: 0%;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+.breadcrumb-wrapper {
+   
+    .material-icons-outlined {
+        font-size: 24px !important;
+    }
+}
+.isCloaseNavbar-padd {
+    padding: 15px 40px;
+}

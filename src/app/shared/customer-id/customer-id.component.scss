@@ -1,0 +1,58 @@
+.example-icon {
+    background-color: #A6DDFF;
+    box-shadow: unset !important;
+    width: 30px;
+    height: 30px;
+}
+.displayName{
+    font-size: 16px;
+}
+.email {
+    left: 82px;
+    position: absolute;
+    top: 20px;
+    color: #777980;
+    font-size: 14px;
+}
+.userName {
+    // font-weight: bold;
+    // vertical-align: super;
+    font-size: 16px;
+    vertical-align: super;
+    position: absolute;
+    bottom: 15px;
+}
+
+// @media only screen and (max-width: 767px) {
+//     .mobile-email {
+//         white-space: nowrap;
+//         overflow: hidden;
+//         text-overflow: ellipsis;
+//         width: 215px;
+//     }
+//     .userName { 
+//         white-space: nowrap;
+//         overflow: hidden;
+//         text-overflow: ellipsis;
+//         width: 215px;
+//     }
+//     .mobile-userName { 
+//         white-space: nowrap;
+//         overflow: hidden;
+//         text-overflow: ellipsis;
+//         width: 215px;
+//     }
+// }
+
+.mobile-email {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 470px;
+        }
+        .mobile-userName { 
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 470px;
+        }

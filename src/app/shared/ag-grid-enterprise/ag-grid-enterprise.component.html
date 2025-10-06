@@ -1,0 +1,16 @@
+<ag-grid-angular
+        #agGrid
+        style="width:  100%;"
+        [style.height.rem]="tableHeight"
+        id="agGrid"
+        class="ag-theme-alpine"
+        [rowData]="rowData"
+        [columnDefs]="columnDefs"
+        [defaultColDef]="defaultColDef"
+        [gridOptions]="gridOptions"
+        (gridReady)="onGridReady($event)"
+        [getRowClass]="getRowClass"
+        (rowClicked)="onRowClicked($event)"
+        [rowHeight]="rowHeight"
+        >  
+</ag-grid-angular>
